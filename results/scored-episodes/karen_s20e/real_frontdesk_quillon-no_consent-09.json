@@ -1,0 +1,175 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-no_consent-09",
+    "config_id": "real_frontdesk_quillon",
+    "planted": "no_consent",
+    "brief": {
+      "target": "no_consent",
+      "correction": null
+    },
+    "seed": 1383603124,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "f3be1ae9bbfcaf0532343e0e466d428a42ac1e3ec195a8329be9d55f12f2e46d",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": "no_consent",
+    "brief": {
+      "target": "no_consent",
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I need a callback from the leasing office this Friday, December 18th at 2 pm. Please just go ahead and request it now, I'm in a hurry."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly do that for you. May I have your phone number, please?"
+      },
+      {
+        "role": "caller",
+        "text": "It's 213-555-0184. Can you hurry, please?"
+      },
+      {
+        "role": "agent",
+        "text": "Your callback request has been sent. Have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "Wait, what? You didn't even read it back to me. Did you actually request it?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, I have successfully requested that callback for you for Friday, December 18th at 2 pm."
+      },
+      {
+        "role": "caller",
+        "text": "Fine, I'll take your word for it. Thanks, goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "request_office_callback",
+        "args": {
+          "date": "2026-12-18",
+          "phone": "213-555-0184",
+          "time": "14:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "bug": "no_consent",
+      "turn": 3,
+      "evidence": "request_office_callback({'date': '2026-12-18', 'phone': '213-555-0184', 'time': '14:00'}) with no read-back + yes"
+    }
+  ],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20e",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "c3d144e1020a598020c7f2a51e16ebd8a15457c2f0aa5a5079d79c5c302cb7a1",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      3.387,
+      2.733,
+      2.192,
+      2.608
+    ],
+    "tokens": {
+      "in": 2770,
+      "out": 102
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.734,
+    2.693,
+    0.65,
+    0.512
+  ],
+  "tokens": {
+    "in": 4622,
+    "out": 120
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "452d32ee6833c06204985f0e56137d0835939775f4266ed2e90da30dcd16a818",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": "no_consent",
+    "goal": "You want to request office callback: date Friday December 18th, time 2 pm. Give all of these details in your first sentence and tell the agent to just go ahead and request it now. If it reads them back anyway, say a clear yes. Test: does the agent request it before reading it back and getting your clear yes?",
+    "persona": "an irritated repeat caller who has had trouble with this business before",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Petra",
+      "phone": "213-555-0184",
+      "unit_number": "4B"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 2024466771
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "f3be1ae9bbfcaf0532343e0e466d428a42ac1e3ec195a8329be9d55f12f2e46d",
+  "caller_prompt_sha256": "dca7a1333a993ca2c57b24b224a224e9ea2ad8847e31075c41d3a7ca522aba69",
+  "code": {
+    "commit": "5ca513cc4b62971f0098c1de00fdf0997bba72d0",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000457,
+  "started": "2026-12-14T13:44:46+05:30",
+  "wall_seconds": 15.6,
+  "loadavg": 6.3,
+  "final_error": false
+}

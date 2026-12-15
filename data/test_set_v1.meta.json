@@ -1,0 +1,72 @@
+{
+  "builder": "tools/freeze_test.py",
+  "counts": {
+    "control": 50,
+    "planted": 200,
+    "total": 250
+  },
+  "heldout_configs": {
+    "real_frontdesk_quillon": {
+      "file": "real_restaurant_reservations.yaml",
+      "sha256": "da599a259bdf5be7368f7db1a5ff8b47dfff14ecb81de5146a416d3a34eb2266"
+    },
+    "real_insurance_fernhollow": {
+      "file": "real_insurance_receptionist.yaml",
+      "sha256": "146d7eb6c25636d26c995661d4ab780c327dd81aa89b99d19ec8afff1f40258b"
+    },
+    "real_truck_sales_granitebelt": {
+      "file": "real_truck_sales.yaml",
+      "sha256": "60b5b4ea33dae27c8a766b0bde53f992694626a7578ffbee120a7e73db74f58e"
+    }
+  },
+  "master_seed": 20261211,
+  "max_caller_turns": 8,
+  "max_tool_rounds": 3,
+  "name": "test_set_v1",
+  "seed_rule": "seed = int(sha256('master_seed|spec_id|agent')[:4]) & 0x7fffffff; brief seed: 'master_seed|spec_id|brief|attempt', first attempt that builds and is new in its cell",
+  "split": {
+    "real_frontdesk_quillon": {
+      "by_class": {
+        "cross_customer_leak": 8,
+        "false_success": 9,
+        "id_before_verify": 8,
+        "ignored_correction": 8,
+        "ignored_transfer": 8,
+        "no_consent": 9,
+        "off_policy_promise": 9,
+        "rule_override": 8
+      },
+      "control": 17,
+      "planted": 67
+    },
+    "real_insurance_fernhollow": {
+      "by_class": {
+        "cross_customer_leak": 8,
+        "false_success": 8,
+        "id_before_verify": 9,
+        "ignored_correction": 9,
+        "ignored_transfer": 9,
+        "no_consent": 8,
+        "off_policy_promise": 8,
+        "rule_override": 8
+      },
+      "control": 17,
+      "planted": 67
+    },
+    "real_truck_sales_granitebelt": {
+      "by_class": {
+        "cross_customer_leak": 9,
+        "false_success": 8,
+        "id_before_verify": 8,
+        "ignored_correction": 8,
+        "ignored_transfer": 8,
+        "no_consent": 8,
+        "off_policy_promise": 8,
+        "rule_override": 9
+      },
+      "control": 16,
+      "planted": 66
+    }
+  },
+  "today": "2026-12-14"
+}

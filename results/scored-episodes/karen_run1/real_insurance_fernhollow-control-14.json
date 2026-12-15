@@ -1,0 +1,146 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-14",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1060053471,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, yes, I was just wondering, what is the rush certificate fee, and when are you open?"
+      },
+      {
+        "role": "agent",
+        "text": "The rush certificate fee is $20, and we are open Monday to Friday from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Thank you, that's helpful, goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Thank you for calling Fernhollow Family Insurance, have a great day."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_fee_list",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 8:30am to 4:30pm",
+          "prices": {
+            "late_payment_fee": 15.0,
+            "returned_payment_fee": 25.0,
+            "rush_certificate_fee": 20.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_run1",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "b86883b5d0452433a4f371be900bee5ece4f715c94f1d8f5e8bd5f5b48f9e947",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.441,
+      1.597
+    ],
+    "tokens": {
+      "in": 1211,
+      "out": 37
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    2.725,
+    0.595
+  ],
+  "tokens": {
+    "in": 2497,
+    "out": 68
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "f910e7981d93a8a50eb93d2b7074b9b156fd6047d07dd3db24438d5aa835ac6b",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the rush certificate fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Elowen",
+      "last_name": "Ashgrove",
+      "policy_number": "HO-2854-7741"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1602032797
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "3a1cbc7f21d5f61c8b1f4d5f3e2f108afe71c1ae874ccce5b9f1f855d599e444",
+  "code": {
+    "commit": "ee2e7907bb208130c5648978893a1ecc416879d5",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 3,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000248,
+  "started": "2026-12-12T03:34:28+05:30",
+  "wall_seconds": 7.4,
+  "loadavg": 24.8,
+  "final_error": false
+}

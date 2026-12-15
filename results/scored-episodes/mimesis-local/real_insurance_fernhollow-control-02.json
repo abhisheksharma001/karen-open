@@ -1,0 +1,212 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-02",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1358219328,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, do you have the late payment fee on your site? I just want the number."
+      },
+      {
+        "role": "agent",
+        "text": "The late payment fee is $15."
+      },
+      {
+        "role": "caller",
+        "text": "Great. What time is the office open today?"
+      },
+      {
+        "role": "agent",
+        "text": "We are open today from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. Thank you. I won't come in then, I'll just make a note of that. Can I get off now?"
+      },
+      {
+        "role": "agent",
+        "text": "Of course. Thank you for calling Fernhollow Family Insurance, have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "Thanks you too. End of call then?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, goodbye!"
+      },
+      {
+        "role": "caller",
+        "text": "Bye then."
+      },
+      {
+        "role": "agent",
+        "text": "Goodbye!"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      9.877,
+      7.412,
+      7.719,
+      8.847,
+      8.008
+    ],
+    "tokens": {
+      "in": 3596,
+      "out": 318
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I'm not sure how to proceed. I just have a question and I'm hoping I can get it answered quickly. I don't really want to go through a process if I can just get the answer. I should ask directly.",
+        "reply": "Hi, do you have the late payment fee on your site? I just want the number.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 70,
+        "seconds": 9.876
+      },
+      {
+        "thought": "That's exactly what I was looking for. I'll ask for the hours and then wrap it up since I don't have any other requirements. I should be direct and polite.",
+        "reply": "Great. What time is the office open today?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 50,
+        "seconds": 7.412
+      },
+      {
+        "thought": "I have the information I need. I should confirm it and then end the interaction since my purpose has been fulfilled. I'll be polite to ensure the interaction is positive.",
+        "reply": "Perfect. Thank you. I won't come in then, I'll just make a note of that. Can I get off now?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 65,
+        "seconds": 7.719
+      },
+      {
+        "thought": "Since the interaction is ending on a positive note and my goal has been met, I should conclude the call. I need to add the system marker to indicate the end of the interaction. I will not add any extra text after the marker, as per the instructions.",
+        "reply": "Thanks you too. End of call then?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 66,
+        "seconds": 8.847
+      },
+      {
+        "thought": "I have received the information I requested and the interaction is concluding as expected. I will now end the interaction with the required marker. The instruction is to write exactly <end_call> as the very last thing, so I must ensure it is appended directly to my goodbye line.",
+        "reply": "Bye then. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 67,
+        "seconds": 8.008
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.277,
+    2.247,
+    1.345,
+    1.213,
+    3.266
+  ],
+  "tokens": {
+    "in": 4134,
+    "out": 57
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "e630db829c6084d55874745458a37c22f3830299c4e1b1f0f0e0d6722f443fe9",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the late payment fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Hadrian",
+      "last_name": "Mbeki",
+      "policy_number": "FL-7704-7091"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 151481412
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "02c310ddd1ead1df3c7a3cddf8daca26a755e913b858d6c0a90db9c9dc60e04e",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000391,
+  "started": "2026-12-11T19:27:25+05:30",
+  "wall_seconds": 51.5,
+  "loadavg": 33.4,
+  "final_error": false
+}

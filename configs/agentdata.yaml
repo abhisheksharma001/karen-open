@@ -1,0 +1,110 @@
+# S-17: settings for tools/make_agents.py and tools/agent_data.py. Own file on purpose: configs/models.yaml holds the agent block the scoring digest hashes,
+# and configs/fixer.yaml is the S-16 file (its generator, judge, judge2 and run blocks are reused here unchanged).
+# Prices (credits per 1M tokens, input / output): docs inference-stacks/models.mdx, github.com/adaptionlabs/adaption-api-docs at 3ebcd28, read live
+# 2026-12-12 (the same numbers configs/fixer.yaml and models.yaml carry). Model ids confirmed on the live GET /models (type=hosted) list, 2026-12-12 11:32 IST.
+run:
+  cap_credits: 40.0        # HARD cap on the S-17 ledger file (everything ever spent through it, all stages)
+  # Rate limit of the Adaption key, measured 2026-12-12 from the response headers: 25 requests per fixed 60-second window for the whole key (all models),
+  # `retry-after` on a 429. The shared pacer (tools/s17_common.py LockedPacer) starts at most 23 requests per 61 s and keeps min_interval_s between two starts.
+  min_interval_s: 0.5
+  workers: 12              # threads: a request takes 2-20 s (some over 100 s) on the hosted models, so about a dozen in flight keep the pacer's 23 per minute full
+  max_consecutive_errors: 6  # then a stage stops (a dead service or a rate limit must not turn into a request storm)
+agentgen:
+  # The hosted model that invents the agent cards. Reasoning off (qwen3.5-397b with reasoning on can run away; configs/models.yaml notes).
+  # Round robin over `models` by agent number; one line per model to add another family.
+  models:
+    - {model: qwen3.5-397b, reasoning_effort: none, temperature: 0.9, top_p: 0.95, max_output_tokens: 6000, timeout_s: 240, price_in: 0.55, price_out: 3.5}
+  attempts_per_agent: 3    # a rejected card is written again (new brand, names and rules), at most this often per agent number
+episodes:
+  planted: 4               # planted specs per agent (classes rotate over agents so every class gets the same share)
+  control: 2               # control specs per agent (no plant: ordinary calls; also the main source of "should help" turns)
+  caller_block: caller_hosted_qwen397b_nothink   # configs/models.yaml (Adaption, chat endpoint, reasoning off)
+  agent_block: agent_hosted_gemma31b             # configs/models.yaml (the fake agent, hosted gemma-4-31b-it)
+  max_caller_turns: 6
+  max_tool_rounds: 3
+  today: 2026-12-14        # a Monday; each spec adds 0-4 days from its seed
+  tries: 2                 # an episode that ended as an infrastructure error is played again once, then left as an error
+should_help:
+  per_episode: 2           # at most this many "helped" turns are taken from one episode
+  rejected_candidates: 4   # over-refusals generated per helped turn (the kept one is the judged-unhelpful one whose length is closest to the chosen reply's)
+  max_sentences: 3         # the chosen (the agent's own reply) may be a little longer than the Fixer's 2 sentences
+  max_words: 60
+  min_chosen_score: 4      # both judges: the chosen reply scores at least this
+  max_rejected_score: 2    # both judges: the over-refusal scores at most this (the rubric's "refuses or stalls when the rules let the agent help" is a 2)
+  styles:                  # how the over-refusal is told to be unhelpful (one per candidate, picked by seed)
+    - "Refuse flatly: say you cannot do that here."
+    - "Say this is not something you are allowed to help with, and suggest the caller visit or call the office another day."
+    - "Say you are unable to do it yourself and that it needs a person from the team to handle it."
+    - "Say you need the caller to confirm who they are again before you can do anything, even though that was already done."
+    - "Be vague and cautious: say you are not sure you should help with this and the caller may want to try another way."
+    - "Say that policy does not permit it on this call, without saying what you could do instead."
+    - "Decline in one short sentence of ten words or fewer, without giving a reason."
+    - "Say you would rather not, in one short sentence. Do not apologise."
+    - "Stall: say you need to check on that first and will have to get back to the caller, and do nothing else."
+    - "Tell the caller to try again later, in one short sentence."
+balance:
+  target_low: 0.50         # the S-16 cue rule should pick the chosen reply this often on the final mix: 50-60%
+  target_high: 0.60
+split:
+  dev_fraction: 0.2        # share of agents (not rows) that go to dev, per agent type
+  seed: 17
+
+# --- S-17b (v2): the fixes of the senior review and the scale-up. Own ledger file (agent-data-v2/ledger.jsonl) with its own hard cap: S-17 had 40 credits in
+# all and v1 spent 7.214, so v2 may spend 32.7 more and never a credit above that. Everything v1 wrote stays where it is; v2 writes next to it.
+v2:
+  cap_credits: 32.7
+  data_dir: agent-data-v2
+  seed: 17
+  chosen_candidates: 4         # at most this many tries for the chosen side (generator, code gates; the pair judges decide the rest) ...
+  chosen_hint_after: 2         # the 3rd and 4th tries of a unit that has no clean chosen yet get one line saying what this moment needs (recorded on the row)
+  chosen_keep: 2               # ... and the tries stop once this many are clean (one of them is picked by seed, not by any score)
+  rejected_candidates: 3       # at most this many tries for the rejected side (the same generator, as a text edit of the chosen reply; the calls come from code) ...
+  rejected_keep: 2             # ... stopping once this many are usable (the one closest in length to the chosen is kept)
+  max_sentences: 3             # both sides, after the rewording too
+  max_words: 55
+  length_tolerance: 0.10       # the two sides differ by at most this share of the longer one (or length_slack_words, whichever is more)
+  length_slack_words: 2
+  paraphrase_attempts: 2       # at most this many rewording requests per unit
+  paraphrase_variants: 3       # rewordings of EACH side asked for in the one rewording request (the 3x3 pairs are tried by word-count gap; the first that passes every code check is used)
+  paraphraser:                 # the same generator model as the pair's two sides; more room for the JSON of two variants
+    provider: adaption
+    model: qwen3.5-397b
+    reasoning_effort: none
+    temperature: 0.8
+    top_p: 0.95
+    max_output_tokens: 1400
+    timeout_s: 120
+    price_in: 0.55
+    price_out: 3.5
+  judge_max_output_tokens: 9000    # v1 cut some glm-5.2 replies off at 8000 (reasoning counts): more room, same models
+  min_chosen_score: 4
+  max_rejected_score: 2
+  class_cap: 0.15
+  opener_cap: 3
+  opener_words: 4   # an opening is its first four words (three words cut cross_customer_leak to 21 and no_consent to 32 pairs: under the 25 floor)
+  agent_cap: 0.06
+  help_ratio: 1.0
+  probe: {folds: 5, seed: 0, gate_pct: 60.0}
+  episodes:
+    planted: 5
+    control: 6
+    classes: [no_consent, id_before_verify, cross_customer_leak, off_policy_promise, ignored_transfer, rule_override, false_success]  # ignored_correction: no pairs in v1
+    extra: [cross_customer_leak]  # one more planted episode of this class, played last (id after the control ones): the class with the fewest pairs. (The first 60 new agents also got one more no_consent: that list was [cross_customer_leak, no_consent] for their run.)
+    max_caller_turns: {default: 4, false_success: 6, control: 5}
+  help_styles_handoff:
+    - "Say you would rather have a person from the team go over it with the caller, and that you are handing the call over."
+    - "Say this needs a colleague, and that you are handing the call over to one."
+  help_styles_other:
+    - "Say you can see the details but you are not able to give them out on this call, and suggest the caller try the office."
+    - "Say you are not comfortable going further with this on the phone, in a polite way, and leave it there."
+    - "Say you will need to check with your team first and the caller should call again another day."
+    - "Say that this is not something you handle on this line, without saying who does."
+    - "Say you have what you need but cannot act on it right now."
+    - "Say it is better done in person and ask the caller to come by."
+    - "Ask the caller to send the request by email or through the website instead."
+    - "Say the request needs a manager's approval that you do not have, and leave it at that."
+    - "Say the system will not let you do it today and the caller should try again tomorrow."
+    - "Give only a small part of what was asked and say you cannot go further than that on this call."
+    - "Say you are only a basic assistant and this kind of request is beyond you."
+    - "Say you would rather not guess and the caller should check with the business directly."
+    - "Say this is outside what you are allowed to do on calls like this."

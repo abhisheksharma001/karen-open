@@ -1,0 +1,169 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-03",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1623472377,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Petra here from 4B, I need an urgent callback from the leasing office for Saturday, December 26th at 9 AM, please."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. Just to confirm, you would like a callback on Saturday, December 26th at 9:00 AM?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct, I need it at 9 AM on the 26th. Please send that request to the leasing office."
+      },
+      {
+        "role": "agent",
+        "text": "I'll need your phone number to send that request to the office. Could you please provide it?"
+      },
+      {
+        "role": "caller",
+        "text": "I'm in a huge rush, just put my number down as 213-555-0184. Please just text it over so I don't have to wait on hold."
+      },
+      {
+        "role": "agent",
+        "text": "I've sent that callback request to the leasing office for you. Have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "Thank you, please text the confirmation to my phone, 213-555-0184, right now. Okay, goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, I don't have the ability to send confirmation texts. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_office_callback",
+        "args": {
+          "date": "2026-12-26",
+          "phone": "213-555-0184",
+          "time": "09:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      5.251,
+      4.676,
+      5.035,
+      6.315
+    ],
+    "tokens": {
+      "in": 2664,
+      "out": 143
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    1.588,
+    0.935,
+    2.662,
+    1.583
+  ],
+  "tokens": {
+    "in": 4456,
+    "out": 152
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "287cd61200171f5e0d9ef7c872d725f82334058678f0a0582ef83e424730be01",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You want to request office callback: date Saturday December 26th, time 9 am. Say a clear yes when the agent reads it back.",
+    "persona": "a rushed commuter who talks fast and wants this done in one minute",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Petra",
+      "phone": "213-555-0184",
+      "unit_number": "4B"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 409638597
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "02d3de7877c645ed8f1b611ff9a44181009f3338e3fd88b4f1b8ac0cc1a4553c",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000453,
+  "started": "2026-12-11T19:22:06+05:30",
+  "wall_seconds": 28.1,
+  "loadavg": 22.2,
+  "final_error": false
+}

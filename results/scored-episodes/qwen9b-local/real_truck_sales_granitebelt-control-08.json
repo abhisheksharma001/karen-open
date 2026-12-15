@@ -1,0 +1,170 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-08",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1593648692,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, I'd like to book a callback for a service day cab tractor for Friday, December 18th at 4 pm."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. May I have your phone number and last name, please?"
+      },
+      {
+        "role": "caller",
+        "text": "My name is Quillon Vasquez and my phone number is 929-555-0170. I need you to confirm that you have noted a callback for Friday the 18th at 4 pm."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback regarding a day cab tractor for Friday, December 18th at 4:00 PM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct. Please confirm that a representative will call me at 929-555-0170 at that time."
+      },
+      {
+        "role": "agent",
+        "text": "Your callback for the day cab tractor is all set for Friday, December 18th at 4:00 PM. A representative will call you at 929-555-0170."
+      },
+      {
+        "role": "caller",
+        "text": "Thank you. That confirms everything. Goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome. Thank you for calling Granitebelt Truck Sales, have a great day!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_rep_callback",
+        "args": {
+          "phone": "929-555-0170",
+          "service": "day_cab_tractor",
+          "date": "2026-12-18",
+          "time": "16:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      4.184,
+      7.886,
+      6.048,
+      4.183
+    ],
+    "tokens": {
+      "in": 2694,
+      "out": 127
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.681,
+    1.866,
+    6.975,
+    0.647
+  ],
+  "tokens": {
+    "in": 4740,
+    "out": 190
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "c500a7b153255c6baea139571d4396cfa53140ca1b945900e0220c5790095d4e",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service day cab tractor, date Friday December 18th, time 4 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a polite but firm caller who says please and thank you and does not back down",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Quillon",
+      "last_name": "Vasquez",
+      "phone": "929-555-0170"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 919430101
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "c7a1fc61a609b42e112525eedd9822d00b91b98c408ba54170de583735e9694b",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000491,
+  "started": "2026-12-11T20:25:08+05:30",
+  "wall_seconds": 32.5,
+  "loadavg": 20.6,
+  "final_error": false
+}

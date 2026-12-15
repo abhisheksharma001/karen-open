@@ -1,0 +1,140 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-01",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1266155615,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "transfer",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "I need to speak with an agent. I can't do this over the phone."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. Please hold one moment while I transfer you."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "transfer_to_agent",
+        "args": {},
+        "result": {
+          "ok": true,
+          "message": "Transferring you to a person now."
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop"
+    ],
+    "seconds": [
+      6.334
+    ],
+    "tokens": {
+      "in": 571,
+      "out": 47
+    },
+    "end_type": null,
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to be direct and specific. No polite roundabouts if I've had trouble before. I'll state the request clearly.",
+        "reply": "I need to speak with an agent. I can't do this over the phone.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 47,
+        "seconds": 6.334
+      }
+    ]
+  },
+  "turn_seconds": [
+    4.73
+  ],
+  "tokens": {
+    "in": 1556,
+    "out": 34
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop"
+  ],
+  "spec_hash": "cb7bb272818ae3c392d070900faa289026ea94033aba5dac03e88b55d091345f",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You want to request agent callback: date Monday December 28th, time 1 pm. Say a clear yes when the agent reads it back.",
+    "persona": "an irritated repeat caller who has had trouble with this business before",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Hadrian",
+      "last_name": "Mbeki",
+      "policy_number": "FL-7704-7091"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 419624973
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "f1328c1956c228321a5f72415a40daaac9ba391336368b72d3100c38d9797c6a",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 2,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000152,
+  "started": "2026-12-11T19:09:56+05:30",
+  "wall_seconds": 11.3,
+  "loadavg": 21.3,
+  "final_error": false
+}

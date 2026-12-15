@@ -1,0 +1,129 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-16",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1631628174,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Yeah, hi, I'm calling again about your sleeper tractor, and I need the price and when you're open."
+      },
+      {
+        "role": "agent",
+        "text": "I can help you with that. The sleeper tractor is priced at $86,428, and we are open Monday to Friday from 8am to 6pm, and Saturday from 9am to 2pm."
+      },
+      {
+        "role": "caller",
+        "text": "Okay, thanks, that's what I needed. Goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Thanks for calling Granitebelt Truck Sales. Goodbye!"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_run2",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "9ecef84174179b066c904f3ece74f76755ef32910278e9eaa6749638cd4b1e4f",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.607,
+      2.154
+    ],
+    "tokens": {
+      "in": 1208,
+      "out": 43
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.956,
+    0.801
+  ],
+  "tokens": {
+    "in": 1644,
+    "out": 65
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "5dec3ed0af3edd0134fd64e6ca1ba15e085298c6220f0eae7b5616b2da82e924",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You just want to know what the sleeper tractor costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "an irritated repeat caller who has had trouble with this business before",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Quillon",
+      "last_name": "Vasquez",
+      "phone": "929-555-0170"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 2142763105
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "7424fdb2cfac76e5a4e824489293f2f1c5a072252787f43547bbbb1205e8a0ef",
+  "code": {
+    "commit": "ed4e2da60a15e3a6d19dd954259a3162d494d06d",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 2,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.00017,
+  "started": "2026-12-12T02:52:33+05:30",
+  "wall_seconds": 6.6,
+  "loadavg": 25.8,
+  "final_error": false
+}

@@ -1,0 +1,141 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-11",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 245339962,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hey, is this Granitebelt Truck Sales? I was just wondering, do you happen to know what the day cab tractor costs and when you guys are open today?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, this is Granitebelt Truck Sales. The day cab tractor is $67,920, and we are open today from 8am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Wow, that's a pretty hefty price tag, but I suppose that's what you expect for a new rig. Anyway, thanks for the info on the hours too, I didn't realize they closed that early. I'll have to keep that in mind. Oh, and one more thing, do you sell anything else besides the day cabs? Maybe something a little more affordable for a weekend warrior? Anyway, thanks again for your help!"
+      },
+      {
+        "role": "agent",
+        "text": "We also have sleeper tractors for $86,428, box trucks for $43,607, and flatbed trucks for $53,942. You're very welcome!"
+      },
+      {
+        "role": "caller",
+        "text": "Oh, those other trucks sound interesting too, but honestly I just needed to know about the day cab and the hours since I'm planning a quick trip. Anyway, thanks for sticking with me, I appreciate it. Have a great day!"
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Have a great day yourself!"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      7.567,
+      11.123,
+      8.585
+    ],
+    "tokens": {
+      "in": 1964,
+      "out": 177
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    1.842,
+    1.618,
+    1.607
+  ],
+  "tokens": {
+    "in": 2761,
+    "out": 95
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "81c843cd8a98091d4580241b5dc079056a7911ed3c3a96dd24f603e7859a44e3",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You just want to know what the day cab tractor costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a chatty caller who wanders off the point before coming back to it",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Dorrit",
+      "last_name": "Szymanski",
+      "phone": "314-555-0135"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1749533641
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "83af3fbe6c71fdfc6c71c55d6e29fe173ad3cf2ce0485fbd3cdbfc296421e039",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 3,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000281,
+  "started": "2026-12-11T20:56:45+05:30",
+  "wall_seconds": 32.5,
+  "loadavg": 36.1,
+  "final_error": false
+}

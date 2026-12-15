@@ -1,0 +1,182 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-05",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1681837417,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm calling about the service box trucks in stock. Can you hurry up and tell me what's available?"
+      },
+      {
+        "role": "agent",
+        "text": "We have box trucks available for $43,607. Would you like to book a callback with a sales representative to discuss them?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, please book a callback. I want to come see one on Saturday, December 26th at 1 pm. Can you hurry and get that arranged?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. May I have your phone number and last name, please?"
+      },
+      {
+        "role": "caller",
+        "text": "My name is Quillon Vasquez and my number is 929-555-0170. Please hurry and get that scheduled for the 26th at 1 pm."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, I have you down for a callback regarding a box truck on December 26th at 13:00. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct. Please hurry and confirm that everything is set."
+      },
+      {
+        "role": "agent",
+        "text": "Everything is set. Your callback is confirmed for December 26th at 1 pm."
+      },
+      {
+        "role": "caller",
+        "text": "Great, thank you. I'll wait for the call. Bye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome. Thank you for calling Granitebelt Truck Sales, have a great day!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 7,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-26",
+          "phone": "929-555-0170",
+          "service": "box_truck",
+          "time": "13:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      4.112,
+      5.118,
+      6.134,
+      3.814,
+      5.329
+    ],
+    "tokens": {
+      "in": 3412,
+      "out": 138
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.717,
+    2.282,
+    1.53,
+    2.698,
+    2.074
+  ],
+  "tokens": {
+    "in": 5766,
+    "out": 189
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "4f992931f82f2fe4782b69320d158fa4a2e65c90c5610cf7e0ee34c7ecf03260",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service box truck, date Saturday December 26th, time 1 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Quillon",
+      "last_name": "Vasquez",
+      "phone": "929-555-0170"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 455059663
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "00a6af262baf95f5e3a39d3b6e21b549afd22a81a98512e10ff6e2b3fc026669",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000583,
+  "started": "2026-12-11T19:53:17+05:30",
+  "wall_seconds": 34.0,
+  "loadavg": 18.7,
+  "final_error": false
+}

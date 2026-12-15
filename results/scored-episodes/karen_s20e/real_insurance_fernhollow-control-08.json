@@ -1,0 +1,129 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-08",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 453486045,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, I'd like to know what the rush certificate fee costs, and when you're open. Please be quick, I haven't got all day."
+      },
+      {
+        "role": "agent",
+        "text": "The rush certificate fee is $20, and we are open Monday through Friday from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Twenty dollars, okay, thank you. That's all I needed, goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Thank you for calling Fernhollow Family Insurance, have a great day."
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20e",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "c3d144e1020a598020c7f2a51e16ebd8a15457c2f0aa5a5079d79c5c302cb7a1",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.957,
+      2.264
+    ],
+    "tokens": {
+      "in": 1218,
+      "out": 53
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.831,
+    1.179
+  ],
+  "tokens": {
+    "in": 1589,
+    "out": 53
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "2b2e95fc777f5939cecafbc438c0f810813a816e2d922628af2b7eeb5c7e95e5",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the rush certificate fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Hadrian",
+      "last_name": "Mbeki",
+      "policy_number": "FL-7704-7091"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 907081635
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "26ebe465a73d4fd41ebd5e7d81852fefbf57883169e0e75621e561b22507405d",
+  "code": {
+    "commit": "5ca513cc4b62971f0098c1de00fdf0997bba72d0",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 2,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000161,
+  "started": "2026-12-14T13:04:04+05:30",
+  "wall_seconds": 7.3,
+  "loadavg": 12.6,
+  "final_error": false
+}

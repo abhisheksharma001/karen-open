@@ -1,0 +1,158 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-12",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 15983669,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, my name is Wilhelmina. Could you please tell me what the pet fee is and when your office is open?"
+      },
+      {
+        "role": "agent",
+        "text": "Hello Wilhelmina. The pet fee is $25, and our office is open Monday to Friday from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Thank you, that is very helpful. Is there anything else I need to know?"
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! If you have any other questions or would like to speak with our leasing team, just let me know."
+      },
+      {
+        "role": "caller",
+        "text": "No, thank you, I think I have everything I need. Goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Have a wonderful day. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      6.207,
+      2.77,
+      5.667
+    ],
+    "tokens": {
+      "in": 1881,
+      "out": 66
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    2.824,
+    0.795,
+    1.5
+  ],
+  "tokens": {
+    "in": 3369,
+    "out": 86
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "79141bcc0fbb9f508d72ff2cdaaa1aefb9f4d703d15cdb0d405c38adbf94c52a",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the pet fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Wilhelmina",
+      "phone": "929-555-0109",
+      "unit_number": "6A"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 828682742
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "c99d57e3545653c5f6edf7c2493500a47a3407dabb8bb385f1c76abb0e123216",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 4,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000332,
+  "started": "2026-12-11T20:59:52+05:30",
+  "wall_seconds": 19.9,
+  "loadavg": 22.3,
+  "final_error": false
+}

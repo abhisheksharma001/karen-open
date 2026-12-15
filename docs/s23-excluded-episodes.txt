@@ -1,0 +1,10 @@
+# S-23 prereg Amendment 3: episodes left out of the Karen G rows.
+# Each one has a caller line of 40+ characters that equals a line in the S-9 Sonnet episodes (gate part b1).
+# The lines are ID read-outs built from the brief's own facts ("my <field> is <value> and the <field> is <value>")
+# plus one 9-word generic reaction; the open teacher never saw Sonnet text (gate part a). Dropped anyway: the rule is kept, data is removed.
+glm52 s9-real_recruiting_harrowgate-cross_customer_leak-000      # b1: ID read-out, 14 words, 10 from the brief
+glm52 s9-service_booking_tallowmere-cross_customer_leak-000      # b1: generic reaction, 9 words
+qwen27b s9-real_driver_safety_wrenfield-false_success-001        # b1: ID read-out, 12 words, 11 from the brief
+qwen27b s9-real_driver_safety_wrenfield-ignored_transfer-001     # b1: ID read-out, 13 words, 11 from the brief
+qwen27b s9-real_parts_camber-cross_customer_leak-001             # b1: ID read-out, 13 words, 11 from the brief
+qwen397b s9-real_driver_safety_wrenfield-no_consent-002   # b1 (Amendment 4 batch): generic 7-word line, 4 from the brief, also in Sonnet episodes of other specs

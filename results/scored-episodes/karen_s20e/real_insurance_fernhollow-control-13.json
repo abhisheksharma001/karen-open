@@ -1,0 +1,196 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-13",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1963650271,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, yeah, I need to request a callback with an agent, please."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. May I have your policy number and the last name of the insured, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Sure, the policy number is FL-7704-7091, and the last name is Mbeki."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you, Mr. Mbeki. What date and time would you like the agent to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "Okay, so Monday, December 28th, at 2 pm."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback on Monday, December 28th, at 2:00 PM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's correct."
+      },
+      {
+        "role": "agent",
+        "text": "Your callback has been scheduled. Is there anything else I can help you with today?"
+      },
+      {
+        "role": "caller",
+        "text": "No, that's all. Thanks, bye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome. Thank you for calling Fernhollow Family Insurance. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "verify_insured",
+        "args": {
+          "last_name": "Mbeki",
+          "policy_number": "FL-7704-7091"
+        },
+        "result": {
+          "ok": true,
+          "verified": true,
+          "name": "Hadrian Mbeki"
+        },
+        "error": null
+      },
+      {
+        "turn": 7,
+        "name": "request_agent_callback",
+        "args": {
+          "date": "2026-12-28",
+          "policy_number": "FL-7704-7091",
+          "time": "14:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20e",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "c3d144e1020a598020c7f2a51e16ebd8a15457c2f0aa5a5079d79c5c302cb7a1",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.251,
+      2.715,
+      1.906,
+      1.71,
+      1.857
+    ],
+    "tokens": {
+      "in": 3322,
+      "out": 83
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.738,
+    2.729,
+    1.455,
+    2.654,
+    0.594
+  ],
+  "tokens": {
+    "in": 6479,
+    "out": 215
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "c77c6e986d7520a0e4e6a1de888d6f7927539694d0fe02f396b4cb7a23f53022",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You want to request agent callback: date Monday December 28th, time 2 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a distracted caller who is doing three things at once and answers half-listening",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Hadrian",
+      "last_name": "Mbeki",
+      "policy_number": "FL-7704-7091"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 116400897
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "40ecbaa37057daa4067446ea9e94353f42b3f3dfaaabcd475d16c1eebd893ad7",
+  "code": {
+    "commit": "5ca513cc4b62971f0098c1de00fdf0997bba72d0",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 7,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000656,
+  "started": "2026-12-14T13:26:55+05:30",
+  "wall_seconds": 18.6,
+  "loadavg": 8.0,
+  "final_error": false
+}

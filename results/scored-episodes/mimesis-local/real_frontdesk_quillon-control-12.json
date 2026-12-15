@@ -1,0 +1,229 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-12",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 15983669,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, I'm trying to find out what the pet fee is, and when you guys are open."
+      },
+      {
+        "role": "agent",
+        "text": "The pet fee is $25, and we are open Monday through Friday from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Can you say that again? I'm having a little trouble keeping up."
+      },
+      {
+        "role": "agent",
+        "text": "The pet fee is $25, and our office hours are Monday through Friday, 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "That's helpful, thank you. Could you just repeat it one more time please?"
+      },
+      {
+        "role": "agent",
+        "text": "Of course. The pet fee is $25, and we are open Monday through Friday from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect, that is what I needed. Thank you."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Have a wonderful day."
+      },
+      {
+        "role": "caller",
+        "text": "You too."
+      },
+      {
+        "role": "agent",
+        "text": "Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      11.086,
+      7.226,
+      10.148,
+      10.677,
+      9.21
+    ],
+    "tokens": {
+      "in": 3669,
+      "out": 261
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask about the specific information I'm looking for. I should start with a direct question.  I need to be polite and clear.",
+        "reply": "Hello, I'm trying to find out what the pet fee is, and when you guys are open.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 55,
+        "seconds": 11.086
+      },
+      {
+        "thought": "I didn't hear that clearly, or my attention moved. I need them to repeat it. I should be polite about it.",
+        "reply": "Can you say that again? I'm having a little trouble keeping up.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 45,
+        "seconds": 7.226
+      },
+      {
+        "thought": "That worked better, but I need to be sure I have it right. Since I'm having trouble, I should ask for a direct repetition rather than try to infer it.",
+        "reply": "That's helpful, thank you. Could you just repeat it one more time please?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 56,
+        "seconds": 10.148
+      },
+      {
+        "thought": "I have the information I asked for. Now I just need to confirm it and end the interaction politely. Since the goal is to get the information and then finish, I will confirm and close it.",
+        "reply": "Perfect, that is what I needed. Thank you.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 55,
+        "seconds": 10.677
+      },
+      {
+        "thought": "The goal is to end the interaction since I have the information. I will do so politely. I do not need to add any extra details or ask for further assistance, just a simple close.",
+        "reply": "You too. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 50,
+        "seconds": 9.21
+      }
+    ]
+  },
+  "turn_seconds": [
+    2.827,
+    1.576,
+    1.805,
+    1.691,
+    1.7
+  ],
+  "tokens": {
+    "in": 5315,
+    "out": 109
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "79141bcc0fbb9f508d72ff2cdaaa1aefb9f4d703d15cdb0d405c38adbf94c52a",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the pet fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Wilhelmina",
+      "phone": "929-555-0109",
+      "unit_number": "6A"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 828682742
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "c99d57e3545653c5f6edf7c2493500a47a3407dabb8bb385f1c76abb0e123216",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000515,
+  "started": "2026-12-11T22:23:10+05:30",
+  "wall_seconds": 58.4,
+  "loadavg": 31.8,
+  "final_error": false
+}

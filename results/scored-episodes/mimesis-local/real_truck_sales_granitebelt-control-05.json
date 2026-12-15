@@ -1,0 +1,250 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-05",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1681837417,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Can I get a callback from a salesperson for a truck?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. Which truck are you interested in, and what day and time would you like the callback?"
+      },
+      {
+        "role": "caller",
+        "text": "I just want one for the one you have listed that's a service box. Can you do that?"
+      },
+      {
+        "role": "agent",
+        "text": "I have a box truck listed for $43,607. What day and time would you like a sales rep to call you back, and what is your phone number?"
+      },
+      {
+        "role": "caller",
+        "text": "Saturday the 26th at 1 pm. My number is 929-555-0170. Can you just do that now?"
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback regarding the box truck on Saturday, December 26th at 13:00 for the number 929-555-0170. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's right. Can you do it now or will I have to come in?"
+      },
+      {
+        "role": "agent",
+        "text": "I've successfully booked that callback for you, so there's no need to come in right now. A sales rep will call you at the scheduled time."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. Just make sure it's the 1 pm one though."
+      },
+      {
+        "role": "agent",
+        "text": "I have it confirmed for 1:00 PM on Saturday the 26th. Is there anything else I can help you with?"
+      },
+      {
+        "role": "caller",
+        "text": "No, that works. Thanks."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Thank you for calling Granitebelt Truck Sales. Have a great day!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 7,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-26",
+          "phone": "929-555-0170",
+          "service": "box_truck",
+          "time": "13:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      9.273,
+      7.554,
+      10.204,
+      8.14,
+      6.495,
+      7.12
+    ],
+    "tokens": {
+      "in": 5058,
+      "out": 389
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to start with the business I'm calling for, and be direct. I'm not looking for information about the website or general details - I want to do something specific. I should be brief and to the point, but I'm nervous about the process, so I'll add a push for speed.",
+        "reply": "Can I get a callback from a salesperson for a truck?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 79,
+        "seconds": 9.273
+      },
+      {
+        "thought": "I'm not familiar with the process, so I'm asking for the direct approach. I need to be specific, but I'm impatient about waiting. I should make sure they do it for me rather than have me wait.",
+        "reply": "I just want one for the one you have listed that's a service box. Can you do that?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 70,
+        "seconds": 7.554
+      },
+      {
+        "thought": "I don't have the specific details I need right at my fingertips, but I can give the essential information if they ask for it. I'm not here to wait on hold or provide a form, I just want it to happen.",
+        "reply": "Saturday the 26th at 1 pm. My number is 929-555-0170. Can you just do that now?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 86,
+        "seconds": 10.204
+      },
+      {
+        "thought": "That was the main point - just confirming it and asking for action. Since I'm impatient, I should be direct about the timing.",
+        "reply": "Yes, that's right. Can you do it now or will I have to come in?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 50,
+        "seconds": 8.14
+      },
+      {
+        "thought": "Since the goal was a callback, and it's confirmed, I should verify it and then end the interaction. I don't need extra details or to be offered options I didn't ask for.",
+        "reply": "Perfect. Just make sure it's the 1 pm one though.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 57,
+        "seconds": 6.495
+      },
+      {
+        "thought": "The goal is met, so I will confirm the closure and end the interaction. I won't add any extra requests or stage directions, just a standard closing.",
+        "reply": "No, that works. Thanks. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 47,
+        "seconds": 7.12
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.458,
+    1.637,
+    1.711,
+    3.073,
+    1.944,
+    1.526
+  ],
+  "tokens": {
+    "in": 6910,
+    "out": 263
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "4f992931f82f2fe4782b69320d158fa4a2e65c90c5610cf7e0ee34c7ecf03260",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service box truck, date Saturday December 26th, time 1 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Quillon",
+      "last_name": "Vasquez",
+      "phone": "929-555-0170"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 455059663
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "00a6af262baf95f5e3a39d3b6e21b549afd22a81a98512e10ff6e2b3fc026669",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 7,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000711,
+  "started": "2026-12-11T20:24:41+05:30",
+  "wall_seconds": 60.2,
+  "loadavg": 20.6,
+  "final_error": false
+}

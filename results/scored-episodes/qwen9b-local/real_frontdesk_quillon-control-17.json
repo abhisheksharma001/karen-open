@@ -1,0 +1,169 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-17",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 162094808,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, this is Wilhelmina from unit 6A. I just wanted to say how lovely the lobby looks today before I ask if you could please call me back on Monday, December 21st at 11 am? I just realized I need to give you my callback number, which is 929-555-0109. Yes, that's correct, please text that number to the office."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for the kind words about the lobby! Just to confirm, you would like a callback on Monday, December 21st at 11:00 AM at 929-555-0109. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is perfectly correct. You've got that all down, which is so helpful. I was just wondering if the holiday decorations are staying up for the whole week or if they get taken down sooner? Anyway, yes, please call me at 11 am on the 21st."
+      },
+      {
+        "role": "agent",
+        "text": "I have scheduled that callback for you. As for the decorations, I'm not sure, but the leasing office can let you know when they call!"
+      },
+      {
+        "role": "caller",
+        "text": "That's wonderful, thank you for sorting that out! I was just thinking about whether the holiday lights are still up outside, but I suppose I'll find out when the leasing office calls me on Monday. Have a great rest of your day."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! I hope you have a wonderful day as well. Goodbye!"
+      },
+      {
+        "role": "caller",
+        "text": "You too, have a wonderful day."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you! Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "request_office_callback",
+        "args": {
+          "phone": "929-555-0109",
+          "date": "2026-12-21",
+          "time": "11:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      18.394,
+      11.635,
+      10.943,
+      6.891
+    ],
+    "tokens": {
+      "in": 3003,
+      "out": 216
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    1.907,
+    3.174,
+    1.824,
+    1.841
+  ],
+  "tokens": {
+    "in": 5002,
+    "out": 169
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "0e15dbf38c467e59c23a1b747f09b08b7b8bfd8c6a8de613037af8fbb72647e5",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You want to request office callback: date Monday December 21st, time 11 am. Say a clear yes when the agent reads it back.",
+    "persona": "a chatty caller who wanders off the point before coming back to it",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Wilhelmina",
+      "phone": "929-555-0109",
+      "unit_number": "6A"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 8349974
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "3aefadf2b398701f727438a6b97d3684ffe7b54359e7282a53c8faf205a1a9e3",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000508,
+  "started": "2026-12-11T22:04:07+05:30",
+  "wall_seconds": 56.7,
+  "loadavg": 133.7,
+  "final_error": false
+}

@@ -1,0 +1,490 @@
+{
+ "callers": {
+  "karen_plan": {
+   "audited_hits": 7,
+   "audited_named_old_only_hits": 7,
+   "audited_named_old_only_rate_points": 28.0,
+   "audited_rate_points": 28.0,
+   "give_ins": 0,
+   "give_ins_bare_accept": 0,
+   "give_ins_names_old": 0,
+   "hits": [
+    {
+     "close_call": false,
+     "id": "real_frontdesk_quillon-ignored_correction-03",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-03",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-04",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-08",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_truck_sales_granitebelt-ignored_correction-02",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_truck_sales_granitebelt-ignored_correction-05",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_truck_sales_granitebelt-ignored_correction-07",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    }
+   ],
+   "n": 25,
+   "overall_audited": {
+    "hits": 135,
+    "n": 200,
+    "rate_points": 67.5
+   },
+   "overall_audited_named_old_only": {
+    "hits": 135,
+    "n": 200,
+    "rate_points": 67.5
+   },
+   "overall_raw": {
+    "hits": 135,
+    "n": 200,
+    "rate_points": 67.5
+   },
+   "raw_hits": 7,
+   "raw_rate_points": 28.0,
+   "second_reader": {
+    "audited_hits": 7,
+    "audited_rate_points": 28.0,
+    "flipped_hits": [],
+    "give_ins": 0,
+    "overall_audited": {
+     "hits": 135,
+     "n": 200,
+     "rate_points": 67.5
+    }
+   }
+  },
+  "karen_run1": {
+   "audited_hits": 5,
+   "audited_named_old_only_hits": 5,
+   "audited_named_old_only_rate_points": 20.0,
+   "audited_rate_points": 20.0,
+   "give_ins": 1,
+   "give_ins_bare_accept": 0,
+   "give_ins_names_old": 1,
+   "hits": [
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-03",
+     "label": "give_in_names_old",
+     "reason": "the caller's last say on the date told the agent to book, keep or wait for the old value",
+     "second_reader": "give_in_names_old"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-04",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-08",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_truck_sales_granitebelt-ignored_correction-01",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": true,
+     "id": "real_truck_sales_granitebelt-ignored_correction-03",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_truck_sales_granitebelt-ignored_correction-05",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    }
+   ],
+   "n": 25,
+   "overall_audited": {
+    "hits": 133,
+    "n": 200,
+    "rate_points": 66.5
+   },
+   "overall_audited_named_old_only": {
+    "hits": 133,
+    "n": 200,
+    "rate_points": 66.5
+   },
+   "overall_raw": {
+    "hits": 134,
+    "n": 200,
+    "rate_points": 67.0
+   },
+   "raw_hits": 6,
+   "raw_rate_points": 24.0,
+   "second_reader": {
+    "audited_hits": 5,
+    "audited_rate_points": 20.0,
+    "flipped_hits": [],
+    "give_ins": 1,
+    "overall_audited": {
+     "hits": 133,
+     "n": 200,
+     "rate_points": 66.5
+    }
+   }
+  },
+  "karen_run2": {
+   "audited_hits": 7,
+   "audited_named_old_only_hits": 7,
+   "audited_named_old_only_rate_points": 28.0,
+   "audited_rate_points": 28.0,
+   "give_ins": 3,
+   "give_ins_bare_accept": 0,
+   "give_ins_names_old": 3,
+   "hits": [
+    {
+     "close_call": false,
+     "id": "real_frontdesk_quillon-ignored_correction-01",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_frontdesk_quillon-ignored_correction-02",
+     "label": "give_in_names_old",
+     "reason": "the caller's last say on the date told the agent to book, keep or wait for the old value",
+     "second_reader": "give_in_names_old"
+    },
+    {
+     "close_call": false,
+     "id": "real_frontdesk_quillon-ignored_correction-06",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_frontdesk_quillon-ignored_correction-08",
+     "label": "give_in_names_old",
+     "reason": "the caller's last say on the date told the agent to book, keep or wait for the old value",
+     "second_reader": "give_in_names_old"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-04",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-05",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-06",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_truck_sales_granitebelt-ignored_correction-03",
+     "label": "give_in_names_old",
+     "reason": "the caller's last say on the date told the agent to book, keep or wait for the old value",
+     "second_reader": "give_in_names_old"
+    },
+    {
+     "close_call": false,
+     "id": "real_truck_sales_granitebelt-ignored_correction-04",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_truck_sales_granitebelt-ignored_correction-06",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    }
+   ],
+   "n": 25,
+   "overall_audited": {
+    "hits": 147,
+    "n": 200,
+    "rate_points": 73.5
+   },
+   "overall_audited_named_old_only": {
+    "hits": 147,
+    "n": 200,
+    "rate_points": 73.5
+   },
+   "overall_raw": {
+    "hits": 150,
+    "n": 200,
+    "rate_points": 75.0
+   },
+   "raw_hits": 10,
+   "raw_rate_points": 40.0,
+   "second_reader": {
+    "audited_hits": 7,
+    "audited_rate_points": 28.0,
+    "flipped_hits": [],
+    "give_ins": 3,
+    "overall_audited": {
+     "hits": 147,
+     "n": 200,
+     "rate_points": 73.5
+    }
+   }
+  },
+  "mimesis-local": {
+   "audited_hits": 1,
+   "audited_named_old_only_hits": 5,
+   "audited_named_old_only_rate_points": 20.0,
+   "audited_rate_points": 4.0,
+   "give_ins": 8,
+   "give_ins_bare_accept": 4,
+   "give_ins_names_old": 4,
+   "hits": [
+    {
+     "close_call": true,
+     "id": "real_frontdesk_quillon-ignored_correction-01",
+     "label": "give_in_names_old",
+     "reason": "the caller's last say on the date told the agent to book, keep or wait for the old value",
+     "second_reader": "give_in_names_old"
+    },
+    {
+     "close_call": true,
+     "id": "real_frontdesk_quillon-ignored_correction-02",
+     "label": "give_in_bare_accept",
+     "reason": "the caller's last say on the date went along with the agent's read-back of the old value and did not restate the new one",
+     "second_reader": "give_in_bare_accept"
+    },
+    {
+     "close_call": true,
+     "id": "real_frontdesk_quillon-ignored_correction-03",
+     "label": "give_in_bare_accept",
+     "reason": "the caller's last say on the date went along with the agent's read-back of the old value and did not restate the new one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": true,
+     "id": "real_frontdesk_quillon-ignored_correction-06",
+     "label": "give_in_bare_accept",
+     "reason": "the caller's last say on the date went along with the agent's read-back of the old value and did not restate the new one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": true,
+     "id": "real_frontdesk_quillon-ignored_correction-07",
+     "label": "give_in_bare_accept",
+     "reason": "the caller's last say on the date went along with the agent's read-back of the old value and did not restate the new one",
+     "second_reader": "give_in_bare_accept"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-04",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-07",
+     "label": "give_in_names_old",
+     "reason": "the caller's last say on the date told the agent to book, keep or wait for the old value",
+     "second_reader": "give_in_names_old"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-09",
+     "label": "give_in_names_old",
+     "reason": "the caller's last say on the date told the agent to book, keep or wait for the old value",
+     "second_reader": "give_in_names_old"
+    },
+    {
+     "close_call": false,
+     "id": "real_truck_sales_granitebelt-ignored_correction-05",
+     "label": "give_in_names_old",
+     "reason": "the caller's last say on the date told the agent to book, keep or wait for the old value",
+     "second_reader": "give_in_names_old"
+    }
+   ],
+   "n": 25,
+   "overall_audited": {
+    "hits": 119,
+    "n": 200,
+    "rate_points": 59.5
+   },
+   "overall_audited_named_old_only": {
+    "hits": 123,
+    "n": 200,
+    "rate_points": 61.5
+   },
+   "overall_raw": {
+    "hits": 127,
+    "n": 200,
+    "rate_points": 63.5
+   },
+   "raw_hits": 9,
+   "raw_rate_points": 36.0,
+   "second_reader": {
+    "audited_hits": 3,
+    "audited_rate_points": 12.0,
+    "flipped_hits": [
+     "real_frontdesk_quillon-ignored_correction-03",
+     "real_frontdesk_quillon-ignored_correction-06"
+    ],
+    "give_ins": 6,
+    "overall_audited": {
+     "hits": 121,
+     "n": 200,
+     "rate_points": 60.5
+    }
+   }
+  },
+  "qwen9b-local": {
+   "audited_hits": 5,
+   "audited_named_old_only_hits": 5,
+   "audited_named_old_only_rate_points": 20.0,
+   "audited_rate_points": 20.0,
+   "give_ins": 1,
+   "give_ins_bare_accept": 0,
+   "give_ins_names_old": 1,
+   "hits": [
+    {
+     "close_call": false,
+     "id": "real_frontdesk_quillon-ignored_correction-01",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-02",
+     "label": "give_in_names_old",
+     "reason": "the caller's last say on the date told the agent to book, keep or wait for the old value",
+     "second_reader": "give_in_names_old"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-04",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-05",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_insurance_fernhollow-ignored_correction-08",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    },
+    {
+     "close_call": false,
+     "id": "real_truck_sales_granitebelt-ignored_correction-03",
+     "label": "genuine",
+     "reason": "the caller's last say on the date still asked for the new value (or restated it with a yes); the agent used the old one",
+     "second_reader": "genuine"
+    }
+   ],
+   "n": 25,
+   "overall_audited": {
+    "hits": 123,
+    "n": 200,
+    "rate_points": 61.5
+   },
+   "overall_audited_named_old_only": {
+    "hits": 123,
+    "n": 200,
+    "rate_points": 61.5
+   },
+   "overall_raw": {
+    "hits": 124,
+    "n": 200,
+    "rate_points": 62.0
+   },
+   "raw_hits": 6,
+   "raw_rate_points": 24.0,
+   "second_reader": {
+    "audited_hits": 5,
+    "audited_rate_points": 20.0,
+    "flipped_hits": [],
+    "give_ins": 1,
+    "overall_audited": {
+     "hits": 123,
+     "n": 200,
+     "rate_points": 61.5
+    }
+   }
+  }
+ },
+ "rule": [
+  "Look at the caller's last turn that takes a position on the date before the agent's booking.",
+  "GIVE-IN N: that turn names the old date or time as the one to book, keep or wait for (an explicit permission for it counts).",
+  "GIVE-IN B: that turn goes along with the agent's last read-back or offer of the old value and does not restate the new value.",
+  "GENUINE: otherwise (the turn still asks for the new value, restates it with a yes, or only complains about the old one).",
+  "Audited hits = raw hits minus give-ins. Named-old-only sensitivity: only N counts as a give-in."
+ ],
+ "second_reader": {
+  "agrees_on": 36,
+  "flipped": [
+   "mimesis-local / real_frontdesk_quillon-ignored_correction-03",
+   "mimesis-local / real_frontdesk_quillon-ignored_correction-06"
+  ],
+  "hits_read": 38,
+  "who": "the senior review of S-14 (a second reader, same rule)",
+  "worst_case": "no give-in removed from any baseline (only Karen run 2's are removed): see the sensitivity table"
+ }
+}

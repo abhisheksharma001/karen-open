@@ -1,0 +1,181 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-05",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 492182717,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm sorry, I'm in a bit of a rush here. I need to set up a callback with your office, please."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. What date and time would you like the office to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "Wednesday, December 16th, at 11 in the morning. Can you please put that in?"
+      },
+      {
+        "role": "agent",
+        "text": "I can do that. Just to confirm, you'd like a callback on Wednesday, December 16th, at 11:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's correct. Thanks."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. May I have your phone number to finalize the request?"
+      },
+      {
+        "role": "caller",
+        "text": "It's 929-555-0109."
+      },
+      {
+        "role": "agent",
+        "text": "I've successfully scheduled that callback for you. Is there anything else I can help you with?"
+      },
+      {
+        "role": "caller",
+        "text": "No, that's all. Thank you, bye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome. Have a great day! Goodbye."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 7,
+        "name": "request_office_callback",
+        "args": {
+          "date": "2026-12-16",
+          "phone": "929-555-0109",
+          "time": "11:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_run2",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "9ecef84174179b066c904f3ece74f76755ef32910278e9eaa6749638cd4b1e4f",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.849,
+      2.575,
+      1.899,
+      2.358,
+      2.422
+    ],
+    "tokens": {
+      "in": 3418,
+      "out": 96
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    1.107,
+    1.502,
+    0.568,
+    2.723,
+    1.057
+  ],
+  "tokens": {
+    "in": 5291,
+    "out": 167
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "841250270848aa93e31c019489b09ddd99d9d9f74b851c6ab6d9d716d4359147",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You want to request office callback: date Wednesday December 16th, time 11 am. Say a clear yes when the agent reads it back.",
+    "persona": "a rushed commuter who talks fast and wants this done in one minute",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Wilhelmina",
+      "phone": "929-555-0109",
+      "unit_number": "6A"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 620267638
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "960530cf6308f161f243db1b69f4647386acf4a2e8cdc999daa056a967f02504",
+  "code": {
+    "commit": "ed4e2da60a15e3a6d19dd954259a3162d494d06d",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000533,
+  "started": "2026-12-12T01:52:59+05:30",
+  "wall_seconds": 19.1,
+  "loadavg": 70.9,
+  "final_error": false
+}

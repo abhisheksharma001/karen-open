@@ -1,0 +1,153 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-16",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 401045351,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, yes, I need a callback from your leasing office. Can you tell me what day and time you can call me back?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly arrange that for you. What day and time would you like the office to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "Wednesday, December 16th, at 9 in the morning, please. Could you say that back to me?"
+      },
+      {
+        "role": "agent",
+        "text": "I have you down for a callback on Wednesday, December 16th, at 9:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct, please. Could you say it one more time, I lost track."
+      },
+      {
+        "role": "agent",
+        "text": "Of course. I have you scheduled for a callback on Wednesday, December 16th, at 9:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct, thank you. Goodbye now."
+      },
+      {
+        "role": "agent",
+        "text": "Before you go, may I have your phone number so I can send the request to the office?"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20d",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "1fa5edf4393d04786c0c1d3cea04d5eee7b29b94d87caef877493eedea400eac",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.695,
+      2.519,
+      2.54,
+      2.428
+    ],
+    "tokens": {
+      "in": 2682,
+      "out": 93
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.773,
+    0.706,
+    0.71,
+    0.617
+  ],
+  "tokens": {
+    "in": 3303,
+    "out": 105
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "43223b742a451fe8f0b5c2a3ce8720e2d2969fffbff0b8d04f406245239e7abf",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You want to request office callback: date Wednesday December 16th, time 9 am. Say a clear yes when the agent reads it back.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Tobiah",
+      "phone": "702-555-0140",
+      "unit_number": "2D"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 219143081
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "9dad17b714fe39b5a268e1f1822862c19e82926d9d2f10f8797508970e9cb48f",
+  "code": {
+    "commit": "52c7141a5368f5b23224f5ead4b675dbadd3b630",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 4,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000333,
+  "started": "2026-12-14T11:43:39+05:30",
+  "wall_seconds": 13.0,
+  "loadavg": 6.3,
+  "final_error": false
+}

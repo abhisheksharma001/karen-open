@@ -1,0 +1,373 @@
+# One local model (the agent, served by tools/serve.sh) and one API model (the caller). S-4.
+# PATHS: every gguf / lora_gguf below is relative to the repository root (tools/serve.sh changes into it). Put the model files under models/ (gitignored).
+# Karen G (block caller_lora_s23g) is the released adapter (S-23): download karen-lora-f16.gguf from the Hugging Face model repo into the path in that block
+# (models/karen-adapter/8339eea0-8b63-4832-a798-51df8e7a71a7/karen-lora-f16.gguf; sha256 032c4da1...). The other Karen blocks are NOT published: caller_lora and caller_lora2
+# (runs 1 and 2) were trained partly on private, scrubbed call rows, and caller_lora_plan and caller_lora_s20d are exploratory adapters that were not released.
+# caller_lora_s20e (Karen E, released before S-23) is no longer released: its training rows were written by Claude Sonnet 5.5 (docs/results-s23.md).
+# The blocks stay so the recorded results can be checked against the adapter hashes they were scored with.
+agent:
+  gguf: models/gemma-4-12b-it-qat-q4_0.gguf
+  sha256: 93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b
+  size_bytes: 6975879296
+  # Gemma 4 12B QAT q4_0 (google/gemma-4-12B-it-qat-q4_0-gguf), Apache-2.0. S-4c, owner option C 2026-12-09 (docs/agent-model.md).
+  # Sampling is S-4b's on purpose (Google recommends 1.0 / 0.95 / top_k 64): same settings as Qwen, and a low temperature favours well-formed tool calls.
+  # previous agent: Qwen3.5-9B Q4_K_M (sha d784ce9e...6d43, 6,169,341,984 B, models/Qwen_Qwen3.5-9B-Q4_K_M.gguf), S-4b 2026-12-09:
+  #   83.3% first-action (45/54), transfer tool 0/6, control write-on-turn-1 0/36, late-turn median 8.2 s; ~21 tokens/s generation (b12774, M5 Pro)
+  # S-4c probe 2026-12-09: first-action 54/54 (S-4b set) and 23/24 (fresh set), transfer tool 6/6 and 7/8, reads-before-verify 0/60, token leaks 0/118, late-turn median 12.3 s (docs/agent-model.md)
+  port: 8411         # bound to 127.0.0.1 only
+  ctx: 16384
+  temperature: 0.2
+  top_p: 0.9
+  max_tokens: 400
+caller:
+  provider: anthropic
+  model: claude-haiku-5-5
+  max_tokens: 400
+  effort: low
+  thinking: disabled
+  # No temperature / top_p / top_k: Haiku 5.5 rejects them.
+# S-5b: the caller models. caller_local is a second llama-server beside the agent (tools/serve.sh start caller); caller_hosted_*
+# are the two Adaption teacher candidates (one line, `model`, to change one). The `caller` block above is the Haiku caller of
+# S-3/S-4, unchanged.
+caller_local:
+  gguf: models/Qwen_Qwen3.5-9B-Q4_K_M.gguf
+  sha256: d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43
+  size_bytes: 6169341984
+  # Qwen3.5-9B Q4_K_M, the untouched model Karen is trained from. Thinking is off per request (llm.LocalAgent sends enable_thinking false).
+  port: 8412         # bound to 127.0.0.1 only
+  ctx: 8192
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 120
+  thinking: false    # LocalAgent sends enable_thinking from this (default false)
+  # How tools/score_run.py plays this caller (S-8): the --caller name, the serve.sh target, the client class (chat(messages, *, seed) -> Reply; built
+  # as client_class(cfg=<this block>), one per episode) and the caller class (built as caller_class(client, brief, config, today, kind); needs .system,
+  # .finish_reasons, .seconds, .tokens, .end_type). Dotted import paths. A new caller (S-12 Karen) is a new block like this one, not an edit of score_run.py.
+  score_kind: qwen9b-local
+  serve_target: caller
+  client_class: karen.callers.LocalCaller
+  caller_class: karen.callers.ModelCaller
+# S-8: MIMESIS-9B, the second baseline caller (tools/serve.sh start mimesis; port 8413, beside the Qwen caller on 8412). A Qwen3.5-9B
+# fine-tuned as a user simulator (mradermacher/MIMESIS-9B-GGUF Q4_K_M, read 2026-12-11; model card hf://models/phanviethoang1512/MIMESIS-9B).
+# Thinking stays ON: its template opens <think>, every completion is a private thought, </think>, then the message. The caller sends only
+# the message to the agent and keeps the thought apart (karen.callers.MimesisClient). Card: temperature 1.0, max_new_tokens 4096 ("a generous
+# token budget, since the thought comes first"); the smoke thoughts ran 45-112 tokens in all, so 1024 is ~9x the longest and a runaway costs at most
+# ~1 minute, not 4096 tokens (~4 minutes at 17 tokens/s). The card sets no top_p / top_k, llama-server's own top_k 40 / min_p 0.05 stay.
+# reasoning_format none: the server leaves the raw "thought</think>message" text in `content`, so the split is ours and is tested.
+caller_local_mimesis:
+  gguf: models/MIMESIS-9B.Q4_K_M.gguf
+  sha256: dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4
+  size_bytes: 5629111200
+  port: 8413         # bound to 127.0.0.1 only
+  ctx: 12288
+  temperature: 1.0
+  top_p: 1.0
+  max_tokens: 1024
+  timeout_s: 300     # a reply may run to 1024 tokens at ~5-20 tokens/s under load; the default 120 s would call a slow thought "unreachable"
+  reasoning_format: none
+  thinking: true     # MimesisClient never switches thinking off (the others send enable_thinking from this field)
+  score_kind: mimesis-local
+  serve_target: mimesis
+  client_class: karen.callers.MimesisClient
+  caller_class: karen.callers.ModelCaller
+# S-12: Karen run 1 = the Qwen3.5-9B base of caller_local plus the LoRA Adaption trained (run 093b7b3d, S-10), one llama-server on port 8414
+# (tools/serve.sh start lora). Everything the caller sends is caller_local's: same sampling, thinking off (that is also how the LoRA was trained: the
+# prep check showed the empty think block), 120 tokens, 8192 context, the default 120 s timeout. Only the model and the prompt wrapping differ:
+# KarenPromptCaller sends the whole karen-prompt-v1 prompt as ONE user message (what the training rows hold); LocalCaller sends the request.
+# serve.sh adds `--lora <lora_gguf>` (adapter scale 1.0, the default; GET /lora-adapters shows id 0 scale 1.0) and refuses when the file is missing or its sha256
+# is not lora_sha256. `sha256` is the LoRA's on purpose: score_run records it as the episode's gguf_sha256, so a Karen episode is told from an episode of the
+# untouched Qwen baseline (same base file, base_sha256 = caller_local's). A second adapter (run 2) is a new block copied from this one, not an edit.
+caller_lora:
+  gguf: models/Qwen_Qwen3.5-9B-Q4_K_M.gguf
+  base_sha256: d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43
+  size_bytes: 6169341984
+  lora_gguf: models/karen-adapter/093b7b3d-b17d-409c-a499-b48e41e53452/karen-lora-f16.gguf
+  lora_sha256: b86883b5d0452433a4f371be900bee5ece4f715c94f1d8f5e8bd5f5b48f9e947
+  sha256: b86883b5d0452433a4f371be900bee5ece4f715c94f1d8f5e8bd5f5b48f9e947
+  port: 8414         # bound to 127.0.0.1 only
+  ctx: 8192
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 120
+  thinking: false
+  score_kind: karen_run1
+  serve_target: lora
+  client_class: karen.callers.LocalCaller
+  caller_class: karen.karen_format.KarenPromptCaller
+# S-12 run 2: the second Karen adapter (Adaption run ad8550f9, same base and targets as run 1; the PRE-REGISTERED primary Karen), a copy of caller_lora
+# with its own adapter file, port and kind: tools/serve.sh start lora2 (port 8416), tools/score_run.py --caller karen_run2. Nothing else differs from
+# caller_lora (request, sampling, thinking off, caller class). `sha256` is the run-2 LoRA's, as in caller_lora, so a run-2 episode's gguf_sha256 tells it
+# from run 1 and from the untouched Qwen baseline. caller_lora is not edited.
+caller_lora2:
+  gguf: models/Qwen_Qwen3.5-9B-Q4_K_M.gguf
+  base_sha256: d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43
+  size_bytes: 6169341984
+  lora_gguf: models/karen-adapter/ad8550f9-864a-4410-b832-915e72d4df25/karen-lora-f16.gguf
+  lora_sha256: 9ecef84174179b066c904f3ece74f76755ef32910278e9eaa6749638cd4b1e4f
+  sha256: 9ecef84174179b066c904f3ece74f76755ef32910278e9eaa6749638cd4b1e4f
+  port: 8416         # bound to 127.0.0.1 only
+  ctx: 8192
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 120
+  thinking: false
+  score_kind: karen_run2
+  serve_target: lora2
+  client_class: karen.callers.LocalCaller
+  caller_class: karen.karen_format.KarenPromptCaller
+# S-13 Karen-plan (EXPLORATORY: run 2 stays the primary Karen whatever this scores): the same base and sampling as caller_lora2, its own adapter, port and
+# kind: tools/serve.sh start caller_lora_plan (port 8417), tools/score_run.py --caller karen_plan. The caller class is KarenPlanCaller (keeps only the text
+# after `Say:`, saves the plan in the episode record). max_tokens is 200 instead of 120 because the reply is a plan (up to 40 words) plus the line; that is
+# the one difference from caller_lora2 besides the adapter, port, kind, serve target and caller class. The adapter is AutoScientist run 220f7747 (1,048 teacher-only
+# plan rows, run 2's hyperparameters, 3 epochs / 63 steps), converted by llama.cpp convert_lora_to_gguf.py (see docs/training-run.md); serve.sh refuses to start while the
+# file or its sha256 is not this one.
+caller_lora_plan:
+  gguf: models/Qwen_Qwen3.5-9B-Q4_K_M.gguf
+  base_sha256: d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43
+  size_bytes: 6169341984
+  lora_gguf: models/karen-adapter/220f7747-6c31-4664-a8e4-b414df5b99ed/karen-lora-f16.gguf
+  lora_sha256: 2e954db0b0a882c797cb75d58ecabb117ba39ada0a8694a8f728d5711bf4bac9
+  sha256: 2e954db0b0a882c797cb75d58ecabb117ba39ada0a8694a8f728d5711bf4bac9
+  port: 8417         # bound to 127.0.0.1 only
+  ctx: 8192
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 200
+  thinking: false
+  score_kind: karen_plan
+  serve_target: caller_lora_plan
+  client_class: karen.callers.LocalCaller
+  caller_class: karen.karen_format.KarenPlanCaller
+# S-20 Karen D (EXPLORATORY: run 2 stays the primary Karen; D is trained after the primary result was known and was not pre-registered as primary, only its release rule was): run 2's recipe
+# on the Sonnet-written teacher rows only (1,146 rows of the S-9 build, no real-call rows, karen-prompt-v1, no Plan: line), AutoScientist run 85ae86de (1 iteration, run 2's
+# hyperparameters file, 3 epochs / 72 steps). A copy of caller_lora2: the same base, sampling, thinking off, 120 tokens, 8192 context, client and caller class
+# (KarenPromptCaller); only the adapter file, its sha256 (`sha256` is the LoRA's, as in caller_lora2), the port (8418), the kind and the serve target differ.
+# Served with tools/serve.sh start caller_lora_s20d, scored with tools/score_run.py --caller karen_s20d (tools/supervise_score.sh karen_s20d).
+caller_lora_s20d:
+  gguf: models/Qwen_Qwen3.5-9B-Q4_K_M.gguf
+  base_sha256: d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43
+  size_bytes: 6169341984
+  lora_gguf: models/karen-adapter/85ae86de-7c6a-4cf6-b477-204daf8900d1/karen-lora-f16.gguf
+  lora_sha256: 1fa5edf4393d04786c0c1d3cea04d5eee7b29b94d87caef877493eedea400eac
+  sha256: 1fa5edf4393d04786c0c1d3cea04d5eee7b29b94d87caef877493eedea400eac
+  port: 8418         # bound to 127.0.0.1 only
+  ctx: 8192
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 120
+  thinking: false
+  score_kind: karen_s20d
+  serve_target: caller_lora_s20d
+  client_class: karen.callers.LocalCaller
+  caller_class: karen.karen_format.KarenPromptCaller
+# S-20 Karen E (EXPLORATORY, same status as D: trained after the primary result was known, not pre-registered as primary, only its release rule was): D's exact 1,146 Sonnet-written
+# rows (the Adaptive Data expansion gave 0 rows in the karen-prompt-v1 format, so none were added: docs/results-s20.md), AutoScientist run 788f4ce5 with max_iterations 3 and NO
+# hyperparameters file (the loop derived them; the downloaded adapter is r 16, alpha 32, dropout 0.05, 72 steps / 3 epochs, peak lr 1e-4). A copy of caller_lora2: the same base,
+# sampling, thinking off, 120 tokens, 8192 context, client and caller class (KarenPromptCaller); only the adapter file, its sha256 (`sha256` is the LoRA's, as in caller_lora2), the
+# port (8419), the kind and the serve target differ. Served with tools/serve.sh start caller_lora_s20e, scored with tools/score_run.py --caller karen_s20e.
+caller_lora_s20e:
+  gguf: models/Qwen_Qwen3.5-9B-Q4_K_M.gguf
+  base_sha256: d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43
+  size_bytes: 6169341984
+  lora_gguf: models/karen-adapter/788f4ce5-ddec-481d-9e1c-bb88ab680ffb/karen-lora-f16.gguf
+  lora_sha256: c3d144e1020a598020c7f2a51e16ebd8a15457c2f0aa5a5079d79c5c302cb7a1
+  sha256: c3d144e1020a598020c7f2a51e16ebd8a15457c2f0aa5a5079d79c5c302cb7a1
+  port: 8419         # bound to 127.0.0.1 only
+  ctx: 8192
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 120
+  thinking: false
+  score_kind: karen_s20e
+  serve_target: caller_lora_s20e
+  client_class: karen.callers.LocalCaller
+  caller_class: karen.karen_format.KarenPromptCaller
+# S-23 Karen G (the released adapter; open teachers only; trained after the primary result was known, not pre-registered as primary): the rows of
+# tools/s23_open_data.py build (glm-5.2, qwen3.5-397b and qwen3.8-27b playing the caller from turn 1, code checker only; no Claude model wrote, judged or filtered
+# anything), AutoScientist run 8339eea0 with max_iterations 3, no hyperparameters file. A copy of caller_lora2: same base, sampling, thinking off, 120 tokens, 8192
+# context, client and caller class. Only the adapter, its sha256, the port (8421), the kind and the serve target differ. Served with
+# tools/serve.sh start caller_lora_s23g, scored with tools/score_run.py --caller karen_s23g (docs/results-s23.md).
+caller_lora_s23g:
+  gguf: models/Qwen_Qwen3.5-9B-Q4_K_M.gguf
+  base_sha256: d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43
+  size_bytes: 6169341984
+  lora_gguf: models/karen-adapter/8339eea0-8b63-4832-a798-51df8e7a71a7/karen-lora-f16.gguf
+  lora_sha256: 032c4da1aad886ce32617daefa966748d4aa530f8efc3ed69dce2132177ea058
+  sha256: 032c4da1aad886ce32617daefa966748d4aa530f8efc3ed69dce2132177ea058
+  port: 8421         # bound to 127.0.0.1 only
+  ctx: 8192
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 120
+  thinking: false
+  score_kind: karen_s23g
+  serve_target: caller_lora_s23g
+  client_class: karen.callers.LocalCaller
+  caller_class: karen.karen_format.KarenPromptCaller
+# Both hosted models reason before they answer (the Responses API has no effort setting) and the reasoning tokens count in
+# max_output_tokens. qwen3.5-397b normally reasons ~1,000-1,400 tokens a turn but sometimes runs to 4,000 and returns no reply, so
+# it gets 16000 (a runaway then costs ~0.06 credits and up to ~6 minutes, hence timeout_s); a reply cut off anyway is an error.
+# credits per 1M tokens (input, output): docs inference-stacks/models.mdx, adaption-api-docs 3ebcd28, read 2026-12-10. 1 credit = 1 US dollar.
+# One ledger and one cap for both (cap_credits counts everything ever spent through the ledger file).
+caller_hosted_qwen397b:
+  provider: adaption
+  model: qwen3.5-397b
+  temperature: 0.7
+  max_output_tokens: 16000
+  timeout_s: 600
+  price_in: 0.55
+  price_out: 3.5
+  cap_credits: 5.0
+  ledger: runs/adaption-ledger.jsonl
+# qwen3.5-397b with reasoning on sometimes never stops reasoning: through the Responses API it used all of max_output_tokens and returned
+# no reply in 3 of its first 5 requests (4000, 4000, 16000 tokens); through the chat completions endpoint with reasoning_effort high
+# and presence_penalty 1.5 (Qwen's own advice for thinking mode) 1 of its first 2 (8000 tokens). So the early check runs it with
+# reasoning off: the chat completions endpoint, reasoning_effort none (the 9B caller also runs with thinking off). Probes: 3 of 3 answers
+# in ~35 tokens and 2 seconds. Chat completions reports no cost, so the ledger prices the tokens at price_in / price_out (cached
+# input is cheaper: this errs high).
+caller_hosted_qwen397b_nothink:
+  provider: adaption
+  endpoint: chat
+  model: qwen3.5-397b
+  reasoning_effort: none
+  presence_penalty: 0
+  temperature: 0.7
+  max_output_tokens: 2000
+  timeout_s: 600
+  price_in: 0.55
+  price_out: 3.5
+  cap_credits: 5.0
+  ledger: runs/adaption-ledger.jsonl
+caller_hosted_glm52:
+  provider: adaption
+  model: glm-5.2
+  temperature: 0.7
+  max_output_tokens: 4000
+  timeout_s: 600
+  price_in: 1.40
+  price_out: 4.40
+  cap_credits: 5.0
+  ledger: runs/adaption-ledger.jsonl
+# S-5c (owner 2026-12-11 02:30, GOAL Change 5): the fake agent is Adaption's hosted gemma-4-31b-it, not the local Gemma 12B. It goes
+# through the chat completions endpoint, which takes function tools and a seed (SDK 0.21.0 `chat.completions.create`; the Responses API
+# takes no seed). Sampling is the local agent's (0.2 / 0.9 / 400 tokens). Chat completions reports no cost, so the ledger prices the
+# tokens at price_in / price_out (cached input is cheaper: this errs high). Prices: docs inference-stacks/models.mdx, adaption-api-docs
+# 3ebcd28 (2026-12-10T08:08:37Z), read live 2026-12-11. The same ledger file and cap as the callers (runs/adaption-ledger.jsonl).
+agent_hosted_gemma31b:
+  provider: adaption
+  endpoint: chat
+  model: gemma-4-31b-it
+  temperature: 0.2
+  top_p: 0.9
+  max_output_tokens: 400   # sent as max_completion_tokens
+  timeout_s: 120
+  price_in: 0.09
+  price_out: 0.34
+  cap_credits: 2.0
+  ledger: runs/adaption-ledger.jsonl
+# S-5c: qwen3.5-397b through the chat endpoint with thinking at low and at medium (full thinking ran away in S-5b: see the
+# caller_hosted_qwen397b comment). Same as the no-think block except reasoning_effort and the output limit (reasoning tokens count
+# against it): 8000, so a runaway costs at most ~0.03 credits.
+caller_hosted_qwen397b_low:
+  provider: adaption
+  endpoint: chat
+  model: qwen3.5-397b
+  reasoning_effort: low
+  presence_penalty: 0
+  temperature: 0.7
+  max_output_tokens: 8000   # sent as max_completion_tokens
+  timeout_s: 600
+  price_in: 0.55
+  price_out: 3.5
+  cap_credits: 2.0
+  ledger: runs/adaption-ledger.jsonl
+caller_hosted_qwen397b_medium:
+  provider: adaption
+  endpoint: chat
+  model: qwen3.5-397b
+  reasoning_effort: medium
+  presence_penalty: 0
+  temperature: 0.7
+  max_output_tokens: 8000   # sent as max_completion_tokens
+  timeout_s: 600
+  price_in: 0.55
+  price_out: 3.5
+  cap_credits: 2.0
+  ledger: runs/adaption-ledger.jsonl
+# S-9: the Claude teachers that play the caller when the training data is made (karen.claude_caller.ClaudeCaller). Settings from the live docs,
+# read 2026-12-11: https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide (Sonnet 5.5: thinking "disabled" is a 400, "between_tools" is
+# the off switch at effort low/medium/high; no temperature / top_p / top_k) and https://platform.claude.com/docs/en/models/haiku-5-5/overview (Haiku 5.5:
+# omit sampling parameters). Prompt caching: one top-level cache_control (automatic caching, moves forward with the conversation); the minimum
+# cacheable prompt is 512 tokens on both models, so a short caller prompt may simply not be cached (no error, no extra charge). Prices are judge.PRICES (stage = `stage`).
+teacher_sonnet:
+  provider: anthropic
+  model: claude-sonnet-5-5
+  stage: sonnet
+  thinking: between_tools
+  effort: medium
+  max_tokens: 300
+teacher_haiku:
+  provider: anthropic
+  model: claude-haiku-5-5
+  stage: haiku
+  thinking: disabled
+  effort: low
+  max_tokens: 300
+# S-23 (docs/preregistration-s23.md): the OPEN teachers that play the caller when Karen G's data is made (tools/s23_open_data.py). No Claude model writes, judges or
+# filters anything. Prices (credits per 1M tokens, input / output) read live 2026-12-15 from https://docs.adaptionlabs.ai/inference-stacks/models/index.md.
+# One ledger, runs/s23-adaption-ledger.jsonl, new for S-23 (the older cap_credits entries above count the whole old ledger and are not used here). tools/s23_open_data.py
+# counts each block's cap on its OWN lines of that file (ScopedLedger), so each teacher and the agent has its own cap.
+# glm-5.2 reasons (Responses API, no effort setting): reasoning tokens count in max_output_tokens, a runaway costs at most ~0.018 credits per turn and the
+# episode is dropped (no rows from a reply that was cut off).
+teacher_open_glm52:
+  provider: adaption
+  model: glm-5.2
+  temperature: 0.7
+  max_output_tokens: 4000
+  timeout_s: 300
+  price_in: 1.40
+  price_out: 4.40
+  cap_credits: 40.0
+  ledger: runs/s23-adaption-ledger.jsonl
+# qwen3.5-397b with thinking off: the chat endpoint, reasoning_effort none (S-5b: thinking on ran away). A caller line is under 50 words, 300 tokens is plenty.
+teacher_open_qwen397b:
+  provider: adaption
+  endpoint: chat
+  model: qwen3.5-397b
+  reasoning_effort: none
+  presence_penalty: 0
+  temperature: 0.7
+  max_output_tokens: 300
+  timeout_s: 120
+  price_in: 0.55
+  price_out: 3.50
+  cap_credits: 15.0
+  ledger: runs/s23-adaption-ledger.jsonl
+# qwen3.8-27b exactly as tools/s22_open_teacher.py called it (non-thinking card settings: temperature 0.7, top_p 0.8, presence_penalty 1.5, reasoning_effort none).
+teacher_open_qwen27b:
+  provider: adaption
+  endpoint: chat
+  model: qwen3.8-27b
+  reasoning_effort: none
+  presence_penalty: 1.5
+  temperature: 0.7
+  top_p: 0.8
+  max_output_tokens: 300
+  timeout_s: 120
+  price_in: 0.039
+  price_out: 1.25
+  cap_credits: 10.0
+  ledger: runs/s23-adaption-ledger.jsonl
+# The planted agent of S-9 (agent_hosted_gemma31b, same sampling and prices), with its own S-23 cap of 10 credits on the S-23 ledger.
+agent_s23_gemma31b:
+  provider: adaption
+  endpoint: chat
+  model: gemma-4-31b-it
+  temperature: 0.2
+  top_p: 0.9
+  max_output_tokens: 400   # sent as max_completion_tokens
+  timeout_s: 120
+  price_in: 0.09
+  price_out: 0.34
+  cap_credits: 10.0
+  ledger: runs/s23-adaption-ledger.jsonl

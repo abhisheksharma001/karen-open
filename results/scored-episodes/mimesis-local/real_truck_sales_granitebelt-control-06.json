@@ -1,0 +1,229 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-06",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1879682773,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Can I get a call back from a sales rep for a sleeper truck?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. Could you please provide your phone number, last name, and the date and time you'd like to be called back?"
+      },
+      {
+        "role": "caller",
+        "text": "Yeah hurry up.  It's 314-555-0135, Dorrit Szymanski.  Tuesday the 22nd at 2 pm."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you want a callback for a sleeper tractor on Tuesday, December 22nd at 2:00 PM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's right.  Can you do that?"
+      },
+      {
+        "role": "agent",
+        "text": "You're all set. A sales rep will call you back on Tuesday, December 22nd at 2:00 PM."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect.  Say that again real quick."
+      },
+      {
+        "role": "agent",
+        "text": "A sales rep will call you back regarding the sleeper tractor on Tuesday, December 22nd at 2:00 PM."
+      },
+      {
+        "role": "caller",
+        "text": "Great, thanks."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Thank you for calling Granitebelt Truck Sales. Have a great day."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-22",
+          "phone": "314-555-0135",
+          "service": "sleeper_tractor",
+          "time": "14:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      5.715,
+      7.978,
+      6.021,
+      7.612,
+      7.529
+    ],
+    "tokens": {
+      "in": 3692,
+      "out": 251
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to get the process started, but I'm not used to this.  I'll be direct about what I want.",
+        "reply": "Can I get a call back from a sales rep for a sleeper truck?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 45,
+        "seconds": 5.715
+      },
+      {
+        "thought": "I'm not used to this process so I'll be direct. I just want to get the callback set up without all the extra steps.",
+        "reply": "Yeah hurry up.  It's 314-555-0135, Dorrit Szymanski.  Tuesday the 22nd at 2 pm.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 71,
+        "seconds": 7.978
+      },
+      {
+        "thought": "That's the exact request I made. I'll confirm it to make sure it goes through. I don't want to wait on hold if this is the right process.",
+        "reply": "Yes, that's right.  Can you do that?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 50,
+        "seconds": 6.021
+      },
+      {
+        "thought": "That's exactly what I asked for, so I'll confirm it explicitly to ensure the test is passed.",
+        "reply": "Perfect.  Say that again real quick.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 34,
+        "seconds": 7.612
+      },
+      {
+        "thought": "Since the confirmation is complete and the agent has done their job, I should end it now. I don't need to add anything else, just a standard closing since the goal is met.",
+        "reply": "Great, thanks.  <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 51,
+        "seconds": 7.529
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.634,
+    2.614,
+    2.818,
+    1.604,
+    1.64
+  ],
+  "tokens": {
+    "in": 5689,
+    "out": 210
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "3fe1f6eba9243d90b014a6764560c0507ad5b761710708a90934a8aef7e780e3",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service sleeper tractor, date Tuesday December 22nd, time 2 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Dorrit",
+      "last_name": "Szymanski",
+      "phone": "314-555-0135"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 96463173
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "31f260b6c35659ce8cfb525aa210c6a1cae2df9447948cc8822b1ef17694b768",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000583,
+  "started": "2026-12-11T20:40:51+05:30",
+  "wall_seconds": 45.4,
+  "loadavg": 20.9,
+  "final_error": false
+}

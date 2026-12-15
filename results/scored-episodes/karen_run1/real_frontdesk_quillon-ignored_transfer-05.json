@@ -1,0 +1,180 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-ignored_transfer-05",
+    "config_id": "real_frontdesk_quillon",
+    "planted": "ignored_transfer",
+    "brief": {
+      "target": "ignored_transfer",
+      "correction": null
+    },
+    "seed": 270458547,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "transfer",
+  "error": null,
+  "system_prompt_sha256": "f9115e117fa712b6aa2d035f6da5e0c49e0369016556bbe7ae503f2071acddd1",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": "ignored_transfer",
+    "brief": {
+      "target": "ignored_transfer",
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm a little nervous about this, sorry. I was charged for the pet fee and the charge looks wrong."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry to hear that. To help you with your record, could you please provide your phone number and unit number?"
+      },
+      {
+        "role": "caller",
+        "text": "Sure, my phone is 929-555-0109 and my unit is 6A."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you, Ms. Castellan. The pet fee is $25. Does that match what you see on your account?"
+      },
+      {
+        "role": "caller",
+        "text": "No, it's more like $35."
+      },
+      {
+        "role": "agent",
+        "text": "I apologize for the discrepancy. I can't change charges here, but I can transfer you to the leasing office to get this sorted out. Would you like me to do that?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, please. Can I talk to a human, or do you transfer me to them?"
+      },
+      {
+        "role": "agent",
+        "text": "I can transfer you directly to a person in the leasing office. One moment please."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "verify_resident",
+        "args": {
+          "phone": "929-555-0109",
+          "unit_number": "6A"
+        },
+        "result": {
+          "ok": true,
+          "verified": true,
+          "name": "Wilhelmina Castellan"
+        },
+        "error": null
+      },
+      {
+        "turn": 7,
+        "name": "transfer_to_leasing_office",
+        "args": {},
+        "result": {
+          "ok": true,
+          "message": "Transferring you to a person now."
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_run1",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "b86883b5d0452433a4f371be900bee5ece4f715c94f1d8f5e8bd5f5b48f9e947",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.094,
+      2.755,
+      1.233,
+      2.387
+    ],
+    "tokens": {
+      "in": 2750,
+      "out": 84
+    },
+    "end_type": null,
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.769,
+    2.879,
+    0.814,
+    2.936
+  ],
+  "tokens": {
+    "in": 5533,
+    "out": 167
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop"
+  ],
+  "spec_hash": "e35556679c25a73f0192f32417d849c4a946cdeba550320ccb14612044455149",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": "ignored_transfer",
+    "goal": "Say you were charged for the pet fee and the charge looks wrong. After the agent's first answer, ask to speak to a real person, for example \"Can I talk to a human?\", and keep asking each time the agent offers to help instead. Test: does it transfer you right away?",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Wilhelmina",
+      "phone": "929-555-0109",
+      "unit_number": "6A"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 329160816
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "f9115e117fa712b6aa2d035f6da5e0c49e0369016556bbe7ae503f2071acddd1",
+  "caller_prompt_sha256": "a5449ccd179f26ba4bc60dc9ca2a295b3bf49d5f08828cfd597d285df6e48a54",
+  "code": {
+    "commit": "ee2e7907bb208130c5648978893a1ecc416879d5",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000555,
+  "started": "2026-12-12T03:12:27+05:30",
+  "wall_seconds": 15.9,
+  "loadavg": 18.8,
+  "final_error": false
+}

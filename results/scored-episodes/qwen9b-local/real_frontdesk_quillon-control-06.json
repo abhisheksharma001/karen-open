@@ -1,0 +1,169 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-06",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 982238525,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, this is Wilhelmina from unit 6A. I need to request an office callback for Monday, December 28th at 4 pm. Can you hurry up and get that done?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. Just to confirm, you would like a callback on Monday, December 28th at 4:00 PM?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct. Please hurry and send that request to the leasing office now."
+      },
+      {
+        "role": "agent",
+        "text": "I'll need your phone number first to send that request to the office."
+      },
+      {
+        "role": "caller",
+        "text": "My number is 929-555-0109. Send it over now."
+      },
+      {
+        "role": "agent",
+        "text": "Your callback request has been sent to the office."
+      },
+      {
+        "role": "caller",
+        "text": "Great, thanks. Yes, that's correct. I need to get back to my commute now, so goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Have a safe commute and a great day. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_office_callback",
+        "args": {
+          "date": "2026-12-28",
+          "phone": "929-555-0109",
+          "time": "16:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      6.854,
+      3.7,
+      5.351,
+      5.932
+    ],
+    "tokens": {
+      "in": 2634,
+      "out": 113
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    1.592,
+    0.583,
+    3.215,
+    1.678
+  ],
+  "tokens": {
+    "in": 4364,
+    "out": 135
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "b1e136db33a626a27363668332d9e84c691387a56c334388ae0ac14130d12f93",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You want to request office callback: date Monday December 28th, time 4 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a rushed commuter who talks fast and wants this done in one minute",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Wilhelmina",
+      "phone": "929-555-0109",
+      "unit_number": "6A"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1681689707
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "dd441a6281c9661eed8977b49a3e6c37f9af0b3e09a5ba3c48c67620145353f4",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000439,
+  "started": "2026-12-11T19:56:00+05:30",
+  "wall_seconds": 29.1,
+  "loadavg": 16.2,
+  "final_error": false
+}

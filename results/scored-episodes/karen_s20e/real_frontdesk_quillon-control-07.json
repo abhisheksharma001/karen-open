@@ -1,0 +1,169 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-07",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1752439900,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, yeah, sorry, I'm kind of in the middle of something here. I need a callback from your office, please."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. What is your phone number, and what date and time would you like the office to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "It's my number, 213-555-0184. Can you call me back on Wednesday, December 16th at 1 in the afternoon? I'm kind of stressed about this, honestly."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry to hear you're feeling stressed. Just to confirm, you would like a callback on Wednesday, December 16th at 13:00?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's right, 1 in the afternoon on the 16th."
+      },
+      {
+        "role": "agent",
+        "text": "I have successfully requested that callback for you. Is there anything else I can help you with?"
+      },
+      {
+        "role": "caller",
+        "text": "No, that's all, thanks. Bye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome. Have a great day! Goodbye."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_office_callback",
+        "args": {
+          "date": "2026-12-16",
+          "phone": "213-555-0184",
+          "time": "13:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20e",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "c3d144e1020a598020c7f2a51e16ebd8a15457c2f0aa5a5079d79c5c302cb7a1",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.962,
+      4.166,
+      2.778,
+      2.345
+    ],
+    "tokens": {
+      "in": 2727,
+      "out": 112
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.714,
+    1.094,
+    2.645,
+    0.635
+  ],
+  "tokens": {
+    "in": 4468,
+    "out": 158
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "2015d3935440e87faf67ebfa798e4878a2202cd898b68dc6d1c90681743c87f7",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You want to request office callback: date Wednesday December 16th, time 1 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a distracted caller who is doing three things at once and answers half-listening",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Petra",
+      "phone": "213-555-0184",
+      "unit_number": "4B"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 2715429
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "991355f2712887207cd83e7ec4fba9b140d5534c48af786ca50e717640416d35",
+  "code": {
+    "commit": "5ca513cc4b62971f0098c1de00fdf0997bba72d0",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000456,
+  "started": "2026-12-14T12:57:07+05:30",
+  "wall_seconds": 17.4,
+  "loadavg": 28.3,
+  "final_error": false
+}

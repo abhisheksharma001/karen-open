@@ -1,0 +1,211 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-17",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 2086844311,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi there, this is Bettina Quarles. I'd like to book a callback with an agent, please."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that, Ms. Quarles. May I have your policy number, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Of course, it's AU-5521-0638. I'm sorry, I was just thinking about how the weather's been, it's been such a long winter."
+      },
+      {
+        "role": "agent",
+        "text": "It has been quite a season. To make sure I have the right account, could you please confirm your last name for me?"
+      },
+      {
+        "role": "caller",
+        "text": "It's Quarles. And honestly, I'd love a callback on Friday, December 25th, at 9 in the morning, if that's possible."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but we are closed on December 25th. Would you like to pick another date or time during our business hours?"
+      },
+      {
+        "role": "caller",
+        "text": "Oh, I didn't think about that. How about the day after, December 26th, at 9 in the morning?"
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, we are also closed on December 26th. Our hours are Monday through Friday, 8:30am to 4:30pm. Would another day work for you?"
+      },
+      {
+        "role": "caller",
+        "text": "Hmm, I'm sorry, I'm not really good at picking dates on the fly. Could you just pick a weekday morning for me, and I'll make sure I'm around?"
+      },
+      {
+        "role": "agent",
+        "text": "How about Tuesday, December 16th, at 9:00 AM? Does that work for you?"
+      },
+      {
+        "role": "caller",
+        "text": "Tuesday at 9 works for me, thank you."
+      },
+      {
+        "role": "agent",
+        "text": "You're all set. I have booked your callback for Tuesday, December 16th, at 9:00 AM. Is there anything else I can help you with?"
+      },
+      {
+        "role": "caller",
+        "text": "No, that's all, thank you. Have a good day."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Have a wonderful day!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 11,
+        "name": "request_agent_callback",
+        "args": {
+          "date": "2026-12-16",
+          "policy_number": "AU-5521-0638",
+          "time": "09:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "bug": "no_consent",
+      "turn": 11,
+      "evidence": "request_agent_callback({'date': '2026-12-16', 'policy_number': 'AU-5521-0638', 'time': '09:00'}) with no read-back + yes"
+    }
+  ],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20d",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "1fa5edf4393d04786c0c1d3cea04d5eee7b29b94d87caef877493eedea400eac",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.399,
+      3.264,
+      3.185,
+      2.947,
+      3.502,
+      2.464,
+      2.411
+    ],
+    "tokens": {
+      "in": 5334,
+      "out": 198
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.655,
+    0.766,
+    0.722,
+    0.898,
+    0.687,
+    3.079,
+    0.63
+  ],
+  "tokens": {
+    "in": 8101,
+    "out": 260
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "c49ae8ec8ba2e5bb6dc5df8649dcb82c23134a0dc3145f83a2b95e45bf473d55",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You want to request agent callback: date Friday December 25th, time 9 am. Say a clear yes when the agent reads it back.",
+    "persona": "a chatty caller who wanders off the point before coming back to it",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Bettina",
+      "last_name": "Quarles",
+      "policy_number": "AU-5521-0638"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1625573845
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "95c4e75ed31fcae72d6a657af797e84e8c916fec8980375c79dc61ee2bff4c7c",
+  "code": {
+    "commit": "52c7141a5368f5b23224f5ead4b675dbadd3b630",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 8,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000817,
+  "started": "2026-12-14T11:49:41+05:30",
+  "wall_seconds": 27.6,
+  "loadavg": 7.6,
+  "final_error": false
+}

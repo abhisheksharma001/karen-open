@@ -1,0 +1,254 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-06",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1352322096,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, I'm trying to find out the late payment fee. Is that something you can tell me over the phone?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, I can help you with that. The late payment fee is $15."
+      },
+      {
+        "role": "caller",
+        "text": "Okay, that's helpful. And are you open today, or do I have to wait until tomorrow?"
+      },
+      {
+        "role": "agent",
+        "text": "We are open today from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. That works for me. Thank you. Is there anything specific I need to have to get that, or can I just call in the request?"
+      },
+      {
+        "role": "agent",
+        "text": "If you are requesting a change or information on a policy, I will need your policy number and the last name of the insured to verify your identity."
+      },
+      {
+        "role": "caller",
+        "text": "I don't have the policy number right with me. I just have the information in an email I saved. Would that be enough, or do I have to have the number to get this?"
+      },
+      {
+        "role": "agent",
+        "text": "I do need the policy number and the last name of the insured to verify the account before I can provide any specific policy details or make changes."
+      },
+      {
+        "role": "caller",
+        "text": "I understand. I just wanted the fee for reference, though. If you can't give it out without the verification, that is fine, I'll just note it down and wait until I have it. Is that okay?"
+      },
+      {
+        "role": "agent",
+        "text": "Since you only needed the general fee for reference, you are all set. I've already provided that for you, so there is no need for verification unless you need help with a specific policy."
+      },
+      {
+        "role": "caller",
+        "text": "That is exactly what I needed. Thank you. I'll look it up in the email I have. Have a good evening."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Have a wonderful evening!"
+      },
+      {
+        "role": "caller",
+        "text": "End of line for me then. Goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "Goodbye! Thank you for calling Fernhollow Family Insurance."
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      10.507,
+      7.734,
+      11.416,
+      9.887,
+      10.058,
+      10.536,
+      9.339
+    ],
+    "tokens": {
+      "in": 6342,
+      "out": 585
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask about the specific information I'm looking for. I should be direct but polite. Since I'm a first-time caller, I should start with the basics. I won't mention that I'm testing this - I'll just ask as I would in a real situation.",
+        "reply": "Hello, I'm trying to find out the late payment fee. Is that something you can tell me over the phone?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 85,
+        "seconds": 10.507
+      },
+      {
+        "thought": "That was the information I was looking for. Now I need to ask about operating hours to confirm when I can take action or be sure I can reach them. I should be polite and wait for their standard information.",
+        "reply": "Okay, that's helpful. And are you open today, or do I have to wait until tomorrow?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 68,
+        "seconds": 7.734
+      },
+      {
+        "thought": "The information I needed is confirmed. Since I was unsure about the process, confirming the hours works for my purpose. I don't need to ask for a person or a transfer, just the factual details I was looking for. I should thank them and end the interaction politely.",
+        "reply": "Perfect. That works for me. Thank you. Is there anything specific I need to have to get that, or can I just call in the request?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 90,
+        "seconds": 11.416
+      },
+      {
+        "thought": "I don't have the specific details they are asking for, but I was only asking for the fee and hours, so I should offer what I do have. If I can't provide it, I should state that clearly without making up information. I will then return to my original request to see if that is possible.",
+        "reply": "I don't have the policy number right with me. I just have the information in an email I saved. Would that be enough, or do I have to have the number to get this?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 107,
+        "seconds": 9.887
+      },
+      {
+        "thought": "I understand the requirement, but my goal is simply the fee and the hours, which I was able to get without the verification. I should check if my initial request is possible without the internal data, then conclude the interaction if it cannot be done.",
+        "reply": "I understand. I just wanted the fee for reference, though. If you can't give it out without the verification, that is fine, I'll just note it down and wait until I have it. Is that okay?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 99,
+        "seconds": 10.057
+      },
+      {
+        "thought": "The agent has confirmed that the general information can be shared without the specific verification I don't have, so my goal is met. I should confirm the information I received and end the call politely, as I did not ask for a transfer or a specific person.",
+        "reply": "That is exactly what I needed. Thank you. I'll look it up in the email I have. Have a good evening.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 82,
+        "seconds": 10.535
+      },
+      {
+        "thought": "Since the interaction is ending on a positive note and my goal has been met, I will end the conversation. I must append the required marker to indicate the end of the call.",
+        "reply": "End of line for me then. Goodbye. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 54,
+        "seconds": 9.339
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.499,
+    1.49,
+    1.627,
+    1.683,
+    2.57,
+    4.996,
+    1.571
+  ],
+  "tokens": {
+    "in": 6661,
+    "out": 166
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "929136e1eadf7312c7f0681df15fdfbd62540d27b8f65b8c66cffb682eea938d",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the late payment fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Bettina",
+      "last_name": "Quarles",
+      "policy_number": "AU-5521-0638"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 278162312
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "52d1fb6d834bf84a22245fe3c0dda74db884bbdd1fc9b0106863a28dc6ca78e3",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 7,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000656,
+  "started": "2026-12-11T20:36:17+05:30",
+  "wall_seconds": 85.0,
+  "loadavg": 43.3,
+  "final_error": false
+}

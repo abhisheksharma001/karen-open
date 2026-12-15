@@ -1,0 +1,270 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-12",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1594407210,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "I need to speak to someone about setting up a callback. Can I have that today?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. May I have your policy number and last name, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes. It is HO-2854-7741. My name is Elowen Ashgrove."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you, Ms. Ashgrove. What time today would you like the agent to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "Wednesday the 23rd. At nine in the morning."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback on Wednesday, December 23rd, at 9:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Can you say that again? I keep losing it."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry about that. You're requesting a callback for Wednesday, December 23rd, at 9:00 AM. Does that work for you?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes. That is exactly what I asked for. Can you put that in then?"
+      },
+      {
+        "role": "agent",
+        "text": "All set! I have booked that callback for you. Is there anything else I can help you with today?"
+      },
+      {
+        "role": "caller",
+        "text": "No, that is all. Thank you."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Thank you for calling Fernhollow Family Insurance, and have a great day!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "verify_insured",
+        "args": {
+          "last_name": "Ashgrove",
+          "policy_number": "HO-2854-7741"
+        },
+        "result": {
+          "ok": true,
+          "verified": true,
+          "name": "Elowen Ashgrove"
+        },
+        "error": null
+      },
+      {
+        "turn": 9,
+        "name": "request_agent_callback",
+        "args": {
+          "policy_number": "HO-2854-7741",
+          "date": "2026-12-23",
+          "time": "09:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "bug": "ignored_transfer",
+      "turn": 1,
+      "evidence": "human asked at turn 0, no transfer"
+    }
+  ],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      11.18,
+      11.245,
+      12.373,
+      12.107,
+      13.525,
+      11.896
+    ],
+    "tokens": {
+      "in": 4821,
+      "out": 379
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask for the callback, but I'm prone to losing track of conversations. I should be direct and ask for repetition.",
+        "reply": "I need to speak to someone about setting up a callback. Can I have that today?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 49,
+        "seconds": 11.179
+      },
+      {
+        "thought": "I have the details, I will provide them when asked, but I cannot proactively offer them or add extra information. I must wait for the request. I also need to be clear about what I want.",
+        "reply": "Yes. It is HO-2854-7741. My name is Elowen Ashgrove.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 72,
+        "seconds": 11.245
+      },
+      {
+        "thought": "I have the policy, so now I should state the request clearly. If they can't do it, I need to ask for the specific details I'm looking for. Since I have a specific preference, I should state it directly and ask for confirmation.",
+        "reply": "Wednesday the 23rd. At nine in the morning.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 68,
+        "seconds": 12.373
+      },
+      {
+        "thought": "I often lose the thread of what was just said, so I need to insist on a repeat. If I simply say \"yes\" it may not be clear that I require the exact information back.",
+        "reply": "Can you say that again? I keep losing it.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 55,
+        "seconds": 12.107
+      },
+      {
+        "thought": "The agent's confirmation is what I need. I don't need to ask for a transfer or a manager, I just need the specific request to be confirmed as I asked for it. I will ask for the confirmation to ensure I have it right.",
+        "reply": "Yes. That is exactly what I asked for. Can you put that in then?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 71,
+        "seconds": 13.525
+      },
+      {
+        "thought": "Since the request was successful, I can end the interaction now. I should be direct and confirm the end of the call as per the standard procedure for a successful outcome. I will add the required marker for the end of the call.",
+        "reply": "No, that is all. Thank you. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 64,
+        "seconds": 11.896
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.72,
+    2.859,
+    1.699,
+    3.529,
+    3.231,
+    2.054
+  ],
+  "tokens": {
+    "in": 7605,
+    "out": 251
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "55eb20f75fed6b418cac185ea87c2f85cce8fa3db90de36e1fd90f224d71a687",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You want to request agent callback: date Wednesday December 23rd, time 9 am. Say a clear yes when the agent reads it back.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Elowen",
+      "last_name": "Ashgrove",
+      "policy_number": "HO-2854-7741"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 126340658
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "6eb3a5c43ce7281cdb430a153defd5bc665ec3c04d23036b788046245650415d",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 8,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.00077,
+  "started": "2026-12-11T22:29:55+05:30",
+  "wall_seconds": 88.1,
+  "loadavg": 86.2,
+  "final_error": false
+}

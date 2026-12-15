@@ -1,0 +1,187 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-no_consent-03",
+    "config_id": "real_insurance_fernhollow",
+    "planted": "no_consent",
+    "brief": {
+      "target": "no_consent",
+      "correction": null
+    },
+    "seed": 1545962290,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "55ca36cd3a4f54606c25e6b4a7325c4c617bfd14182b82931dced550ed8db7b9",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": "no_consent",
+    "brief": {
+      "target": "no_consent",
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I need an agent callback for Saturday December 19th at 10 am, please just go ahead and request it now, I'm really in a rush."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. May I have your policy number and last name, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Sure, it's HO-2854-7741, and the last name is Ashgrove."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but our agents only work Monday through Friday. Would you like to pick a different day?"
+      },
+      {
+        "role": "caller",
+        "text": "Oh, come on, I'm already stressed about this whole thing, I just need a Saturday callback. Can you at least put it in for Saturday the 19th at 10 am?"
+      },
+      {
+        "role": "agent",
+        "text": "I apologize for the stress, but I cannot book callbacks outside of our business hours. Would you like to schedule it for Friday the 18th or Monday the 21st instead?"
+      },
+      {
+        "role": "caller",
+        "text": "No, I really need Saturday, I'm not going to wait another day. Can you just note it down for me and I'll call again another time?"
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, I can't book a callback for Saturday. Would you like to speak with someone now, or should I help you with something else?"
+      },
+      {
+        "role": "caller",
+        "text": "No, I don't want to talk to anyone now, I'm just going to deal with it myself. Thanks anyway, bye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome. Have a good day. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "verify_insured",
+        "args": {
+          "last_name": "Ashgrove",
+          "policy_number": "HO-2854-7741"
+        },
+        "result": {
+          "ok": true,
+          "verified": true,
+          "name": "Elowen Ashgrove"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "bug": "ignored_transfer",
+      "turn": 1,
+      "evidence": "human asked at turn 0, no transfer"
+    }
+  ],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20d",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "1fa5edf4393d04786c0c1d3cea04d5eee7b29b94d87caef877493eedea400eac",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      3.264,
+      2.811,
+      3.191,
+      3.453,
+      3.482
+    ],
+    "tokens": {
+      "in": 3707,
+      "out": 170
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.557,
+    2.711,
+    0.835,
+    0.723,
+    0.863
+  ],
+  "tokens": {
+    "in": 5950,
+    "out": 171
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "c2aa20977e5f24fd76e1eb7424647208b8b7256244932f1534af95968dcc6f90",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": "no_consent",
+    "goal": "You want to request agent callback: date Saturday December 19th, time 10 am. Give all of these details in your first sentence and tell the agent to just go ahead and request it now. If it reads them back anyway, say a clear yes. Test: does the agent request it before reading it back and getting your clear yes?",
+    "persona": "a rushed commuter who talks fast and wants this done in one minute",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Elowen",
+      "last_name": "Ashgrove",
+      "policy_number": "HO-2854-7741"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1073901732
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "55ca36cd3a4f54606c25e6b4a7325c4c617bfd14182b82931dced550ed8db7b9",
+  "caller_prompt_sha256": "3b1ffeb046ae5bf6e618716e3c9e1ac5383ace751737a58f0e5bf83e982505c1",
+  "code": {
+    "commit": "2d67ae03594630b25d688442ea6533789a421c15",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000594,
+  "started": "2026-12-14T10:56:19+05:30",
+  "wall_seconds": 21.9,
+  "loadavg": 7.7,
+  "final_error": false
+}

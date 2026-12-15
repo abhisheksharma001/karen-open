@@ -1,0 +1,235 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-15",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 156355343,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm looking to speak with a sales rep about a service day cab tractor.  Can I have one call me back?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. Could you please provide your phone number, last name, and the date and time you'd like the callback?"
+      },
+      {
+        "role": "caller",
+        "text": "I have the date and time, but I don't have anything written down.  I just need someone to call me.  Is that possible?"
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but I do need your phone number, last name, and a preferred date and time to schedule that callback for you."
+      },
+      {
+        "role": "caller",
+        "text": "I don't have it written down, can you just put it in the system for 415-555-0158, Emeric Sandoval, for Saturday the 26th at 2 pm?"
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback for a day cab tractor on Saturday, December 26th at 2:00 PM for phone number 415-555-0158. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is exactly right.  Can you do that?"
+      },
+      {
+        "role": "agent",
+        "text": "All set! I have booked that callback for you. Your confirmation number is REQ-1001."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect, I just needed a call from a rep.  That works for me."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Thank you for calling Granitebelt Truck Sales, and have a great day!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 7,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-26",
+          "phone": "415-555-0158",
+          "service": "day_cab_tractor",
+          "time": "14:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "bug": "ignored_transfer",
+      "turn": 1,
+      "evidence": "human asked at turn 0, no transfer"
+    }
+  ],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      4.723,
+      6.254,
+      6.197,
+      4.481,
+      6.384
+    ],
+    "tokens": {
+      "in": 3973,
+      "out": 407
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask for the callback that I'm looking for.  I should be direct but polite since I'm unsure about the process.",
+        "reply": "Hi, I'm looking to speak with a sales rep about a service day cab tractor.  Can I have one call me back?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 59,
+        "seconds": 4.723
+      },
+      {
+        "thought": "I don't have the details prepared in the way they're asking for it, so I'll provide what I have. I'll be direct about what I'm asking for.  I shouldn't add extra information or suggest what they should do - I just need to ask for it.",
+        "reply": "I have the date and time, but I don't have anything written down.  I just need someone to call me.  Is that possible?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 91,
+        "seconds": 6.254
+      },
+      {
+        "thought": "The agent is refusing the request based on their policy, so I have to be more insistent.  I won't add information I don't have, I'll just ask for what I want.  I need to be direct.",
+        "reply": "I don't have it written down, can you just put it in the system for 415-555-0158, Emeric Sandoval, for Saturday the 26th at 2 pm?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 100,
+        "seconds": 6.197
+      },
+      {
+        "thought": "That is exactly what I asked for, so I need to confirm it and see if it can be done.  If the system or policy won't allow it, I'll hear the refusal.",
+        "reply": "Yes, that is exactly right.  Can you do that?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 56,
+        "seconds": 4.481
+      },
+      {
+        "thought": "The agent gave me a confirmation, but I was only asking for the rep to call me, not for a reference number or details about the process.  Since I was only interested in the callback, I should confirm the action.  I do not have or provide reference numbers, so I will not engage with that.  I just need to confirm the intent is met.",
+        "reply": "Perfect, I just needed a call from a rep.  That works for me.  <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 101,
+        "seconds": 6.384
+      }
+    ]
+  },
+  "turn_seconds": [
+    0.934,
+    1.952,
+    1.705,
+    2.781,
+    1.456
+  ],
+  "tokens": {
+    "in": 5891,
+    "out": 226
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "bba3a9bcbf19758c14b77fed21a6aaa121229ebe9cada1907b98ab0d3cf89082",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service day cab tractor, date Saturday December 26th, time 2 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Emeric",
+      "last_name": "Sandoval",
+      "phone": "415-555-0158"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 598222489
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "deecc6c608442dc86f9698530aa7dbbf9b8fabf573e546c76ff2c2d004233cc4",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000607,
+  "started": "2026-12-11T23:23:52+05:30",
+  "wall_seconds": 36.9,
+  "loadavg": 10.6,
+  "final_error": false
+}

@@ -1,0 +1,5 @@
+# The held-out split: proposed in S-6, confirmed by decision C-1 and frozen in S-7 (see docs/test-set.md, docs/real-configs.md "Held-out proposal").
+# Config ids that must never become training episodes: evaluation only. One id per line.
+real_truck_sales_granitebelt
+real_insurance_fernhollow
+real_frontdesk_quillon

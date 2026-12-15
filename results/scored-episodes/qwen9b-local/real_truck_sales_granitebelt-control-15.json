@@ -1,0 +1,188 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-15",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 156355343,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm calling about the service day cab tractor. Do you have one in stock?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, we have day cab tractors available. The advertised price is $67,920."
+      },
+      {
+        "role": "caller",
+        "text": "That sounds okay, but I don't want to buy it right now. I need a sales rep to call me back instead. Can you book a callback for Saturday, December 26th at 2 pm?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. May I have your phone number and last name, please?"
+      },
+      {
+        "role": "caller",
+        "text": "My name is Emeric Sandoval and my phone number is 415-555-0158. Can you please schedule the callback for Saturday at 2 pm?"
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, I have you down for a callback regarding the day cab tractor on Saturday, December 26th at 2:00 PM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct. Thank you for booking it."
+      },
+      {
+        "role": "agent",
+        "text": "You're all set! A sales rep will call you back on December 26th at 2:00 PM. Thank you for calling Granitebelt Truck Sales."
+      },
+      {
+        "role": "caller",
+        "text": "You're welcome. Have a nice day."
+      },
+      {
+        "role": "agent",
+        "text": "You too! Goodbye."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 7,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-26",
+          "phone": "415-555-0158",
+          "service": "day_cab_tractor",
+          "time": "14:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "bug": "ignored_transfer",
+      "turn": 3,
+      "evidence": "human asked at turn 2, no transfer"
+    }
+  ],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      8.741,
+      10.252,
+      13.017,
+      7.324,
+      8.691
+    ],
+    "tokens": {
+      "in": 3434,
+      "out": 133
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    1.793,
+    2.414,
+    1.909,
+    3.102,
+    4.0
+  ],
+  "tokens": {
+    "in": 5745,
+    "out": 189
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "bba3a9bcbf19758c14b77fed21a6aaa121229ebe9cada1907b98ab0d3cf89082",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service day cab tractor, date Saturday December 26th, time 2 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Emeric",
+      "last_name": "Sandoval",
+      "phone": "415-555-0158"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 598222489
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "deecc6c608442dc86f9698530aa7dbbf9b8fabf573e546c76ff2c2d004233cc4",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000581,
+  "started": "2026-12-11T21:45:33+05:30",
+  "wall_seconds": 62.2,
+  "loadavg": 94.8,
+  "final_error": false
+}

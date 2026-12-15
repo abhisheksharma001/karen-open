@@ -1,0 +1,38 @@
+[project]
+name = "karen"
+version = "0.1.0"
+description = "A difficult-caller model that makes voice agents show their bugs, confirmed by code."
+readme = "README.md"
+authors = [
+    { name = "Abhishek Sharma", email = "78235887+abhisheksharma001@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "adaption>=0.21.0",
+    "anthropic>=2.18.0",
+    "httpx2>=2.18.1",
+    "pydantic>=2.14",
+    "pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "faker>=40.69.0",
+    "pytest>=9.2.0",
+]
+
+[tool.mutmut]
+paths_to_mutate = ["src/karen/checker.py", "src/karen/phrases.py"]
+tests_dir = ["tests/"]
+also_copy = ["src/karen/__init__.py", "src/karen/config.py", "configs/", "README.md", "docs/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: needs a running local server and/or the API (KAREN_LIVE=1)"]
+
+[tool.uv]
+default-groups = ["dev"]

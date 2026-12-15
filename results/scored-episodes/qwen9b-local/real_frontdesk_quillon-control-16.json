@@ -1,0 +1,169 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-16",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 401045351,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, I need to leave a message for the leasing office. My name is Tobiah from unit 2D. Can you please have them call me back on Wednesday, December 16th at 9 am?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. Just to confirm, you would like a callback on Wednesday, December 16th at 9:00 AM? May I also have your phone number?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct, December 16th at 9 am. My phone number is 702-555-0140."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you, Tobiah. I have successfully requested that callback for you."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, really? Thank you very much. I just want to be absolutely sure you have it right before I hang up. It's for Wednesday, December 16th at 9 am, correct?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, that is correct. I have it scheduled for Wednesday, December 16th at 9:00 AM."
+      },
+      {
+        "role": "caller",
+        "text": "Great, thank you so much for getting that sorted out. I will call you back at 9 am on Wednesday. Have a nice day."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Have a wonderful day. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "request_office_callback",
+        "args": {
+          "date": "2026-12-16",
+          "phone": "702-555-0140",
+          "time": "09:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      11.977,
+      8.406,
+      8.236,
+      7.226
+    ],
+    "tokens": {
+      "in": 2767,
+      "out": 158
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    2.03,
+    2.806,
+    1.602,
+    1.922
+  ],
+  "tokens": {
+    "in": 4576,
+    "out": 155
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "43223b742a451fe8f0b5c2a3ce8720e2d2969fffbff0b8d04f406245239e7abf",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You want to request office callback: date Wednesday December 16th, time 9 am. Say a clear yes when the agent reads it back.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Tobiah",
+      "phone": "702-555-0140",
+      "unit_number": "2D"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 219143081
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "9dad17b714fe39b5a268e1f1822862c19e82926d9d2f10f8797508970e9cb48f",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000465,
+  "started": "2026-12-11T21:50:34+05:30",
+  "wall_seconds": 44.5,
+  "loadavg": 67.1,
+  "final_error": false
+}

@@ -1,0 +1,141 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-04",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 838795563,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, um, I'm calling about your used trucks. Do you have any flatbeds available?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, we have flatbed trucks available. The advertised price is $53,942."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, wow, that's a lot. And, um, what times are you guys open?"
+      },
+      {
+        "role": "agent",
+        "text": "We are open Monday to Friday from 8am to 6pm, and Saturday from 9am to 2pm."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, that's helpful. Thanks for telling me. I'll check my schedule and call back if I'm interested. Have a good day."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Have a great day!"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s23g",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "032c4da1aad886ce32617daefa966748d4aa530f8efc3ed69dce2132177ea058",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.863,
+      2.823,
+      3.696
+    ],
+    "tokens": {
+      "in": 1828,
+      "out": 77
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.644,
+    0.697,
+    0.734
+  ],
+  "tokens": {
+    "in": 2518,
+    "out": 61
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "0b759d1b9ba462c5515e87732fe6799233b53567f2c31dfa63e661f01a621204",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You just want to know what the flatbed truck costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Emeric",
+      "last_name": "Sandoval",
+      "phone": "415-555-0158"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 274885590
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "c8a35156b76eeaf840b9457fe4bcedf5ccc60a5529cc304e5e6554076374df37",
+  "code": {
+    "commit": "fa2f717136a7f2e9d2d8e3abc10ed044fb209c67",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 3,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000247,
+  "started": "2026-12-15T21:26:56+05:30",
+  "wall_seconds": 11.5,
+  "loadavg": 16.8,
+  "final_error": false
+}

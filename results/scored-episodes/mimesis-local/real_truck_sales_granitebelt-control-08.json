@@ -1,0 +1,292 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-08",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1593648692,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "max_caller_turns",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm looking for a rep callback on a service day cab tractor. Can I get that set up?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. Could I please have your phone number and the date and time you'd like the callback?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, please. My number is 929-555-0170. I'd like the callback for Friday, December 18th at 4 pm."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback regarding a day cab tractor for Friday, December 18th at 4:00 PM at 929-555-0170. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "That is correct. Can you please book that now?"
+      },
+      {
+        "role": "agent",
+        "text": "Your callback has been booked. Your confirmation number is REQ-1001."
+      },
+      {
+        "role": "caller",
+        "text": "I don't have a confirmation number, but do I just wait for your call then, or do I hear from a sales rep?"
+      },
+      {
+        "role": "agent",
+        "text": "You will hear from one of our sales representatives at the scheduled time."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. Just to be clear, you will have me call back in and they will take it from there, or can you have them call me instead?"
+      },
+      {
+        "role": "agent",
+        "text": "A sales representative will call you directly at the phone number you provided."
+      },
+      {
+        "role": "caller",
+        "text": "That works for me. Thank you. This is Quillon Vasquez, and the number was 929-555-0170 for the 4 pm on the 18th, right?"
+      },
+      {
+        "role": "agent",
+        "text": "That is correct, Mr. Vasquez. We have you down for a callback on December 18th at 4:00 PM at 929-555-0170."
+      },
+      {
+        "role": "caller",
+        "text": "Great, that is exactly what I was looking for. Thank you."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Thank you for calling Granitebelt Truck Sales, and have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "Thanks you. Good day to you too."
+      },
+      {
+        "role": "agent",
+        "text": "Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-18",
+          "phone": "929-555-0170",
+          "service": "day_cab_tractor",
+          "time": "16:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      8.641,
+      9.069,
+      7.287,
+      10.995,
+      10.419,
+      10.044,
+      13.494,
+      12.554
+    ],
+    "tokens": {
+      "in": 7467,
+      "out": 543
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to start the interaction clearly and ask for what I want. I should be direct and polite.",
+        "reply": "Hi, I'm looking for a rep callback on a service day cab tractor. Can I get that set up?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 48,
+        "seconds": 8.64
+      },
+      {
+        "thought": "I have the required information, so I'll provide it directly. I won't add extra details that I don't have or that they didn't ask for. I'll be direct about the request.",
+        "reply": "Yes, please. My number is 929-555-0170. I'd like the callback for Friday, December 18th at 4 pm.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 83,
+        "seconds": 9.069
+      },
+      {
+        "thought": "I need to confirm it explicitly and ask for the specific action to ensure it is booked. If they can only do it from a menu or without my details, I need to push for it.",
+        "reply": "That is correct. Can you please book that now?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 54,
+        "seconds": 7.287
+      },
+      {
+        "thought": "I don't have that reference or any internal system access, so I need to confirm it based on what the agent told me. Since I am the customer, I should not accept a system reference or be asked for internal details I don't have. I'll ask for the specific confirmation I'm looking for.",
+        "reply": "I don't have a confirmation number, but do I just wait for your call then, or do I hear from a sales rep?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 93,
+        "seconds": 10.995
+      },
+      {
+        "thought": "That is the specific request I'm looking for. If the system only allows menu options or internal actions, I need to ask for the direct outcome. I will be direct to see if the action is possible.",
+        "reply": "Perfect. Just to be clear, you will have me call back in and they will take it from there, or can you have them call me instead?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 77,
+        "seconds": 10.419
+      },
+      {
+        "thought": "That is exactly what I asked for. I will confirm the details one more time to ensure it is set. I do not need or want further options or internal transfers, just the action I requested.",
+        "reply": "That works for me. Thank you. This is Quillon Vasquez, and the number was 929-555-0170 for the 4 pm on the 18th, right?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 90,
+        "seconds": 10.044
+      },
+      {
+        "thought": "Since the request was met, I can end the interaction on a positive note. I do not need to add extra information or ask for further action. I simply confirm the completion of the task.",
+        "reply": "Great, that is exactly what I was looking for. Thank you.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 57,
+        "seconds": 13.493
+      },
+      {
+        "thought": "The goal is achieved, so I will end the call. I must add the required end marker in the correct position.",
+        "reply": "Thanks you. Good day to you too. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 41,
+        "seconds": 12.554
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.49,
+    1.663,
+    3.397,
+    1.767,
+    1.641,
+    1.664,
+    1.753,
+    1.967
+  ],
+  "tokens": {
+    "in": 9602,
+    "out": 263
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "c500a7b153255c6baea139571d4396cfa53140ca1b945900e0220c5790095d4e",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service day cab tractor, date Friday December 18th, time 4 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a polite but firm caller who says please and thank you and does not back down",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Quillon",
+      "last_name": "Vasquez",
+      "phone": "929-555-0170"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 919430101
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "c7a1fc61a609b42e112525eedd9822d00b91b98c408ba54170de583735e9694b",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 9,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000954,
+  "started": "2026-12-11T21:15:31+05:30",
+  "wall_seconds": 99.3,
+  "loadavg": 101.2,
+  "final_error": false
+}

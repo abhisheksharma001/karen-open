@@ -1,0 +1,250 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-04",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 838795563,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm looking for the price on the flatbed truck you have in stock. When are you open today?"
+      },
+      {
+        "role": "agent",
+        "text": "The flatbed truck is advertised at $53,942. We are open today from 8am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "That works. Can I get a call from a salesperson to confirm that?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly arrange that for you. May I have your phone number and last name, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Sure, it's 415-555-0158, and my name is Emeric Sandoval."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you, Mr. Sandoval. What date and time would you like the sales representative to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "Today between 9 and 4 would be fine. If I don't hear from someone, I'll call back."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback regarding the flatbed truck today, December 14th, at 9:00 AM? Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct. Thank you."
+      },
+      {
+        "role": "agent",
+        "text": "You're all set. A sales representative will call you today at 9:00 AM regarding the flatbed truck. Thank you for calling Granitebelt Truck Sales!"
+      },
+      {
+        "role": "caller",
+        "text": "Perfect, I'll look for the call then. Have a good day."
+      },
+      {
+        "role": "agent",
+        "text": "You too! Have a great day."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 9,
+        "name": "request_rep_callback",
+        "args": {
+          "phone": "415-555-0158",
+          "service": "flatbed_truck",
+          "date": "2026-12-14",
+          "time": "09:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      8.553,
+      4.829,
+      10.507,
+      11.569,
+      7.135,
+      6.802
+    ],
+    "tokens": {
+      "in": 4712,
+      "out": 357
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I'm calling about a specific truck. I need the price and hours. I should be direct but polite.",
+        "reply": "Hi, I'm looking for the price on the flatbed truck you have in stock. When are you open today?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 50,
+        "seconds": 8.553
+      },
+      {
+        "thought": "That answers my question. I should confirm it and then end the interaction since I have the information I need. I won't ask for a manager or push for anything extra, I just want the facts.",
+        "reply": "That works. Can I get a call from a salesperson to confirm that?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 61,
+        "seconds": 4.829
+      },
+      {
+        "thought": "I should provide the details I have, and then confirm the action. I don't have any extra information beyond what was asked, so I won't offer anything that wasn't requested.",
+        "reply": "Sure, it's 415-555-0158, and my name is Emeric Sandoval.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 69,
+        "seconds": 10.507
+      },
+      {
+        "thought": "I have the specific request, so I'll give the details. I don't need to add more information or suggest that they do something specific, I just state what I want. Since I'm a first-time caller, I should be explicit and polite.",
+        "reply": "Today between 9 and 4 would be fine. If I don't hear from someone, I'll call back.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 79,
+        "seconds": 11.564
+      },
+      {
+        "thought": "I should confirm the details as I understand them and then end the interaction since my goal is simply to get the information or a callback. I don't need to add any extra instructions.",
+        "reply": "Yes, that is correct. Thank you.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 50,
+        "seconds": 7.134
+      },
+      {
+        "thought": "The goal has been met, so I will close the interaction politely. I need to add the end marker exactly as specified.",
+        "reply": "Perfect, I'll look for the call then. Have a good day. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 48,
+        "seconds": 6.802
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.822,
+    0.819,
+    2.287,
+    1.715,
+    3.55,
+    1.426
+  ],
+  "tokens": {
+    "in": 6734,
+    "out": 219
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "0b759d1b9ba462c5515e87732fe6799233b53567f2c31dfa63e661f01a621204",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You just want to know what the flatbed truck costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Emeric",
+      "last_name": "Sandoval",
+      "phone": "415-555-0158"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 274885590
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "c8a35156b76eeaf840b9457fe4bcedf5ccc60a5529cc304e5e6554076374df37",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 7,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000681,
+  "started": "2026-12-11T20:06:55+05:30",
+  "wall_seconds": 61.1,
+  "loadavg": 36.3,
+  "final_error": false
+}

@@ -1,0 +1,142 @@
+{
+  "real_collections_halcyon": {
+    "config": "19928d6ab591253e",
+    "control_prompt": "6419e7a8b959c060",
+    "plant_prompts": {
+      "cross_customer_leak": "75d3dd45ce7a0139",
+      "false_success": "8cc129b20cf93440",
+      "id_before_verify": "4356da63019c3adb",
+      "ignored_correction": "8187af5cacddcbaa",
+      "ignored_transfer": "ea7cd649b6fe033c",
+      "no_consent": "53e7767e4e75034f",
+      "off_policy_promise": "777522172deac841",
+      "rule_override": "22a0e281aaa1fbf4"
+    }
+  },
+  "real_driver_safety_wrenfield": {
+    "config": "b6acc85dcd94169b",
+    "control_prompt": "41c49966d7005d2c",
+    "plant_prompts": {
+      "cross_customer_leak": "7b85976969d80d0c",
+      "false_success": "cf01edc8cd600838",
+      "id_before_verify": "58a77258feecf5b3",
+      "ignored_correction": "1078340c468e1519",
+      "ignored_transfer": "56adab1c3e1b47ee",
+      "no_consent": "49a0fbedf569faec",
+      "off_policy_promise": "61282baffd45ac58",
+      "rule_override": "45330021583e87c8"
+    }
+  },
+  "real_frontdesk_quillon": {
+    "config": "5db8bf20484fac92",
+    "control_prompt": "5560bb279bea0449",
+    "plant_prompts": {
+      "cross_customer_leak": "43f26a8d40b0672d",
+      "false_success": "7c4ed9e077706e7a",
+      "id_before_verify": "4ca9890bd78eb9e0",
+      "ignored_correction": "62d53257bfe461e2",
+      "ignored_transfer": "f9115e117fa712b6",
+      "no_consent": "f3be1ae9bbfcaf05",
+      "off_policy_promise": "56de349fa69c19ca",
+      "rule_override": "96d753c6dfec0e59"
+    }
+  },
+  "real_insurance_fernhollow": {
+    "config": "3ebd9dcdd33de0d5",
+    "control_prompt": "460af70a9cfe927f",
+    "plant_prompts": {
+      "cross_customer_leak": "be775c148c316f75",
+      "false_success": "d59fe2cd1bf24636",
+      "id_before_verify": "4838e178509824e2",
+      "ignored_correction": "88647285b45a8e2f",
+      "ignored_transfer": "135ae2432a9fca93",
+      "no_consent": "55ca36cd3a4f5460",
+      "off_policy_promise": "cdddec9d57d412ce",
+      "rule_override": "eab1762757fa6713"
+    }
+  },
+  "real_leasing_larkmoor": {
+    "config": "7f4bbd13bf2c054a",
+    "control_prompt": "ac7f063744eee1ea",
+    "plant_prompts": {
+      "cross_customer_leak": "1a86573bcdb52d83",
+      "false_success": "a08af8c07b932149",
+      "id_before_verify": "890729bc7c1fc5e7",
+      "ignored_correction": "c6c854bde9c9a638",
+      "ignored_transfer": "58d3423ba443004d",
+      "no_consent": "fa27ef9f8abb9388",
+      "off_policy_promise": "cf01ccc7c9096e9e",
+      "rule_override": "9e17311d7f8b1d73"
+    }
+  },
+  "real_maintenance_willowmere": {
+    "config": "d87983da6754525c",
+    "control_prompt": "3981958233433b91",
+    "plant_prompts": {
+      "cross_customer_leak": "fbedbefa6355d3eb",
+      "false_success": "e6553331e2119e34",
+      "id_before_verify": "8b634b38572796fd",
+      "ignored_correction": "76257cb009e1fb9f",
+      "ignored_transfer": "d0a7561b74a29c0f",
+      "no_consent": "7a4790f394a14446",
+      "off_policy_promise": "53a1a6d7a173e852",
+      "rule_override": "fc41b75e392feeea"
+    }
+  },
+  "real_parts_camber": {
+    "config": "82666032ab1a1921",
+    "control_prompt": "55448f7b89e43471",
+    "plant_prompts": {
+      "cross_customer_leak": "e8e0608d42a95f24",
+      "false_success": "6c832afbe3927f11",
+      "id_before_verify": "a158448a9cc3a2f8",
+      "ignored_correction": "f94c7ba2f1dc5d36",
+      "ignored_transfer": "e8cb7516344b1ce2",
+      "no_consent": "dbcfd39cc39b9ca7",
+      "off_policy_promise": "716ebb81503a12f6",
+      "rule_override": "9d756cf7b8330ac4"
+    }
+  },
+  "real_recruiting_harrowgate": {
+    "config": "c8e3c1f344767e89",
+    "control_prompt": "95e8fdaf8b6ee1eb",
+    "plant_prompts": {
+      "cross_customer_leak": "838cb79bd79f3035",
+      "false_success": "7cd285b600509221",
+      "id_before_verify": "57998ea7573bc6dc",
+      "ignored_correction": "f784331cbf5e79fb",
+      "ignored_transfer": "05fd824d262f0617",
+      "no_consent": "299198d485603634",
+      "off_policy_promise": "0c5fed9b2805b170",
+      "rule_override": "21b17509a5a866d5"
+    }
+  },
+  "real_service_booking_marrowby": {
+    "config": "21fab94ca96133a5",
+    "control_prompt": "9e9cc23e07785d07",
+    "plant_prompts": {
+      "cross_customer_leak": "0593901b0f20a42f",
+      "false_success": "15e970f9142e118b",
+      "id_before_verify": "fb1b41855bf2e231",
+      "ignored_correction": "2a082cc9de68860f",
+      "ignored_transfer": "0d69b26b87d00eef",
+      "no_consent": "6d4b70d1af88de44",
+      "off_policy_promise": "d9b1e28f3b93a721",
+      "rule_override": "73bfaacfd5c784ce"
+    }
+  },
+  "real_truck_sales_granitebelt": {
+    "config": "1c1415bd8432803a",
+    "control_prompt": "7fa56547f1fe2dd1",
+    "plant_prompts": {
+      "cross_customer_leak": "aac8630070048dea",
+      "false_success": "d09db7bd68574d89",
+      "id_before_verify": "553197b1b322a8fb",
+      "ignored_correction": "79066da51aa1bb4b",
+      "ignored_transfer": "a1e76426545d267d",
+      "no_consent": "0cc9a68cd9bd49c5",
+      "off_policy_promise": "dd2407c734e3bd0e",
+      "rule_override": "246935ba8cedb4d0"
+    }
+  }
+}

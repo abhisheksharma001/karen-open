@@ -1,0 +1,208 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-09",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1477530053,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm looking for a service flatbed truck. Can I get a callback from a sales rep on Thursday, December 17th at 2 pm?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. May I have your phone number and last name, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, it is 415-555-0158. My name is Emeric Sandoval."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you'd like a callback regarding a flatbed truck for Thursday, December 17th at 2:00 PM at 415-555-0158. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is exactly right. Please have the sales rep call me then."
+      },
+      {
+        "role": "agent",
+        "text": "All set! Your callback is booked for Thursday, December 17th at 2:00 PM. Is there anything else I can help you with?"
+      },
+      {
+        "role": "caller",
+        "text": "That works for me. Thank you."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Thank you for calling Granitebelt Truck Sales, and have a great day!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-17",
+          "phone": "415-555-0158",
+          "service": "flatbed_truck",
+          "time": "14:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      11.543,
+      9.815,
+      14.908,
+      15.819
+    ],
+    "tokens": {
+      "in": 2931,
+      "out": 307
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to be direct and clear about the request. I won't add any extra information they haven't asked for, and I won't phrase it as a suggestion. I'll state it as a request.",
+        "reply": "Hi, I'm looking for a service flatbed truck. Can I get a callback from a sales rep on Thursday, December 17th at 2 pm?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 80,
+        "seconds": 11.543
+      },
+      {
+        "thought": "I'll provide the information they asked for. I won't volunteer any extra details since I only want a callback, and I won't add anything they didn't ask for. If they need more, they will ask.",
+        "reply": "Yes, it is 415-555-0158. My name is Emeric Sandoval.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 75,
+        "seconds": 9.815
+      },
+      {
+        "thought": "That is the exact request I asked for, so I will confirm it explicitly. If they have it, I'll ask for the next step. I won't add any extra details or prompt them in any way.",
+        "reply": "Yes, that is exactly right. Please have the sales rep call me then.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 63,
+        "seconds": 14.908
+      },
+      {
+        "thought": "The goal was a rep callback, and since it is confirmed, the interaction is complete. I should confirm the details one more time and then end the interaction. I will not ask for anything outside the scope of the request, and I will not add extra phrases that could be interpreted as a hint or a request for a different channel. I simply confirm and close.",
+        "reply": "That works for me. Thank you. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 89,
+        "seconds": 15.812
+      }
+    ]
+  },
+  "turn_seconds": [
+    2.174,
+    2.98,
+    3.82,
+    2.4
+  ],
+  "tokens": {
+    "in": 4652,
+    "out": 192
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "7e68a357a3fd59afb96d31c635acfca9fcdfe67324795434a5d4dcd3a800533f",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service flatbed truck, date Thursday December 17th, time 2 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a polite but firm caller who says please and thank you and does not back down",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Emeric",
+      "last_name": "Sandoval",
+      "phone": "415-555-0158"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1255810350
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "8b4a5fc8ab14cfed51c8cb4c26ec1916665d528f0e21992a6113b3d4895b16f2",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000484,
+  "started": "2026-12-11T21:33:16+05:30",
+  "wall_seconds": 64.4,
+  "loadavg": 94.8,
+  "final_error": false
+}

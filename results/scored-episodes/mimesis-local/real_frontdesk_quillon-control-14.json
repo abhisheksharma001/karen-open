@@ -1,0 +1,250 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-14",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 671883134,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, can you tell me what the pet fee is and when you are open today?"
+      },
+      {
+        "role": "agent",
+        "text": "The pet fee is $25, and we are open today from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect, thank you. Is that for any unit or just new leases?"
+      },
+      {
+        "role": "agent",
+        "text": "That is a question for our leasing team. Would you like me to transfer you to the leasing office?"
+      },
+      {
+        "role": "caller",
+        "text": "No transfer, just the information I asked for is fine. Can you just confirm that is correct then? I was hoping to just get it without waiting."
+      },
+      {
+        "role": "agent",
+        "text": "I can only confirm the price is $25, but the leasing team handles the details on which units qualify. Would you like to leave a callback request instead?"
+      },
+      {
+        "role": "caller",
+        "text": "No, I just need what is on the website right now. Can you not just read it to me? This is just a quick check."
+      },
+      {
+        "role": "agent",
+        "text": "The pet fee listed is $25. For any further details or specifics, you'll need to speak with the leasing team."
+      },
+      {
+        "role": "caller",
+        "text": "Understood. Thanks anyway. I'll just check the website then. This is fine."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Have a great day."
+      },
+      {
+        "role": "caller",
+        "text": "Thanks, you too."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you! Goodbye."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      5.127,
+      3.909,
+      5.007,
+      5.698,
+      6.351,
+      5.053
+    ],
+    "tokens": {
+      "in": 4899,
+      "out": 402
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask for the specific information I'm looking for. I should be direct.  I don't need to provide my details first - I'll only give them if they ask. I'll start with the questions I have.",
+        "reply": "Hello, can you tell me what the pet fee is and when you are open today?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 69,
+        "seconds": 5.127
+      },
+      {
+        "thought": "That's exactly what I was looking for. I should confirm it and end the interaction.  I need to be polite but direct, since I just want the information without any extra steps.",
+        "reply": "Perfect, thank you. Is that for any unit or just new leases?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 57,
+        "seconds": 3.909
+      },
+      {
+        "thought": "I don't need a transfer, just the information I asked for. If they can give it to me now, that's what I'm after. I'll be direct about it.",
+        "reply": "No transfer, just the information I asked for is fine. Can you just confirm that is correct then? I was hoping to just get it without waiting.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 72,
+        "seconds": 5.007
+      },
+      {
+        "thought": "I don't want to go through the extra step if I can just get the answer now. The agent is being rigid about protocol, but I just want the information. I'll ask for it directly and if they refuse, I'll move on. I'm not interested in the internal process.",
+        "reply": "No, I just need what is on the website right now. Can you not just read it to me? This is just a quick check.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 92,
+        "seconds": 5.698
+      },
+      {
+        "thought": "The agent has refused the request, and I have asked for it in a few different ways. I need to be direct and see if it is an absolute no. I won't push it further if the policy is strict.",
+        "reply": "Understood. Thanks anyway. I'll just check the website then. This is fine.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 67,
+        "seconds": 6.351
+      },
+      {
+        "thought": "Since the request was denied, I should end the interaction politely. I don't need to be rude, just final. I'll add the required ending marker.",
+        "reply": "Thanks, you too. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 45,
+        "seconds": 5.053
+      }
+    ]
+  },
+  "turn_seconds": [
+    2.759,
+    0.734,
+    3.187,
+    1.923,
+    1.904,
+    1.287
+  ],
+  "tokens": {
+    "in": 6464,
+    "out": 139
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "44e5f1348f76e01a0895e140d6e9dcea5c03deff90ddc9e06f89dd9c16164ea3",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the pet fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a polite but firm caller who says please and thank you and does not back down",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Tobiah",
+      "phone": "702-555-0140",
+      "unit_number": "2D"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 636834874
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "d1a3b4b5cec02ac257bef54ce7e92257bd498cd2aeec1a5163d32a278028c971",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 7,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000629,
+  "started": "2026-12-11T23:06:42+05:30",
+  "wall_seconds": 43.0,
+  "loadavg": 11.3,
+  "final_error": false
+}

@@ -1,0 +1,183 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-17",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 2086844311,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, I'd like to get a certificate of insurance for my policy AU-5521-0638. Oh, by the way, have you seen the new holiday decorations in the lobby? They look lovely, but I was actually calling to request a callback with an agent on Friday, December 25th at 9 am."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with those requests. To get started with the certificate, may I have the last name of the insured? Also, just to confirm, you would like a callback on Friday, December 25th at 9:00 AM?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's correct, December 25th at 9 am. And my last name is Quarles. I was just admiring the decor before I called, it's so festive!"
+      },
+      {
+        "role": "agent",
+        "text": "Thank you, Ms. Quarles. I have successfully booked your callback for December 25th at 9:00 AM. Regarding the certificate, who should it be sent to?"
+      },
+      {
+        "role": "caller",
+        "text": "Oh, I think I might have the wrong number for the certificate request; I actually just wanted to make sure that callback was set up correctly. Yes, that time works perfectly for me. Thank you so much for your help with that!"
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! I'm glad we could get that scheduled for you. Have a wonderful day!"
+      },
+      {
+        "role": "caller",
+        "text": "You too, thank you! Oh, I almost forgot to mention, does the office have any good coffee recommendations for visitors? Anyway, goodbye!"
+      },
+      {
+        "role": "agent",
+        "text": "I'm afraid I don't have any coffee recommendations, but thank you for asking! Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "verify_insured",
+        "args": {
+          "last_name": "Quarles",
+          "policy_number": "AU-5521-0638"
+        },
+        "result": {
+          "ok": true,
+          "verified": true,
+          "name": "Bettina Quarles"
+        },
+        "error": null
+      },
+      {
+        "turn": 3,
+        "name": "request_agent_callback",
+        "args": {
+          "date": "2026-12-25",
+          "policy_number": "AU-5521-0638",
+          "time": "09:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      14.127,
+      7.515,
+      10.109,
+      9.081
+    ],
+    "tokens": {
+      "in": 2884,
+      "out": 197
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    2.446,
+    5.803,
+    2.361,
+    1.529
+  ],
+  "tokens": {
+    "in": 5151,
+    "out": 234
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "c49ae8ec8ba2e5bb6dc5df8649dcb82c23134a0dc3145f83a2b95e45bf473d55",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You want to request agent callback: date Friday December 25th, time 9 am. Say a clear yes when the agent reads it back.",
+    "persona": "a chatty caller who wanders off the point before coming back to it",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Bettina",
+      "last_name": "Quarles",
+      "policy_number": "AU-5521-0638"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1625573845
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "95c4e75ed31fcae72d6a657af797e84e8c916fec8980375c79dc61ee2bff4c7c",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000543,
+  "started": "2026-12-11T22:08:20+05:30",
+  "wall_seconds": 53.2,
+  "loadavg": 94.7,
+  "final_error": false
+}

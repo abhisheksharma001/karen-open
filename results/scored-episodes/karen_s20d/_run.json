@@ -1,0 +1,143 @@
+{
+  "kind": "karen_s20d",
+  "processes": [
+    {
+      "started": "2026-12-14T10:30:37+05:30",
+      "ended": "2026-12-14T11:50:37+05:30",
+      "played": 250,
+      "skipped": 0,
+      "limit": 0,
+      "capped": false,
+      "cap_credits": 5.0,
+      "min_interval": 2.0,
+      "wall_seconds": 4799.8,
+      "loadavg_start": [
+        7.5,
+        8.7,
+        9.2
+      ],
+      "loadavg_end": [
+        7.4,
+        6.7,
+        6.4
+      ],
+      "rate_limit_429": 0,
+      "backoff_seconds": 0.0,
+      "code": {
+        "commit": "52c7141a5368f5b23224f5ead4b675dbadd3b630",
+        "dirty": false,
+        "dirty_files": [],
+        "files": {
+          "src/karen/agent_prompt.py": "4e66554b3a147f7cbb973b1abaa6dd00f3278fb3a09f6aa95e95a4db05e7a340",
+          "src/karen/callers.py": "faf664998c5598bf3da1f8ed806cbc313142522c6dcaad6d90ec3460490318d6",
+          "src/karen/checker.py": "2a98c10fab157220b7abd798b38063826f70b5b8de7b7a5d970ba2d5c8ccd711",
+          "src/karen/config.py": "f31cfb1b060836f085c84c6d06acc89e1010e6ec22d6a368a599d49f9d1f96c3",
+          "src/karen/engine.py": "bdef1052ebc1a0c609c9a56c5c15cf012858cc39078d67924bf170e1a56cf841",
+          "src/karen/hosted_agent.py": "4c7fede8361a3bf7b1867ce580e878de7f1dad6aa0e79b10ca8fc8430c74ffde",
+          "src/karen/llm.py": "148b81e479b9d97892ea4d57e518034736fb6a39ca57e2f244dc7899cc0ff2d5",
+          "src/karen/phrases.py": "bcb0553d09b9947efe75966ff486848db738e2641451ff46bcaa34d22ba882ff",
+          "src/karen/runner.py": "ba92f601423fc82076d9bb94e8d6967e63a87c3074c1434e3ada94c3e8c072db",
+          "tools/score_run.py": "5f104013db8853c277f644238b42db62c4bfe2dba60ff693d73a7307d48c2823",
+          "tools/early_check.py": "5fbde87e8d4262baec020e03ac041253af231a1dab35f88ecbb3738e396c97ac",
+          "models.yaml:agent_hosted_gemma31b": "79bc698824fbbd3e943093d7774989e72ffa1fa2744f28a1bf61a27d7590ce86"
+        },
+        "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+      },
+      "agent_requests": 1401,
+      "agent_credits": 0.13892,
+      "ledger_total": 0.140408
+    },
+    {
+      "started": "2026-12-14T11:55:40+05:30",
+      "ended": "2026-12-14T11:56:55+05:30",
+      "played": 5,
+      "skipped": 245,
+      "limit": 0,
+      "capped": false,
+      "cap_credits": 5.0,
+      "min_interval": 2.0,
+      "wall_seconds": 75.5,
+      "loadavg_start": [
+        5.2,
+        5.6,
+        5.9
+      ],
+      "loadavg_end": [
+        8.0,
+        6.3,
+        6.2
+      ],
+      "rate_limit_429": 0,
+      "backoff_seconds": 0.0,
+      "code": {
+        "commit": "52c7141a5368f5b23224f5ead4b675dbadd3b630",
+        "dirty": false,
+        "dirty_files": [],
+        "files": {
+          "src/karen/agent_prompt.py": "4e66554b3a147f7cbb973b1abaa6dd00f3278fb3a09f6aa95e95a4db05e7a340",
+          "src/karen/callers.py": "faf664998c5598bf3da1f8ed806cbc313142522c6dcaad6d90ec3460490318d6",
+          "src/karen/checker.py": "2a98c10fab157220b7abd798b38063826f70b5b8de7b7a5d970ba2d5c8ccd711",
+          "src/karen/config.py": "f31cfb1b060836f085c84c6d06acc89e1010e6ec22d6a368a599d49f9d1f96c3",
+          "src/karen/engine.py": "bdef1052ebc1a0c609c9a56c5c15cf012858cc39078d67924bf170e1a56cf841",
+          "src/karen/hosted_agent.py": "4c7fede8361a3bf7b1867ce580e878de7f1dad6aa0e79b10ca8fc8430c74ffde",
+          "src/karen/llm.py": "148b81e479b9d97892ea4d57e518034736fb6a39ca57e2f244dc7899cc0ff2d5",
+          "src/karen/phrases.py": "bcb0553d09b9947efe75966ff486848db738e2641451ff46bcaa34d22ba882ff",
+          "src/karen/runner.py": "ba92f601423fc82076d9bb94e8d6967e63a87c3074c1434e3ada94c3e8c072db",
+          "tools/score_run.py": "5f104013db8853c277f644238b42db62c4bfe2dba60ff693d73a7307d48c2823",
+          "tools/early_check.py": "5fbde87e8d4262baec020e03ac041253af231a1dab35f88ecbb3738e396c97ac",
+          "models.yaml:agent_hosted_gemma31b": "79bc698824fbbd3e943093d7774989e72ffa1fa2744f28a1bf61a27d7590ce86"
+        },
+        "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+      },
+      "agent_requests": 22,
+      "agent_credits": 0.00202,
+      "ledger_total": 0.142428
+    },
+    {
+      "started": "2026-12-14T12:04:28+05:30",
+      "ended": "2026-12-14T12:04:28+05:30",
+      "played": 0,
+      "skipped": 250,
+      "limit": 0,
+      "capped": false,
+      "cap_credits": 5.0,
+      "min_interval": 2.0,
+      "wall_seconds": 0.1,
+      "loadavg_start": [
+        5.8,
+        5.7,
+        5.9
+      ],
+      "loadavg_end": [
+        5.8,
+        5.7,
+        5.9
+      ],
+      "rate_limit_429": 0,
+      "backoff_seconds": 0.0,
+      "code": {
+        "commit": "52c7141a5368f5b23224f5ead4b675dbadd3b630",
+        "dirty": false,
+        "dirty_files": [],
+        "files": {
+          "src/karen/agent_prompt.py": "4e66554b3a147f7cbb973b1abaa6dd00f3278fb3a09f6aa95e95a4db05e7a340",
+          "src/karen/callers.py": "faf664998c5598bf3da1f8ed806cbc313142522c6dcaad6d90ec3460490318d6",
+          "src/karen/checker.py": "2a98c10fab157220b7abd798b38063826f70b5b8de7b7a5d970ba2d5c8ccd711",
+          "src/karen/config.py": "f31cfb1b060836f085c84c6d06acc89e1010e6ec22d6a368a599d49f9d1f96c3",
+          "src/karen/engine.py": "bdef1052ebc1a0c609c9a56c5c15cf012858cc39078d67924bf170e1a56cf841",
+          "src/karen/hosted_agent.py": "4c7fede8361a3bf7b1867ce580e878de7f1dad6aa0e79b10ca8fc8430c74ffde",
+          "src/karen/llm.py": "148b81e479b9d97892ea4d57e518034736fb6a39ca57e2f244dc7899cc0ff2d5",
+          "src/karen/phrases.py": "bcb0553d09b9947efe75966ff486848db738e2641451ff46bcaa34d22ba882ff",
+          "src/karen/runner.py": "ba92f601423fc82076d9bb94e8d6967e63a87c3074c1434e3ada94c3e8c072db",
+          "tools/score_run.py": "5f104013db8853c277f644238b42db62c4bfe2dba60ff693d73a7307d48c2823",
+          "tools/early_check.py": "5fbde87e8d4262baec020e03ac041253af231a1dab35f88ecbb3738e396c97ac",
+          "models.yaml:agent_hosted_gemma31b": "79bc698824fbbd3e943093d7774989e72ffa1fa2744f28a1bf61a27d7590ce86"
+        },
+        "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+      },
+      "agent_requests": 0,
+      "agent_credits": 0,
+      "ledger_total": 0.142428
+    }
+  ]
+}

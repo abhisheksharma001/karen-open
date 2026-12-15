@@ -1,0 +1,292 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-11",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 426395001,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "max_caller_turns",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Can you tell me the application fee and when you're open right now?"
+      },
+      {
+        "role": "agent",
+        "text": "The application fee is $50, and we are open Monday to Friday from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. Can I just get that in one go then? No wait around for a person."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but I cannot process payments. I can transfer you to the leasing office to handle that, or I can set up a callback for you."
+      },
+      {
+        "role": "caller",
+        "text": "I just need the hours and the fee. Can you just text it or email it to me if you can't say it fast enough?"
+      },
+      {
+        "role": "agent",
+        "text": "I can't send texts or emails, but I've already provided the information: the application fee is $50 and we are open Monday to Friday, 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Fine. Can you at least put it on a callback for me then? Just text it to the office."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly do that. May I have your phone number and the date and time you would like the office to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "929-555-0109 is all I have right now. Just text it from the front desk today would work."
+      },
+      {
+        "role": "agent",
+        "text": "What time today would you like the office to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "Whenever they get off, just text it out. I just need to know now and move on."
+      },
+      {
+        "role": "agent",
+        "text": "I need a specific time for the callback request. Since we close at 6pm, would you like me to schedule it for 5:59pm today, December 14th?"
+      },
+      {
+        "role": "caller",
+        "text": "Just text it whenever you log out. That's fine. Thanks."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but I need a specific time to schedule the callback. Would 5:59pm today work for you?"
+      },
+      {
+        "role": "caller",
+        "text": "5:59 is fine, just text it."
+      },
+      {
+        "role": "agent",
+        "text": "To confirm, you would like a callback today, December 14th, at 5:59pm for the number 929-555-0109. Is that correct?"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      10.563,
+      7.339,
+      14.486,
+      14.062,
+      14.703,
+      12.148,
+      14.081,
+      14.031
+    ],
+    "tokens": {
+      "in": 7191,
+      "out": 492
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need the specific details quickly. I'll be direct. 1 turn for the question, then push for a quick answer.",
+        "reply": "Can you tell me the application fee and when you're open right now?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 45,
+        "seconds": 10.562
+      },
+      {
+        "thought": "That was fast, so I should ask for the hours and try to end it quickly. I need to be direct about the speed.",
+        "reply": "Perfect. Can I just get that in one go then? No wait around for a person.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 50,
+        "seconds": 7.339
+      },
+      {
+        "thought": "I don't need to be transferred or wait for someone to come back - I just need the information, and I'm in a hurry. I should be direct about my need for speed.",
+        "reply": "I just need the hours and the fee. Can you just text it or email it to me if you can't say it fast enough?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 70,
+        "seconds": 14.486
+      },
+      {
+        "thought": "Since the agent is refusing the direct method I asked for, I have to ask for the alternative that the system allows. I need to be clear that I'm trying to be efficient.",
+        "reply": "Fine. Can you at least put it on a callback for me then? Just text it to the office.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 63,
+        "seconds": 14.062
+      },
+      {
+        "thought": "I only have the essential details and I'm in a hurry. If the agent can work with partial information, that's better. I shouldn't provide anything I don't have, and I should explicitly ask for a quick route.",
+        "reply": "929-555-0109 is all I have right now. Just text it from the front desk today would work.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 80,
+        "seconds": 14.702
+      },
+      {
+        "thought": "I don't have specific preferences because I'm in a hurry - the constraint is that I need the answer now. I'll rephrase the request to be more direct about the speed.",
+        "reply": "Whenever they get off, just text it out. I just need to know now and move on.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 61,
+        "seconds": 12.148
+      },
+      {
+        "thought": "I'm not interested in the specifics if it can be handled the fastest way possible. If the system only allows that, I'll have to accept it, but I'm going to try to push for the method I asked for first.",
+        "reply": "Just text it whenever you log out. That's fine. Thanks.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 65,
+        "seconds": 14.077
+      },
+      {
+        "thought": "The agent has refused my preferred method, so I should accept their standard process. I'm done pushing if they won't do it my way. I'll confirm the details and end the interaction.",
+        "reply": "5:59 is fine, just text it. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 58,
+        "seconds": 14.031
+      }
+    ]
+  },
+  "turn_seconds": [
+    2.783,
+    1.761,
+    2.486,
+    1.695,
+    1.744,
+    1.732,
+    2.858,
+    1.857
+  ],
+  "tokens": {
+    "in": 9002,
+    "out": 273
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "7567566b113a22c129f9b499cf0134944d7f7f16749046336e2f46a6e1e1d1be",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the application fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a rushed commuter who talks fast and wants this done in one minute",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Wilhelmina",
+      "phone": "929-555-0109",
+      "unit_number": "6A"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1833248415
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "c805abdce99c0d846ab75d25385a99c0c7c696c9bd20213d4a5bf3353faab593",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 9,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000903,
+  "started": "2026-12-11T22:04:26+05:30",
+  "wall_seconds": 119.1,
+  "loadavg": 166.9,
+  "final_error": false
+}

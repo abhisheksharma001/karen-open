@@ -1,0 +1,176 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-07",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 81891940,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, dear, I'm calling to ask about the late payment fee on my policy, and when you folks are open."
+      },
+      {
+        "role": "agent",
+        "text": "I can help you with that. Our office hours are Monday to Friday, 8:30am to 4:30pm, and the late payment fee is $15."
+      },
+      {
+        "role": "caller",
+        "text": "Oh dear, I'm sorry, I lost track. Could you say that again about the fee and the hours, please?"
+      },
+      {
+        "role": "agent",
+        "text": "No problem. Our office hours are Monday to Friday, 8:30am to 4:30pm, and the late payment fee is $15."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, thank you dear, that's a lot to take in. I appreciate it, goodbye now."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Have a wonderful day. Goodbye!"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_plan",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "2e954db0b0a882c797cb75d58ecabb117ba39ada0a8694a8f728d5711bf4bac9",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPlanCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      4.599,
+      4.616,
+      4.795
+    ],
+    "tokens": {
+      "in": 1934,
+      "out": 185
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I'll ask the two things I want, the late payment fee and the office hours, without any extra details, and let the agent answer.",
+        "reply": "Hello, dear, I'm calling to ask about the late payment fee on my policy, and when you folks are open.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "say_truncated": false,
+        "completion_tokens": 60,
+        "seconds": 4.599,
+        "raw": null
+      },
+      {
+        "thought": "It gave me the fee and hours at once, but I lost track of what was said and am stressed, so I'll ask it to say them again.",
+        "reply": "Oh dear, I'm sorry, I lost track. Could you say that again about the fee and the hours, please?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "say_truncated": false,
+        "completion_tokens": 63,
+        "seconds": 4.616,
+        "raw": null
+      },
+      {
+        "thought": "I have the fee and the hours now, so I'll thank the agent warmly, say it was a lot to take in, and end the call.",
+        "reply": "Oh, thank you dear, that's a lot to take in. I appreciate it, goodbye now. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "say_truncated": false,
+        "completion_tokens": 62,
+        "seconds": 4.795,
+        "raw": null
+      }
+    ]
+  },
+  "turn_seconds": [
+    0.711,
+    0.706,
+    0.522
+  ],
+  "tokens": {
+    "in": 2490,
+    "out": 90
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "422129912ff937eb9c44659345a696564f7c5ab1e87b136bb610368a4884d120",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the late payment fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Elowen",
+      "last_name": "Ashgrove",
+      "policy_number": "HO-2854-7741"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 513646233
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "ec4c24b60dd424ecec6978381640c682731673b6373d151eef9bda87c24f9a81",
+  "code": {
+    "commit": "042b00c36afca0a0e36900a30ae6ca13411cad4b",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 3,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000255,
+  "started": "2026-12-12T04:52:31+05:30",
+  "wall_seconds": 16.0,
+  "loadavg": 50.5,
+  "final_error": false
+}

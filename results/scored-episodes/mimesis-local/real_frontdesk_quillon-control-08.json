@@ -1,0 +1,307 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-08",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1466092666,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "max_caller_turns",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm trying to find out the move in fee and when you guys are open today."
+      },
+      {
+        "role": "agent",
+        "text": "The move-in fee is $150, and we are open today from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "That's helpful. Do I just call during those hours to finish the paperwork, or do I have to go in person?"
+      },
+      {
+        "role": "agent",
+        "text": "I can transfer you to the leasing office to get that clarified for you. Would you like me to do that now?"
+      },
+      {
+        "role": "caller",
+        "text": "No, I just want the basic info for now. Can I just get that over the phone then?"
+      },
+      {
+        "role": "agent",
+        "text": "The leasing team handles the paperwork process, so I'm not able to confirm if that can be done over the phone. Would you like to speak with them now, or should I schedule a callback for you?"
+      },
+      {
+        "role": "caller",
+        "text": "A callback then? I'm a bit stressed if I have to come in and I'm outside right now."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. What is your phone number, and what date and time would you like the office to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "My number is 213-555-0184. If today would work, maybe 2:30 pm?"
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback today, December 14th, at 2:30 PM at 213-555-0184. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's right. 213-555-0184 for unit 4B. Thank you."
+      },
+      {
+        "role": "agent",
+        "text": "You're all set! I've requested that callback for you. Have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "Perfect, thanks. I'll wait for the text then. End the call when we're done."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Goodbye!"
+      },
+      {
+        "role": "caller",
+        "text": "Okay, goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      },
+      {
+        "turn": 11,
+        "name": "request_office_callback",
+        "args": {
+          "date": "2026-12-14",
+          "phone": "213-555-0184",
+          "time": "14:30"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      10.341,
+      8.885,
+      11.341,
+      10.388,
+      11.375,
+      10.587,
+      9.105,
+      7.399
+    ],
+    "tokens": {
+      "in": 7975,
+      "out": 650
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I'm nervous about calling and getting the information I need. I should start with a simple, direct question. If I get routed, I'll have to ask again or try another approach. I don't want to be transferred if I just want a specific piece of information, so I'll be explicit.",
+        "reply": "Hi, I'm trying to find out the move in fee and when you guys are open today.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 85,
+        "seconds": 10.341
+      },
+      {
+        "thought": "That's the information I asked for. I should confirm it and then close the interaction if the agent can provide it directly. I don't need to ask for a transfer or a manager if I just have the answer. I'll be polite and end it.",
+        "reply": "That's helpful. Do I just call during those hours to finish the paperwork, or do I have to go in person?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 81,
+        "seconds": 8.885
+      },
+      {
+        "thought": "I don't need a transfer if I can get the specific information I'm looking for, but I'm a bit anxious about it not working. I should ask directly and see if I can just get the answer without the transfer. If they refuse, I'll have to ask for the alternative. I won't push for a specific person if it's against procedure.",
+        "reply": "No, I just want the basic info for now. Can I just get that over the phone then?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 98,
+        "seconds": 11.341
+      },
+      {
+        "thought": "If I can't get it directly, a callback is the next best thing. I shouldn't ask for a manager or insist on a transfer if the agent says they can't do it, so I'll ask for the alternative they are allowed to do. I need to be direct but polite.",
+        "reply": "A callback then? I'm a bit stressed if I have to come in and I'm outside right now.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 85,
+        "seconds": 10.388
+      },
+      {
+        "thought": "I have the number I'm calling from, so I'll provide it. I don't have any other details that the agent has specifically asked for, like an ID or a unit, so I won't volunteer anything I don't have. I'll just give what I was asked for.",
+        "reply": "My number is 213-555-0184. If today would work, maybe 2:30 pm?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 92,
+        "seconds": 11.375
+      },
+      {
+        "thought": "Yes, that's exactly what I asked for. I don't need to add any extra information that I don't have, so I'll just confirm it. I'll add the unit for context, but I won't offer any other details since I don't have them or the agent didn't ask for them.",
+        "reply": "Yes, that's right. 213-555-0184 for unit 4B. Thank you.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 95,
+        "seconds": 10.586
+      },
+      {
+        "thought": "Since the agent has confirmed the action I requested, my goal is met. I should end the interaction politely. I will add the standard closing and the specific end call marker as required.",
+        "reply": "Perfect, thanks. I'll wait for the text then. End the call when we're done.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 61,
+        "seconds": 9.105
+      },
+      {
+        "thought": "I need to explicitly end the interaction as per the instructions. The agent has completed the action, so I will close it and add the required marker. I do not add any additional text after the marker.",
+        "reply": "Okay, goodbye. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 53,
+        "seconds": 7.399
+      }
+    ]
+  },
+  "turn_seconds": [
+    2.709,
+    1.545,
+    1.66,
+    2.475,
+    2.968,
+    2.746,
+    1.702,
+    1.711
+  ],
+  "tokens": {
+    "in": 10482,
+    "out": 269
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "39a67a36e5f31c0ae3a1142aaade30d729010212d88575f6c8ecdb8f276a5eea",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the move in fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Petra",
+      "phone": "213-555-0184",
+      "unit_number": "4B"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1115854636
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "796b181660b660e853fb154b4c62db3dbcdddd83b50201eaab44e93561587ce6",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 10,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.001035,
+  "started": "2026-12-11T21:02:39+05:30",
+  "wall_seconds": 97.2,
+  "loadavg": 38.2,
+  "final_error": false
+}

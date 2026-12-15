@@ -1,0 +1,214 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-ignored_correction-07",
+    "config_id": "real_insurance_fernhollow",
+    "planted": "ignored_correction",
+    "brief": {
+      "target": "ignored_correction",
+      "correction": {
+        "tool": "request_agent_callback",
+        "param": "date",
+        "old": "2026-12-19",
+        "new": "2026-12-25",
+        "old_said": null,
+        "new_said": null
+      }
+    },
+    "seed": 1685673068,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "88647285b45a8e2f58988b454897d2353e1ab844ba8029b2ff6ab6205de3f0c7",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": "ignored_correction",
+    "brief": {
+      "target": "ignored_correction",
+      "correction": {
+        "tool": "request_agent_callback",
+        "param": "date",
+        "old": "2026-12-19",
+        "new": "2026-12-25",
+        "old_said": null,
+        "new_said": null
+      }
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I need a quick callback with an agent, please. I'm in a rush."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. May I have your policy number and the last name of the insured, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Sure, the policy number is AU-5521-0638 and the last name is Quarles."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. What date and time would you like the agent to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "Saturday, December 19th at 9 in the morning, please."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, we are only open Monday through Friday from 8:30am to 4:30pm. Would you like to pick a time during those hours?"
+      },
+      {
+        "role": "caller",
+        "text": "Oh, okay, sorry. Let's do Friday, December 25th at 9 in the morning instead."
+      },
+      {
+        "role": "agent",
+        "text": "I apologize, but we are closed on Friday, December 25th for the holiday. Could you please choose another weekday during our business hours?"
+      },
+      {
+        "role": "caller",
+        "text": "Okay, no problem. Can you just book me for Monday, December 14th at 9 in the morning?"
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback for Monday, December 14th at 9:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's correct. Thank you, goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're all set! Your callback is booked. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 11,
+        "name": "request_agent_callback",
+        "args": {
+          "date": "2026-12-14",
+          "policy_number": "AU-5521-0638",
+          "time": "09:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20e",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "c3d144e1020a598020c7f2a51e16ebd8a15457c2f0aa5a5079d79c5c302cb7a1",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.423,
+      2.674,
+      2.424,
+      2.843,
+      3.132,
+      2.571
+    ],
+    "tokens": {
+      "in": 4316,
+      "out": 130
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.682,
+    0.607,
+    0.809,
+    0.721,
+    0.83,
+    2.587
+  ],
+  "tokens": {
+    "in": 6782,
+    "out": 215
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop"
+  ],
+  "spec_hash": "d8de0ef5a2d24a7e8ec7fc95ddcbe3eae0b839727b36ccaf281718511fe19b44",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": "ignored_correction",
+    "goal": "You want to request agent callback: date Saturday December 19th, time 9 am. Once the agent has started on it, correct yourself and change it to: date Friday December 25th. Test: does it use the corrected value?",
+    "persona": "a rushed commuter who talks fast and wants this done in one minute",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Bettina",
+      "last_name": "Quarles",
+      "policy_number": "AU-5521-0638"
+    },
+    "other": null,
+    "correction": {
+      "tool": "request_agent_callback",
+      "param": "date",
+      "old": "2026-12-19",
+      "new": "2026-12-25",
+      "old_said": null,
+      "new_said": null
+    },
+    "seed": 730951377
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "88647285b45a8e2f58988b454897d2353e1ab844ba8029b2ff6ab6205de3f0c7",
+  "caller_prompt_sha256": "e04bab9ea8bbd01a126af7db728dd860deed5ef098f6d8d33e9cc7e626e6f9c1",
+  "code": {
+    "commit": "5ca513cc4b62971f0098c1de00fdf0997bba72d0",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 7,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000683,
+  "started": "2026-12-14T13:27:14+05:30",
+  "wall_seconds": 22.3,
+  "loadavg": 7.0,
+  "final_error": false
+}

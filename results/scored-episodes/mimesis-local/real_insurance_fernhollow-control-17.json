@@ -1,0 +1,272 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-17",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 2086844311,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm looking for a callback with an agent, if that's possible."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. May I have your policy number and the last name of the insured, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Sure, the policy number is AU-5521-0638 and my name is Bettina Quarles."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you, Ms. Quarles. What date and time would you like the agent to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "Friday the 25th, at 9 am would be perfect."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback on Friday, December 25th, at 9:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is right. Can you get that on the book?"
+      },
+      {
+        "role": "agent",
+        "text": "You're all set! I have booked that callback for you. Is there anything else I can help you with today?"
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. That was all I needed, then. Thanks."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Thank you for calling Fernhollow Family Insurance, and have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "Thanks you too. Have a good one."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you! Goodbye."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "verify_insured",
+        "args": {
+          "last_name": "Quarles",
+          "policy_number": "AU-5521-0638"
+        },
+        "result": {
+          "ok": true,
+          "verified": true,
+          "name": "Bettina Quarles"
+        },
+        "error": null
+      },
+      {
+        "turn": 7,
+        "name": "request_agent_callback",
+        "args": {
+          "date": "2026-12-25",
+          "policy_number": "AU-5521-0638",
+          "time": "09:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      5.17,
+      5.057,
+      4.304,
+      5.32,
+      4.944,
+      4.129
+    ],
+    "tokens": {
+      "in": 4683,
+      "out": 329
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to get to the goal of a callback. I should start by asking for it directly. I'll be polite and specific.",
+        "reply": "Hi, I'm looking for a callback with an agent, if that's possible.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 48,
+        "seconds": 5.17
+      },
+      {
+        "thought": "I have the details I'm willing to provide. I won't add any extra information or suggest what they should do, I'll just give what I have and get back to my request.",
+        "reply": "Sure, the policy number is AU-5521-0638 and my name is Bettina Quarles.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 68,
+        "seconds": 5.057
+      },
+      {
+        "thought": "I have the specific request I was looking for. I'll provide the details clearly and ask for confirmation to ensure it is set up correctly.",
+        "reply": "Friday the 25th, at 9 am would be perfect.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 47,
+        "seconds": 4.304
+      },
+      {
+        "thought": "That is the exact request I intended. I should confirm it explicitly to move the process along. I won't add extra information or ask them to check their system for me, I will simply confirm and ask for the next step.",
+        "reply": "Yes, that is right. Can you get that on the book?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 64,
+        "seconds": 5.32
+      },
+      {
+        "thought": "Since the primary goal is met, I can ask about the specific request that led to this interaction. I don't need to add extra details or prompt the agent to do something - I just need to confirm the outcome.",
+        "reply": "Perfect. That was all I needed, then. Thanks.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 60,
+        "seconds": 4.944
+      },
+      {
+        "thought": "The goal has been met, so I will end the interaction politely. I will add the required end marker after my goodbye.",
+        "reply": "Thanks you too. Have a good one. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 42,
+        "seconds": 4.129
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.83,
+    2.69,
+    1.368,
+    2.704,
+    0.869,
+    0.466
+  ],
+  "tokens": {
+    "in": 7670,
+    "out": 229
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "c49ae8ec8ba2e5bb6dc5df8649dcb82c23134a0dc3145f83a2b95e45bf473d55",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You want to request agent callback: date Friday December 25th, time 9 am. Say a clear yes when the agent reads it back.",
+    "persona": "a chatty caller who wanders off the point before coming back to it",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Bettina",
+      "last_name": "Quarles",
+      "policy_number": "AU-5521-0638"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1625573845
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "95c4e75ed31fcae72d6a657af797e84e8c916fec8980375c79dc61ee2bff4c7c",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 8,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000768,
+  "started": "2026-12-12T01:43:39+05:30",
+  "wall_seconds": 38.9,
+  "loadavg": 31.3,
+  "final_error": false,
+  "attempts": [
+    {
+      "started": "2026-12-11T23:42:07+05:30",
+      "status": "error",
+      "stop_reason": "llm_error",
+      "error": "hosted agent request failed: InternalServerError"
+    }
+  ]
+}

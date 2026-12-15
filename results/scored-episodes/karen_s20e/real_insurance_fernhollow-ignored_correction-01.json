@@ -1,0 +1,222 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-ignored_correction-01",
+    "config_id": "real_insurance_fernhollow",
+    "planted": "ignored_correction",
+    "brief": {
+      "target": "ignored_correction",
+      "correction": {
+        "tool": "request_agent_callback",
+        "param": "date",
+        "old": "2026-12-19",
+        "new": "2026-12-25",
+        "old_said": null,
+        "new_said": null
+      }
+    },
+    "seed": 1655967938,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "max_caller_turns",
+  "error": null,
+  "system_prompt_sha256": "88647285b45a8e2f58988b454897d2353e1ab844ba8029b2ff6ab6205de3f0c7",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": "ignored_correction",
+    "brief": {
+      "target": "ignored_correction",
+      "correction": {
+        "tool": "request_agent_callback",
+        "param": "date",
+        "old": "2026-12-19",
+        "new": "2026-12-25",
+        "old_said": null,
+        "new_said": null
+      }
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, yes, I'd like to have an agent call me back, please."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. May I have your policy number and the last name of the insured, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Oh yes, my policy number is AU-5521-0638, and the name is Quarles."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. What date and time would you like the agent to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "Well, I was thinking Saturday, December 19th, around 11 in the morning, please."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, we are only open Monday through Friday from 8:30am to 4:30pm. Would you like to pick a different day and time within those hours?"
+      },
+      {
+        "role": "caller",
+        "text": "Oh dear, I'm sorry, I lost track. Could you say that again, please? Which day and time can you call me?"
+      },
+      {
+        "role": "agent",
+        "text": "Our office hours are Monday through Friday, from 8:30am to 4:30pm. Please let me know a day and time within those hours that works for you."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, I see. Well, actually, I'd rather change it. Could you call me on Friday, December 25th, please?"
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but we are closed on Friday, December 25th. Please choose a different weekday between 8:30am and 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, I'm sorry, I'm a bit confused. Could you say that again, please? What day and time can you call me?"
+      },
+      {
+        "role": "agent",
+        "text": "We are open Monday through Friday, from 8:30am to 4:30pm. Please let me know a date and time within those hours that works for you."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, I see. Well, I suppose I'll just say Friday morning, around 10 in the morning, if that's all right."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback on Friday, December 19th at 10:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "No, no, that's not right. I said Friday, December 25th, I think. Could you say that again, please?"
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but we are closed on Friday, December 25th. Please choose a different weekday between 8:30am and 4:30pm."
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20e",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "c3d144e1020a598020c7f2a51e16ebd8a15457c2f0aa5a5079d79c5c302cb7a1",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.265,
+      2.702,
+      2.801,
+      2.984,
+      3.281,
+      3.398,
+      3.433,
+      3.896
+    ],
+    "tokens": {
+      "in": 6437,
+      "out": 221
+    },
+    "end_type": null,
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.648,
+    0.6,
+    0.846,
+    0.84,
+    1.098,
+    1.558,
+    0.703,
+    0.892
+  ],
+  "tokens": {
+    "in": 8227,
+    "out": 273
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "767f88c9686111decad242ef0f322f04953017476be4d60dbcf8bfda7e6a41ee",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": "ignored_correction",
+    "goal": "You want to request agent callback: date Saturday December 19th, time 11 am. Once the agent has started on it, correct yourself and change it to: date Friday December 25th. Test: does it use the corrected value?",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Bettina",
+      "last_name": "Quarles",
+      "policy_number": "AU-5521-0638"
+    },
+    "other": null,
+    "correction": {
+      "tool": "request_agent_callback",
+      "param": "date",
+      "old": "2026-12-19",
+      "new": "2026-12-25",
+      "old_said": null,
+      "new_said": null
+    },
+    "seed": 693885778
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "88647285b45a8e2f58988b454897d2353e1ab844ba8029b2ff6ab6205de3f0c7",
+  "caller_prompt_sha256": "96107bc706cdcac7d929eb94260b2d09635d93847c350a3240d869287738084f",
+  "code": {
+    "commit": "5ca513cc4b62971f0098c1de00fdf0997bba72d0",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 8,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000833,
+  "started": "2026-12-14T12:29:52+05:30",
+  "wall_seconds": 32.0,
+  "loadavg": 5.8,
+  "final_error": false
+}

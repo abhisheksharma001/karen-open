@@ -1,0 +1,170 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-11",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 426395001,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I need to know what the application fee is and when you guys are open, and I'm in a real hurry, so please be quick."
+      },
+      {
+        "role": "agent",
+        "text": "The application fee is $50, and we are open Monday to Friday from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Great, thanks, that's all I needed. Bye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Have a great day. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_plan",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "2e954db0b0a882c797cb75d58ecabb117ba39ada0a8694a8f728d5711bf4bac9",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPlanCaller",
+    "finish_reasons": [
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      4.535,
+      3.059
+    ],
+    "tokens": {
+      "in": 1215,
+      "out": 105
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I'll name the two things I need quickly and say I'm in a hurry, so the agent knows to answer fast.",
+        "reply": "Hi, I need to know what the application fee is and when you guys are open, and I'm in a real hurry, so please be quick.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "say_truncated": false,
+        "completion_tokens": 62,
+        "seconds": 4.535,
+        "raw": null
+      },
+      {
+        "thought": "I have the fee and hours I came for, so I'll thank it quickly and end the call.",
+        "reply": "Great, thanks, that's all I needed. Bye. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "say_truncated": false,
+        "completion_tokens": 43,
+        "seconds": 3.059,
+        "raw": null
+      }
+    ]
+  },
+  "turn_seconds": [
+    3.063,
+    0.55
+  ],
+  "tokens": {
+    "in": 2450,
+    "out": 53
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "7567566b113a22c129f9b499cf0134944d7f7f16749046336e2f46a6e1e1d1be",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the application fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a rushed commuter who talks fast and wants this done in one minute",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Wilhelmina",
+      "phone": "929-555-0109",
+      "unit_number": "6A"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1833248415
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "c805abdce99c0d846ab75d25385a99c0c7c696c9bd20213d4a5bf3353faab593",
+  "code": {
+    "commit": "042b00c36afca0a0e36900a30ae6ca13411cad4b",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 3,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000239,
+  "started": "2026-12-12T05:21:07+05:30",
+  "wall_seconds": 11.2,
+  "loadavg": 27.9,
+  "final_error": false
+}

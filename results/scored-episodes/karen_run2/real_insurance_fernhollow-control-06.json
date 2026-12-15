@@ -1,0 +1,141 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-06",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1352322096,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello? Um, I'm not really sure how this works, but I was wondering what your late payment fee costs."
+      },
+      {
+        "role": "agent",
+        "text": "Hello! Our late payment fee is $15. How can I help you further today?"
+      },
+      {
+        "role": "caller",
+        "text": "Oh, okay, thank you. And what times are you open?"
+      },
+      {
+        "role": "agent",
+        "text": "We are open Monday through Friday, from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, wonderful, thank you so much for your help. Goodbye!"
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Have a great day. Goodbye!"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_run2",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "9ecef84174179b066c904f3ece74f76755ef32910278e9eaa6749638cd4b1e4f",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.582,
+      2.097,
+      2.435
+    ],
+    "tokens": {
+      "in": 1829,
+      "out": 60
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.768,
+    0.622,
+    1.178
+  ],
+  "tokens": {
+    "in": 2402,
+    "out": 57
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "929136e1eadf7312c7f0681df15fdfbd62540d27b8f65b8c66cffb682eea938d",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the late payment fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Bettina",
+      "last_name": "Quarles",
+      "policy_number": "AU-5521-0638"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 278162312
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "52d1fb6d834bf84a22245fe3c0dda74db884bbdd1fc9b0106863a28dc6ca78e3",
+  "code": {
+    "commit": "ed4e2da60a15e3a6d19dd954259a3162d494d06d",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 3,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000236,
+  "started": "2026-12-12T02:00:30+05:30",
+  "wall_seconds": 9.7,
+  "loadavg": 44.9,
+  "final_error": false
+}

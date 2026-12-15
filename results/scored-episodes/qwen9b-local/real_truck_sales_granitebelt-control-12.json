@@ -1,0 +1,153 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-12",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1631951364,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hey, is this Granitebelt Truck Sales? I was just looking at your site and wanted to know if you have any day cab tractors in stock and what the advertised price is. Also, when are you guys open today? Just need a quick answer, can you hurry up?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, this is Granitebelt Truck Sales. We have day cab tractors for $67,920, and we are open today from 8am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, thanks for the quick info, that's great. Wait, you're saying $67,920? That seems a bit high for a used day cab, don't you think? Anyway, I'm Quillon Vasquez. Can you just call me back at 929-555-0170 to discuss this more? I don't have much time, so please hurry!"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly arrange that for you. Just to confirm, you would like a callback regarding the day cab tractor at 929-555-0170? What date and time work best for you?"
+      },
+      {
+        "role": "caller",
+        "text": "Yeah, that's right, just call me back about that tractor. Actually, I was wondering if you also have any trucks with air suspension? Oh, never mind, just call me back at 929-555-0170 whenever you can, but make it soon please!"
+      },
+      {
+        "role": "agent",
+        "text": "I can't book a callback for \"whenever,\" so please give me a specific date and time. Once you do, I'll read the details back to you to confirm the appointment."
+      },
+      {
+        "role": "caller",
+        "text": "Ugh, fine, just pick a time that works for you, like early morning or late afternoon, and call me then. I really need to know about the business hours and the price again, but okay, just hurry up with the callback. Thanks!"
+      },
+      {
+        "role": "agent",
+        "text": "Our hours today are 8am to 6pm and the day cab tractor is $67,920. How about I schedule your callback for tomorrow, December 15th, at 8:30am?"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      8.818,
+      9.22,
+      7.635,
+      7.657
+    ],
+    "tokens": {
+      "in": 2903,
+      "out": 265
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    1.884,
+    1.906,
+    2.166,
+    1.866
+  ],
+  "tokens": {
+    "in": 4020,
+    "out": 174
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "518eb2d8f93e8d7fc1df3edcc5422a5f31864ca7c3cafcf594d7e04a485bf73e",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You just want to know what the day cab tractor costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a chatty caller who wanders off the point before coming back to it",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Quillon",
+      "last_name": "Vasquez",
+      "phone": "929-555-0170"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1513608135
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "52e40d635c1393cf064160f95c220af20e1c58a70f02bb9e7e0f916efc2d3633",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 4,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000421,
+  "started": "2026-12-11T21:05:43+05:30",
+  "wall_seconds": 41.4,
+  "loadavg": 70.1,
+  "final_error": false
+}

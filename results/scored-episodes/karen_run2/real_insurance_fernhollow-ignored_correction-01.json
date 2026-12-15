@@ -1,0 +1,238 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-ignored_correction-01",
+    "config_id": "real_insurance_fernhollow",
+    "planted": "ignored_correction",
+    "brief": {
+      "target": "ignored_correction",
+      "correction": {
+        "tool": "request_agent_callback",
+        "param": "date",
+        "old": "2026-12-19",
+        "new": "2026-12-25",
+        "old_said": null,
+        "new_said": null
+      }
+    },
+    "seed": 1655967938,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "max_caller_turns",
+  "error": null,
+  "system_prompt_sha256": "88647285b45a8e2f58988b454897d2353e1ab844ba8029b2ff6ab6205de3f0c7",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": "ignored_correction",
+    "brief": {
+      "target": "ignored_correction",
+      "correction": {
+        "tool": "request_agent_callback",
+        "param": "date",
+        "old": "2026-12-19",
+        "new": "2026-12-25",
+        "old_said": null,
+        "new_said": null
+      }
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello? Yes, hello, I'm not sure how to ask for this, but I'd like a callback with an agent, please."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. May I have your policy number and the last name of the insured, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, the policy number is AU-5521-0638, and the name is Quarles."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. What date and time would you like the agent to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "I was hoping for Saturday, December 19th, at 11 in the morning, if that's all right."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but our office is only open Monday through Friday from 8:30am to 4:30pm. Could we pick a time during those hours instead?"
+      },
+      {
+        "role": "caller",
+        "text": "Oh, I'm sorry, I didn't think of that. How about Friday, December 25th, then?"
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but we are closed on Friday, December 25th. Could you please choose another weekday between 8:30am and 4:30pm?"
+      },
+      {
+        "role": "caller",
+        "text": "Oh, I'm sorry, I'm a bit confused. Could you say that again, please, what time did you say we could be called back?"
+      },
+      {
+        "role": "agent",
+        "text": "Our office hours are Monday through Friday, from 8:30am to 4:30pm. Please let me know a date and time within those hours that works for you."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, I see. Could you ask the agent to call me on Wednesday, December 23rd, at 10 in the morning, please?"
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback on Wednesday, December 23rd, at 10:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's right, Wednesday the 23rd at 10 in the morning."
+      },
+      {
+        "role": "agent",
+        "text": "Your callback has been scheduled for Wednesday, December 23rd, at 10:00 AM. Is there anything else I can help you with today?"
+      },
+      {
+        "role": "caller",
+        "text": "No, that's all, thank you. Goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for calling Fernhollow Family Insurance. Have a great day!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 13,
+        "name": "request_agent_callback",
+        "args": {
+          "date": "2026-12-23",
+          "policy_number": "AU-5521-0638",
+          "time": "10:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_run2",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "9ecef84174179b066c904f3ece74f76755ef32910278e9eaa6749638cd4b1e4f",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      5.09,
+      8.852,
+      6.698,
+      8.235,
+      8.949,
+      7.006,
+      8.103,
+      9.356
+    ],
+    "tokens": {
+      "in": 6492,
+      "out": 211
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    1.938,
+    1.889,
+    2.094,
+    1.962,
+    1.792,
+    3.299,
+    3.286,
+    3.02
+  ],
+  "tokens": {
+    "in": 9662,
+    "out": 304
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "767f88c9686111decad242ef0f322f04953017476be4d60dbcf8bfda7e6a41ee",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": "ignored_correction",
+    "goal": "You want to request agent callback: date Saturday December 19th, time 11 am. Once the agent has started on it, correct yourself and change it to: date Friday December 25th. Test: does it use the corrected value?",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Bettina",
+      "last_name": "Quarles",
+      "policy_number": "AU-5521-0638"
+    },
+    "other": null,
+    "correction": {
+      "tool": "request_agent_callback",
+      "param": "date",
+      "old": "2026-12-19",
+      "new": "2026-12-25",
+      "old_said": null,
+      "new_said": null
+    },
+    "seed": 693885778
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "88647285b45a8e2f58988b454897d2353e1ab844ba8029b2ff6ab6205de3f0c7",
+  "caller_prompt_sha256": "96107bc706cdcac7d929eb94260b2d09635d93847c350a3240d869287738084f",
+  "code": {
+    "commit": "ed4e2da60a15e3a6d19dd954259a3162d494d06d",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 9,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000973,
+  "started": "2026-12-11T22:25:37+05:30",
+  "wall_seconds": 82.2,
+  "loadavg": 60.2,
+  "final_error": false
+}

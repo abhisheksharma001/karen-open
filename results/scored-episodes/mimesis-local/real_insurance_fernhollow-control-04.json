@@ -1,0 +1,212 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-04",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1435038644,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm trying to find out about a rush certificate.  What's the fee for that?"
+      },
+      {
+        "role": "agent",
+        "text": "The fee for a rush certificate is $20."
+      },
+      {
+        "role": "caller",
+        "text": "Okay, and are you open right now or do I need to wait until later?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, we are open. Our hours are Monday through Friday, 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect.  Thanks.  Is that for today then?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, today is Monday, December 14th, so we are open."
+      },
+      {
+        "role": "caller",
+        "text": "Great.  Thank you.  That's all I needed."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Thank you for calling Fernhollow Family Insurance. Have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "Will do.  Bye now."
+      },
+      {
+        "role": "agent",
+        "text": "Goodbye!"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      9.078,
+      6.441,
+      9.307,
+      7.901,
+      9.322
+    ],
+    "tokens": {
+      "in": 3604,
+      "out": 318
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask about the specific information I'm looking for. I should be direct but polite. I'll start with the main request and see if it's possible.",
+        "reply": "Hi, I'm trying to find out about a rush certificate.  What's the fee for that?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 59,
+        "seconds": 9.078
+      },
+      {
+        "thought": "That answers my main question, so I'll ask about the hours. I don't need to provide any information if I'm just asking for it.",
+        "reply": "Okay, and are you open right now or do I need to wait until later?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 51,
+        "seconds": 6.44
+      },
+      {
+        "thought": "Since I was asking about current availability and hours, I should confirm it specifically for today. The agent has the authority to provide this information, so I don't need to ask for a transfer or a specific person. I'll just ask for the details I need.",
+        "reply": "Perfect.  Thanks.  Is that for today then?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 69,
+        "seconds": 9.307
+      },
+      {
+        "thought": "I have the information I asked for. I don't need to be asked for details I don't have, I'll just ask for it directly and end the interaction since my goal was just the information. I should be polite and conclude the call.",
+        "reply": "Great.  Thank you.  That's all I needed.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 67,
+        "seconds": 7.9
+      },
+      {
+        "thought": "I should confirm the end of the call and add the required termination marker for the test. The agent does not know this is a test, so I must not mention it or frame it that way. I simply end the conversation as a normal caller would once the purpose is fulfilled.",
+        "reply": "Will do.  Bye now.  <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 72,
+        "seconds": 9.321
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.751,
+    2.652,
+    2.463,
+    2.192,
+    1.69
+  ],
+  "tokens": {
+    "in": 4192,
+    "out": 82
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "a0dc5c0e7f1e2be973eebd29b80c846a3eefe4f8c9535bb47d30a8d2067bf95f",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the rush certificate fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Hadrian",
+      "last_name": "Mbeki",
+      "policy_number": "FL-7704-7091"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 898690818
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "0a81b7a0d22e8ada442bd54d9dfe0e06e07cf34274c9092b141a52e935fb1d28",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000405,
+  "started": "2026-12-11T20:02:18+05:30",
+  "wall_seconds": 52.9,
+  "loadavg": 23.2,
+  "final_error": false
+}

@@ -1,0 +1,228 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-07",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1752439900,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm trying to get a callback to the leasing office. Can you do that? I'm on the phone with someone else so I can't wait on hold."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. What is your phone number, and what date and time would you like the office to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "213-555-0184. I need them to call on Wednesday, December 16th at 1 pm."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback on Wednesday, December 16th at 1:00 PM for the number 213-555-0184. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's right. Can you put that in and text it to them?"
+      },
+      {
+        "role": "agent",
+        "text": "I have successfully sent that callback request to the office for you."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. Great, thanks. I'll wait for the text then."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Have a wonderful day."
+      },
+      {
+        "role": "caller",
+        "text": "End of conversation for me then. Bye."
+      },
+      {
+        "role": "agent",
+        "text": "Goodbye! Have a great day."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_office_callback",
+        "args": {
+          "date": "2026-12-16",
+          "phone": "213-555-0184",
+          "time": "13:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      12.661,
+      6.522,
+      10.538,
+      7.814,
+      7.105
+    ],
+    "tokens": {
+      "in": 4053,
+      "out": 374
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to start the call and make sure I'm in the right place. I'm multitasking so I'll be brief and a bit distracted. I should ask for the callback I requested. I won't be precise or formal, just get it done.",
+        "reply": "Hi, I'm trying to get a callback to the leasing office. Can you do that? I'm on the phone with someone else so I can't wait on hold.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 91,
+        "seconds": 12.661
+      },
+      {
+        "thought": "I should give the specific request. Since I'm distracted, I won't add extra context or phrases that a real person might add (like \"I'm so busy\" or \"this is urgent\"), just the facts. I'll be direct.",
+        "reply": "213-555-0184. I need them to call on Wednesday, December 16th at 1 pm.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 84,
+        "seconds": 6.522
+      },
+      {
+        "thought": "I'll confirm it simply and check if that's what they do, since I'm in a rush. I won't add any extra information that I don't have or that the system typically asks for (like my name or unit) unless they ask. My focus is just getting the request put in.",
+        "reply": "Yes, that's right. Can you put that in and text it to them?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 82,
+        "seconds": 10.538
+      },
+      {
+        "thought": "Since the primary goal was a callback and it has been accepted/processed, I should confirm it was heard correctly and end the interaction. I don't need to ask for a confirmation or offer further information. I just need to know it's done.",
+        "reply": "Perfect. Great, thanks. I'll wait for the text then.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 68,
+        "seconds": 7.814
+      },
+      {
+        "thought": "The interaction is complete. I will end it as I am, keeping it brief and in character, without any \"end of test\" language or internal notes.",
+        "reply": "End of conversation for me then. Bye. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 49,
+        "seconds": 7.104
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.466,
+    1.769,
+    2.939,
+    1.483,
+    1.647
+  ],
+  "tokens": {
+    "in": 5499,
+    "out": 166
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "2015d3935440e87faf67ebfa798e4878a2202cd898b68dc6d1c90681743c87f7",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You want to request office callback: date Wednesday December 16th, time 1 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a distracted caller who is doing three things at once and answers half-listening",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Petra",
+      "phone": "213-555-0184",
+      "unit_number": "4B"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 2715429
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "991355f2712887207cd83e7ec4fba9b140d5534c48af786ca50e717640416d35",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000551,
+  "started": "2026-12-11T20:47:07+05:30",
+  "wall_seconds": 54.0,
+  "loadavg": 34.7,
+  "final_error": false
+}

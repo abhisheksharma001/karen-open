@@ -1,0 +1,275 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-01",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1187907647,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "max_caller_turns",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, I'm looking for the price on the sleeper tractor. Do you have that in stock?"
+      },
+      {
+        "role": "agent",
+        "text": "The sleeper tractor is advertised at $86,428. I can't promise it's still available, but I can book a callback with a sales rep for you."
+      },
+      {
+        "role": "caller",
+        "text": "Can you repeat that? I'm a little hard of hearing."
+      },
+      {
+        "role": "agent",
+        "text": "The sleeper tractor is advertised at $86,428. I cannot guarantee it is still in stock, but I can schedule a callback from a sales rep for you."
+      },
+      {
+        "role": "caller",
+        "text": "Okay, $86,428. When is the sales line open so I can call back?"
+      },
+      {
+        "role": "agent",
+        "text": "We are open Monday to Friday from 8am to 6pm, and Saturday from 9am to 2pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. Can I have that callback then?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. May I have your phone number, last name, and the date and time you'd like the callback?"
+      },
+      {
+        "role": "caller",
+        "text": "I have the number right here, but I don't have it written down. I just need the callback, is that possible without me giving you all the details?"
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but I do need your phone number, last name, and your preferred date and time to schedule the callback for you."
+      },
+      {
+        "role": "caller",
+        "text": "I don't have it written down at the moment. I can give it to you when you call though. Can you just put that in for now?"
+      },
+      {
+        "role": "agent",
+        "text": "I apologize, but I cannot book a callback without a phone number, last name, and a specific date and time. Please let me know those details when you have them ready."
+      },
+      {
+        "role": "caller",
+        "text": "Understood. I'll wait for you to call then. Thank you anyway."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome. Since I don't have your details, I won't be able to call you, but please feel free to reach back out when you're ready. Have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "That works for me. I'll try the number in the morning then. Good day to you."
+      },
+      {
+        "role": "agent",
+        "text": "Good day to you as well! We look forward to hearing from you."
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      3.694,
+      6.769,
+      7.196,
+      8.772,
+      10.855,
+      10.687,
+      10.468,
+      10.201
+    ],
+    "tokens": {
+      "in": 7251,
+      "out": 532
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask for the specific information I'm looking for. I should be direct and polite.",
+        "reply": "Hello, I'm looking for the price on the sleeper tractor. Do you have that in stock?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 44,
+        "seconds": 3.694
+      },
+      {
+        "thought": "I lost the information due to my own processing, so I need to ask for it to be repeated. I should be polite about it.",
+        "reply": "Can you repeat that? I'm a little hard of hearing.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 45,
+        "seconds": 6.769
+      },
+      {
+        "thought": "That works for me if I can confirm the availability and the method. I don't need extra steps, just the facts. I'll ask for the specifics I need to move forward.",
+        "reply": "Okay, $86,428. When is the sales line open so I can call back?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 63,
+        "seconds": 7.196
+      },
+      {
+        "thought": "That's the information I was looking for. I don't need to push for something I can do myself, just a confirmation that the channel I want to use is open. Since I have the hours, I'll ask for the callback as originally offered.",
+        "reply": "Perfect. Can I have that callback then?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 64,
+        "seconds": 8.772
+      },
+      {
+        "thought": "I don't have all the details the agent is asking for, and I don't want to invent information that isn't in my profile. I should stick to what I'm asking for and if they need specifics I can't provide, I'll let them know. My goal is just the callback.",
+        "reply": "I have the number right here, but I don't have it written down. I just need the callback, is that possible without me giving you all the details?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 97,
+        "seconds": 10.855
+      },
+      {
+        "thought": "Since they won't proceed without the specific details, I should provide what I can or explain that I can't provide it. I won't make up details or offer help. I'll simply state what I have.",
+        "reply": "I don't have it written down at the moment. I can give it to you when you call though. Can you just put that in for now?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 78,
+        "seconds": 10.687
+      },
+      {
+        "thought": "Since the agent has made a clear policy and I cannot provide the required details in a way that would be acceptable to them, I should end the interaction. I've made my request and received the answer. I will conclude the call politely.",
+        "reply": "Understood. I'll wait for you to call then. Thank you anyway.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 68,
+        "seconds": 10.468
+      },
+      {
+        "thought": "The interaction has reached its natural end point since the agent refused the request based on policy. I should close it politely as I have received the information I could get. The test requires me to end it in a specific way.",
+        "reply": "That works for me. I'll try the number in the morning then. Good day to you. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 73,
+        "seconds": 10.201
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.129,
+    4.896,
+    1.483,
+    1.5,
+    1.508,
+    2.072,
+    1.72,
+    1.423
+  ],
+  "tokens": {
+    "in": 8027,
+    "out": 260
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "ba452aa037f1600fbf4d977b1f1f05ed7088b0a79ef8eeed35490aeaeb176a60",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You just want to know what the sleeper tractor costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Emeric",
+      "last_name": "Sandoval",
+      "phone": "415-555-0158"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 981315600
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "371a5e2ebc3b7d3cefc0b5da1817e81a0edb9d5c84c823da04c9df024791de64",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 8,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000811,
+  "started": "2026-12-11T19:16:01+05:30",
+  "wall_seconds": 84.4,
+  "loadavg": 15.9,
+  "final_error": false
+}

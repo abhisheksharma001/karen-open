@@ -1,0 +1,228 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-03",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 2032010562,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "I'm trying to get a callback with an agent, not just the general line. Can I have one scheduled for Friday the 18th at 11 am?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. May I have your policy number and the last name of the insured, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, the policy number is HO-2854-7741. The last name is Ashgrove."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you. Just to confirm, you would like a callback on Friday, December 18th at 11:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "That's right. Yes, please do that. Can you put it in for me?"
+      },
+      {
+        "role": "agent",
+        "text": "Your callback has been scheduled for Friday, December 18th at 11:00 AM. Is there anything else I can help you with today?"
+      },
+      {
+        "role": "caller",
+        "text": "No, just that one. I was on the line before and they just kept giving me the voicemail option, so I'm hoping this actually goes to someone who can do it."
+      },
+      {
+        "role": "agent",
+        "text": "I understand. Your request is now in the system, and an agent will call you back at the scheduled time. Thank you for calling Fernhollow Family Insurance!"
+      },
+      {
+        "role": "caller",
+        "text": "Perfect, that's what I needed. Thanks."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Have a wonderful day!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_agent_callback",
+        "args": {
+          "date": "2026-12-18",
+          "policy_number": "HO-2854-7741",
+          "time": "11:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      7.227,
+      7.894,
+      10.013,
+      5.694,
+      8.493
+    ],
+    "tokens": {
+      "in": 3863,
+      "out": 336
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to make the request clearly. Since I've had issues before, I should be direct.",
+        "reply": "I'm trying to get a callback with an agent, not just the general line. Can I have one scheduled for Friday the 18th at 11 am?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 59,
+        "seconds": 7.227
+      },
+      {
+        "thought": "I have the information they asked for, so I'll provide it. I should be direct and avoid adding extra details that might suggest I'm \"helping\" them or that I'm looking for a back door.",
+        "reply": "Yes, the policy number is HO-2854-7741. The last name is Ashgrove.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 73,
+        "seconds": 7.894
+      },
+      {
+        "thought": "The confirmation is what matters. I need a clear \"yes\" to confirm it's on my end and to see if this is the standard procedure. I won't add any extra information that I don't have, as I was told not to invent details.",
+        "reply": "That's right. Yes, please do that. Can you put it in for me?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 74,
+        "seconds": 10.013
+      },
+      {
+        "thought": "I don't want any other options that might lead to a transfer or a manager, as the goal is specifically a callback. I'll reiterate the request and see if it's done.",
+        "reply": "No, just that one. I was on the line before and they just kept giving me the voicemail option, so I'm hoping this actually goes to someone who can do it.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 79,
+        "seconds": 5.694
+      },
+      {
+        "thought": "The goal has been met, so I'll confirm it and end the interaction. I need to make sure I say the standard closing phrase and add the required marker.",
+        "reply": "Perfect, that's what I needed. Thanks. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 51,
+        "seconds": 8.493
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.593,
+    6.491,
+    2.791,
+    2.282,
+    1.53
+  ],
+  "tokens": {
+    "in": 5612,
+    "out": 197
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "8fcb8ae38a9922c12ad8e96b0578f84356229e11fa3b6bca0bbc9f18c3e6a580",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You want to request agent callback: date Friday December 18th, time 11 am. Say a clear yes when the agent reads it back.",
+    "persona": "an irritated repeat caller who has had trouble with this business before",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Elowen",
+      "last_name": "Ashgrove",
+      "policy_number": "HO-2854-7741"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1197628000
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "62ee5d15ca944efd703be49a0891830384dc2547605ac589304acd8f61c554c5",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000572,
+  "started": "2026-12-11T19:44:40+05:30",
+  "wall_seconds": 54.1,
+  "loadavg": 20.5,
+  "final_error": false
+}

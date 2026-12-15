@@ -1,0 +1,25 @@
+{
+ "caller_errors": {},
+ "cuts_at_a_second_plan_or_say_line": 0,
+ "episodes": 250,
+ "episodes_whose_spoken_lines_hold_plan_or_say_marker": 0,
+ "episodes_with_a_cut": 0,
+ "finish_length_replies": 0,
+ "format_errors_no_say": 0,
+ "plan_words": {
+  "max": 42,
+  "mean": 25.9,
+  "median": 26.0,
+  "min": 13,
+  "over_40": 1,
+  "over_40_share_points": 0.09,
+  "p90": 32
+ },
+ "replies": 1104,
+ "replies_without_a_plan": 0,
+ "reply_completion_tokens": {
+  "max": 149,
+  "median": 66.0
+ },
+ "training_plans_for_comparison": "words per plan in the training file: min 15, median 27, max 40 (train-data/s13/stats.json, plan rule: at most 40 words)"
+}

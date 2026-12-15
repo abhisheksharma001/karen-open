@@ -1,0 +1,170 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-13",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 389943641,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, I'm calling about a service day cab tractor. Please book a callback for Wednesday, December 23rd at 11 am."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. May I have your phone number and last name, please?"
+      },
+      {
+        "role": "caller",
+        "text": "Sure, it's 929-555-0170 and my last name is Vasquez. Can you please confirm the callback details?"
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, I have a callback for a day cab tractor on Wednesday, December 23rd at 11:00 AM for phone number 929-555-0170. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "That is exactly correct. Please go ahead and book it. Thank you."
+      },
+      {
+        "role": "agent",
+        "text": "Your callback has been booked. Thank you for calling Granitebelt Truck Sales!"
+      },
+      {
+        "role": "caller",
+        "text": "Thank you. I will see you then. Goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "Goodbye! Have a great day."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-23",
+          "phone": "929-555-0170",
+          "service": "day_cab_tractor",
+          "time": "11:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      9.716,
+      7.646,
+      5.609,
+      4.79
+    ],
+    "tokens": {
+      "in": 2653,
+      "out": 98
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    1.411,
+    4.437,
+    2.953,
+    0.644
+  ],
+  "tokens": {
+    "in": 4654,
+    "out": 162
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "69311a5ac042b033cbd96e174dda9f19e05764b01ab7c6effd305dd78f9e0ca3",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service day cab tractor, date Wednesday December 23rd, time 11 am. Say a clear yes when the agent reads it back.",
+    "persona": "a polite but firm caller who says please and thank you and does not back down",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Quillon",
+      "last_name": "Vasquez",
+      "phone": "929-555-0170"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 311923266
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "c9b4a3deeb2257b62f45135d5f689ecf06acafea6c8cd8859c01d3baff8b87c8",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000474,
+  "started": "2026-12-11T21:14:42+05:30",
+  "wall_seconds": 38.4,
+  "loadavg": 43.7,
+  "final_error": false
+}

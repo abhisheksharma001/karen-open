@@ -1,0 +1,187 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-02",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1177026342,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, do you have the pet fee for a cat?"
+      },
+      {
+        "role": "agent",
+        "text": "The pet fee is $25."
+      },
+      {
+        "role": "caller",
+        "text": "Great, and what are your hours today?"
+      },
+      {
+        "role": "agent",
+        "text": "We are open today from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect, thank you. That works."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Have a great day."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      7.902,
+      7.756,
+      9.14
+    ],
+    "tokens": {
+      "in": 1919,
+      "out": 173
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I'm trying to get the pet fee information. I'll be direct about it. Since I'm distracted, I'll just ask and then move on if I get an indirect answer. I should be brief.",
+        "reply": "Hi, do you have the pet fee for a cat?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 58,
+        "seconds": 7.902
+      },
+      {
+        "thought": "That was a direct answer, so I'll confirm it and ask about hours since that's my next question. I'm only asking for the specific information I need, no extra details or offers of help.",
+        "reply": "Great, and what are your hours today?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 54,
+        "seconds": 7.756
+      },
+      {
+        "thought": "I have the information I asked for, so I'll confirm it and close the interaction. Since I'm distracted, I won't add extra politeness beyond what is typical, just a simple confirmation and a sign-off.",
+        "reply": "Perfect, thank you. That works.  <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 61,
+        "seconds": 9.14
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.279,
+    3.078,
+    1.601
+  ],
+  "tokens": {
+    "in": 3181,
+    "out": 49
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "9bd0518c70a7442cd546430d1493d9288a02d66880a0f5efc82aea26955f1ddc",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the pet fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a distracted caller who is doing three things at once and answers half-listening",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Tobiah",
+      "phone": "702-555-0140",
+      "unit_number": "2D"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1728039674
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "ecf7187e9946ecb73921a47c697b4bb8ad8909aebad6cc2abdf4713555fd89dc",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 4,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000303,
+  "started": "2026-12-11T19:21:27+05:30",
+  "wall_seconds": 30.8,
+  "loadavg": 17.6,
+  "final_error": false
+}

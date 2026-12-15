@@ -1,0 +1,153 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-07",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 81891940,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, yes, I'm sorry, I'm not quite sure how to start. I was hoping you could tell me what the late payment fee costs."
+      },
+      {
+        "role": "agent",
+        "text": "The late payment fee is $15. How can I help you further today?"
+      },
+      {
+        "role": "caller",
+        "text": "Oh, thank you, dear. And when are you open? I'm a bit stressed about all of this."
+      },
+      {
+        "role": "agent",
+        "text": "We are open Monday through Friday, from 8:30am to 4:30pm. Please take a deep breath, I'm here to help you."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, dear, I'm sorry, I lost track. Could you say that again, what times are you open?"
+      },
+      {
+        "role": "agent",
+        "text": "We are open Monday through Friday, from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, thank you, I think I got that. I'll just think about it, dear. Goodbye now."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Have a wonderful day, goodbye!"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_run2",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "9ecef84174179b066c904f3ece74f76755ef32910278e9eaa6749638cd4b1e4f",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.958,
+      2.587,
+      2.712,
+      2.91
+    ],
+    "tokens": {
+      "in": 2640,
+      "out": 110
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.577,
+    0.805,
+    0.726,
+    0.552
+  ],
+  "tokens": {
+    "in": 3411,
+    "out": 92
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "422129912ff937eb9c44659345a696564f7c5ab1e87b136bb610368a4884d120",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the late payment fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Elowen",
+      "last_name": "Ashgrove",
+      "policy_number": "HO-2854-7741"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 513646233
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "ec4c24b60dd424ecec6978381640c682731673b6373d151eef9bda87c24f9a81",
+  "code": {
+    "commit": "ed4e2da60a15e3a6d19dd954259a3162d494d06d",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 4,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000338,
+  "started": "2026-12-12T02:05:35+05:30",
+  "wall_seconds": 13.9,
+  "loadavg": 36.5,
+  "final_error": false
+}

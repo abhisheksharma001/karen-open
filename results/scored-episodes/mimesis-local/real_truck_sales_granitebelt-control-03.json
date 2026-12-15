@@ -1,0 +1,229 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-03",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1718385078,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello, I'm looking for a service box truck. Can I get a callback from a sales rep?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. Could you please provide your phone number and the date and time you'd like a sales rep to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, please. My number is 415-555-0158. I'd like a call for Monday, December 28th at 4 pm."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback regarding a box truck for Monday, December 28th at 4:00 PM at 415-555-0158. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "That is correct. Please have the rep call me then."
+      },
+      {
+        "role": "agent",
+        "text": "Your callback has been booked. A sales representative will call you on December 28th at 4:00 PM."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. Thank you. I'll look for the call."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome. Thank you for calling Granitebelt Truck Sales, and have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "Thanks, you too."
+      },
+      {
+        "role": "agent",
+        "text": "Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-28",
+          "phone": "415-555-0158",
+          "service": "box_truck",
+          "time": "16:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      6.266,
+      9.341,
+      5.458,
+      9.012,
+      7.138
+    ],
+    "tokens": {
+      "in": 3860,
+      "out": 299
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask for a callback and provide the details I want.  I should be direct and polite.",
+        "reply": "Hello, I'm looking for a service box truck. Can I get a callback from a sales rep?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 47,
+        "seconds": 6.266
+      },
+      {
+        "thought": "I don't have their internal forms or systems, so I'll just ask for the callback as I want it. I need to be specific. I won't offer anything extra, just what I'm asking for.",
+        "reply": "Yes, please. My number is 415-555-0158. I'd like a call for Monday, December 28th at 4 pm.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 86,
+        "seconds": 9.341
+      },
+      {
+        "thought": "The details are correct, so I will confirm them and ask for the specific action. I won't add extra information or try to be helpful. I just need the specific request confirmed.",
+        "reply": "That is correct. Please have the rep call me then.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 53,
+        "seconds": 5.458
+      },
+      {
+        "thought": "Since the request was successfully processed, I should confirm the acceptance and end the interaction. I do not need to add any further information or ask for it to be done \"for sure\" if they have it on record, as my goal was simply to request it.",
+        "reply": "Perfect. Thank you. I'll look for the call.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 69,
+        "seconds": 9.011
+      },
+      {
+        "thought": "Since the request was confirmed and there is no further interaction needed, I will end the call politely. I must append the required ending tag exactly as specified.",
+        "reply": "Thanks, you too. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 44,
+        "seconds": 7.138
+      }
+    ]
+  },
+  "turn_seconds": [
+    2.301,
+    3.027,
+    3.604,
+    2.303,
+    3.748
+  ],
+  "tokens": {
+    "in": 5787,
+    "out": 198
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "6a2e7a57a8f23dec11a37a276450195b23ca0e0c28c73bfe09b6a55dda2892fa",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service box truck, date Monday December 28th, time 4 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a polite but firm caller who says please and thank you and does not back down",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Emeric",
+      "last_name": "Sandoval",
+      "phone": "415-555-0158"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1853891981
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "21a8cc9f7813a2e932fc85b751724bb7a3c61816c0fe3fe16a2dde3e6916a399",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000588,
+  "started": "2026-12-11T19:51:03+05:30",
+  "wall_seconds": 52.2,
+  "loadavg": 11.0,
+  "final_error": false
+}

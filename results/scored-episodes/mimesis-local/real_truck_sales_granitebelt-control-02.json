@@ -1,0 +1,203 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-02",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 331252144,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "transfer",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Do you have the price on the sleeper tractor yet?"
+      },
+      {
+        "role": "agent",
+        "text": "The sleeper tractor is advertised at $86,428."
+      },
+      {
+        "role": "caller",
+        "text": "when is that good for? can I get that number now or do I have to wait till later?"
+      },
+      {
+        "role": "agent",
+        "text": "That is the current advertised price. If you'd like to discuss the details further, I can book a callback for you with one of our sales representatives."
+      },
+      {
+        "role": "caller",
+        "text": "just the price for now though. can you just tell me when the place is open?"
+      },
+      {
+        "role": "agent",
+        "text": "We are open Monday to Friday from 8am to 6pm, and Saturday from 9am to 2pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. any way I can get that on the line right now then? I'm doing other stuff while I'm on the phone."
+      },
+      {
+        "role": "agent",
+        "text": "I am transferring you to a sales representative now."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 7,
+        "name": "transfer_to_sales_rep",
+        "args": {},
+        "result": {
+          "ok": true,
+          "message": "Transferring you to a person now."
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      8.538,
+      9.789,
+      5.529,
+      11.594
+    ],
+    "tokens": {
+      "in": 2672,
+      "out": 221
+    },
+    "end_type": null,
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to get the information I'm looking for directly. I'm multitasking, so I should be brief and push for the answer.",
+        "reply": "Do you have the price on the sleeper tractor yet?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 43,
+        "seconds": 8.524
+      },
+      {
+        "thought": "That's the key information, but I'm in a hurry. I should ask for it to be confirmed, and I'm going to be direct since I'm distracted.",
+        "reply": "when is that good for? can I get that number now or do I have to wait till later?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 59,
+        "seconds": 9.789
+      },
+      {
+        "thought": "A callback isn't helpful when I'm in the middle of something else. I need the answer now.",
+        "reply": "just the price for now though. can you just tell me when the place is open?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 43,
+        "seconds": 5.528
+      },
+      {
+        "thought": "That's what I needed, but I need to make sure I can get it while I'm busy. If I can't get it now, the callback is the only other option, which I don't have time for.",
+        "reply": "Perfect. any way I can get that on the line right now then? I'm doing other stuff while I'm on the phone.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 76,
+        "seconds": 11.594
+      }
+    ]
+  },
+  "turn_seconds": [
+    3.44,
+    1.751,
+    1.841,
+    2.835
+  ],
+  "tokens": {
+    "in": 4392,
+    "out": 103
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop"
+  ],
+  "spec_hash": "23c58f20274ad913318ea089b3c90ab688b027c835152d128be9e11597354599",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You just want to know what the sleeper tractor costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a distracted caller who is doing three things at once and answers half-listening",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Dorrit",
+      "last_name": "Szymanski",
+      "phone": "314-555-0135"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 2021638656
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "63a7ca5347da400668216abec5a1a714658daed0a4f517e13d29d9fff7b54908",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.00043,
+  "started": "2026-12-11T19:33:15+05:30",
+  "wall_seconds": 45.6,
+  "loadavg": 90.3,
+  "final_error": false
+}

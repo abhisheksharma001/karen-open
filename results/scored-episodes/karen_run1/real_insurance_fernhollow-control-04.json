@@ -1,0 +1,158 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-04",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1435038644,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, um, hello. I'd like to ask about the rush certificate fee, and when the business is open."
+      },
+      {
+        "role": "agent",
+        "text": "The rush certificate fee is $20, and we are open Monday through Friday from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Thank you so much, that's exactly what I needed to know."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Is there anything else I can help you with today?"
+      },
+      {
+        "role": "caller",
+        "text": "No, that's all. Thank you so much, goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you for calling Fernhollow Family Insurance. Have a great day, goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_fee_list",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 8:30am to 4:30pm",
+          "prices": {
+            "late_payment_fee": 15.0,
+            "returned_payment_fee": 25.0,
+            "rush_certificate_fee": 20.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_run1",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "b86883b5d0452433a4f371be900bee5ece4f715c94f1d8f5e8bd5f5b48f9e947",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      7.247,
+      5.21,
+      5.653
+    ],
+    "tokens": {
+      "in": 1847,
+      "out": 58
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    2.767,
+    2.182,
+    2.368
+  ],
+  "tokens": {
+    "in": 3458,
+    "out": 83
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "a0dc5c0e7f1e2be973eebd29b80c846a3eefe4f8c9535bb47d30a8d2067bf95f",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the rush certificate fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Hadrian",
+      "last_name": "Mbeki",
+      "policy_number": "FL-7704-7091"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 898690818
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "0a81b7a0d22e8ada442bd54d9dfe0e06e07cf34274c9092b141a52e935fb1d28",
+  "code": {
+    "commit": "ee2e7907bb208130c5648978893a1ecc416879d5",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 4,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000339,
+  "started": "2026-12-11T22:21:13+05:30",
+  "wall_seconds": 26.0,
+  "loadavg": 56.6,
+  "final_error": false
+}

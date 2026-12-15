@@ -1,0 +1,187 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-01",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 936818788,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Can you tell me the move in fee and when you're open today? I'm in a rush."
+      },
+      {
+        "role": "agent",
+        "text": "The move-in fee is $150, and we are open today from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. Thanks, that works. Can I just confirm 9 to 6 then?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, that's correct. We are open from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Great, that's all I needed. Thanks."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Have a great day."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      4.516,
+      4.642,
+      8.307
+    ],
+    "tokens": {
+      "in": 1929,
+      "out": 172
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask for the specific information quickly. I should be direct and get to the point since I'm in a rush.",
+        "reply": "Can you tell me the move in fee and when you're open today? I'm in a rush.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 51,
+        "seconds": 4.516
+      },
+      {
+        "thought": "That's the information I needed. I don't need any extra details or transfers, just the answer. I'll confirm it and end it if I have the info.",
+        "reply": "Perfect. Thanks, that works. Can I just confirm 9 to 6 then?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 56,
+        "seconds": 4.642
+      },
+      {
+        "thought": "I have the information I asked for, so I can end the interaction now. I don't need to ask for a transfer or a specific person since my goal was simply the information. I should add the thank you and end it.",
+        "reply": "Great, that's all I needed. Thanks. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 65,
+        "seconds": 8.307
+      }
+    ]
+  },
+  "turn_seconds": [
+    40.215,
+    0.618,
+    1.293
+  ],
+  "tokens": {
+    "in": 3345,
+    "out": 72
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "c10702f10e533ec0b25494574690ad8b6f072fcafb08976a06bedeaaca48761e",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the move in fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a rushed commuter who talks fast and wants this done in one minute",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Petra",
+      "phone": "213-555-0184",
+      "unit_number": "4B"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1918020583
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "2b5a88eed1780baaaa34eab06dbeba2a59fe859d49e3ec379b3d33501f228858",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 7,
+  "rate_limit_429": 3,
+  "backoff_seconds": 35.0,
+  "agent_credits": 0.001304,
+  "started": "2026-12-11T17:29:31+05:30",
+  "wall_seconds": 59.7,
+  "loadavg": 6.7,
+  "final_error": false
+}

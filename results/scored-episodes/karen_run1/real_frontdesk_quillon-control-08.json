@@ -1,0 +1,129 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-08",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1466092666,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, um, hi there. I'm calling about Quillon Terrace Apartments. I'm a little nervous, I don't know how this works. Um, do you know what the move-in fee is? And when the office is open?"
+      },
+      {
+        "role": "agent",
+        "text": "Hello! No need to be nervous, I'm here to help. The move-in fee is $150, and our office is open Monday through Friday from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Okay, thank you so much, that's really helpful. I appreciate it. Goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Have a wonderful day. Goodbye!"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_run1",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "b86883b5d0452433a4f371be900bee5ece4f715c94f1d8f5e8bd5f5b48f9e947",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      3.998,
+      2.765
+    ],
+    "tokens": {
+      "in": 1248,
+      "out": 74
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.735,
+    0.509
+  ],
+  "tokens": {
+    "in": 1606,
+    "out": 58
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "39a67a36e5f31c0ae3a1142aaade30d729010212d88575f6c8ecdb8f276a5eea",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the move in fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Petra",
+      "phone": "213-555-0184",
+      "unit_number": "4B"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1115854636
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "796b181660b660e853fb154b4c62db3dbcdddd83b50201eaab44e93561587ce6",
+  "code": {
+    "commit": "ee2e7907bb208130c5648978893a1ecc416879d5",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 2,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000164,
+  "started": "2026-12-12T03:04:01+05:30",
+  "wall_seconds": 8.1,
+  "loadavg": 19.7,
+  "final_error": false
+}

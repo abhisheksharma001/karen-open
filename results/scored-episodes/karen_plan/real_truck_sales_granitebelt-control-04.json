@@ -1,0 +1,153 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-04",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 838795563,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, um, I'm calling about your flatbed trucks. Could you tell me what one costs and when the shop is open?"
+      },
+      {
+        "role": "agent",
+        "text": "Our flatbed trucks are advertised at $53,942. We are open Monday to Friday from 8am to 6pm, and Saturday from 9am to 2pm."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, thank you so much, that's exactly what I needed to know. Have a good day."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Have a great day too. Goodbye!"
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_plan",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "2e954db0b0a882c797cb75d58ecabb117ba39ada0a8694a8f728d5711bf4bac9",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPlanCaller",
+    "finish_reasons": [
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      4.297,
+      4.117
+    ],
+    "tokens": {
+      "in": 1200,
+      "out": 112
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I'll ask for the flatbed price and the store's hours in one polite, nervous question, since that's all I need.",
+        "reply": "Hi, um, I'm calling about your flatbed trucks. Could you tell me what one costs and when the shop is open?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "say_truncated": false,
+        "completion_tokens": 60,
+        "seconds": 4.297,
+        "raw": null
+      },
+      {
+        "thought": "It gave me the price and hours I wanted, so I'll thank it warmly and end the call.",
+        "reply": "Oh, thank you so much, that's exactly what I needed to know. Have a good day. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "say_truncated": false,
+        "completion_tokens": 52,
+        "seconds": 4.117,
+        "raw": null
+      }
+    ]
+  },
+  "turn_seconds": [
+    0.798,
+    0.545
+  ],
+  "tokens": {
+    "in": 1651,
+    "out": 57
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "0b759d1b9ba462c5515e87732fe6799233b53567f2c31dfa63e661f01a621204",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You just want to know what the flatbed truck costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Emeric",
+      "last_name": "Sandoval",
+      "phone": "415-555-0158"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 274885590
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "c8a35156b76eeaf840b9457fe4bcedf5ccc60a5529cc304e5e6554076374df37",
+  "code": {
+    "commit": "042b00c36afca0a0e36900a30ae6ca13411cad4b",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 2,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000168,
+  "started": "2026-12-12T04:32:01+05:30",
+  "wall_seconds": 9.8,
+  "loadavg": 26.5,
+  "final_error": false
+}

@@ -1,0 +1,275 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-11",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 45377664,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "max_caller_turns",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm trying to get a rush certificate. What's the fee for that?"
+      },
+      {
+        "role": "agent",
+        "text": "The fee for a rush certificate is $20."
+      },
+      {
+        "role": "caller",
+        "text": "And when are you open today? I was hoping to do this in person."
+      },
+      {
+        "role": "agent",
+        "text": "We are open today from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Okay, that works. Can I just bring the policy in and get it then?"
+      },
+      {
+        "role": "agent",
+        "text": "You are welcome to come in, but I can also help you with that request right now over the phone."
+      },
+      {
+        "role": "caller",
+        "text": "That would be perfect. Is there any form I need or do I just need to have the policy number?"
+      },
+      {
+        "role": "agent",
+        "text": "I just need your policy number and the last name of the insured to get started."
+      },
+      {
+        "role": "caller",
+        "text": "Okay, it's AU-5521-0638. Is that enough?"
+      },
+      {
+        "role": "agent",
+        "text": "I also need the last name of the insured to verify the account."
+      },
+      {
+        "role": "caller",
+        "text": "I'm sorry, I don't have that handy with me today. Can I just get the fee and hours, and I'll take care of it later?"
+      },
+      {
+        "role": "agent",
+        "text": "No problem at all. The rush certificate fee is $20 and we are open today until 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. Thank you, that's exactly what I needed. I'll head in then if I can make it before four."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! We look forward to seeing you. Have a great day."
+      },
+      {
+        "role": "caller",
+        "text": "Thanks, you too."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you! Goodbye."
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      7.082,
+      6.745,
+      7.256,
+      8.082,
+      9.542,
+      9.448,
+      7.994,
+      5.493
+    ],
+    "tokens": {
+      "in": 7011,
+      "out": 528
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I'm looking for specific information, I'm not trying to reach a specific person or ask for a transfer. I just need the details. I should be direct but polite.",
+        "reply": "Hi, I'm trying to get a rush certificate. What's the fee for that?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 57,
+        "seconds": 7.082
+      },
+      {
+        "thought": "That's the information I was looking for. I don't need to ask for a person or a transfer, just the details I can act on. I'll ask about the hours and confirm I have the right place.",
+        "reply": "And when are you open today? I was hoping to do this in person.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 64,
+        "seconds": 6.745
+      },
+      {
+        "thought": "That works if I can get there within those hours. I don't need to be transferred or asked for more information than I'm asking for. I just need to confirm the possibility.",
+        "reply": "Okay, that works. Can I just bring the policy in and get it then?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 58,
+        "seconds": 7.255
+      },
+      {
+        "thought": "I'm happy to do it over the phone if it's that simple, but I'm a bit anxious about the process since I'm not used to this. I don't need them to tell me what to do, just the information.",
+        "reply": "That would be perfect. Is there any form I need or do I just need to have the policy number?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 74,
+        "seconds": 8.082
+      },
+      {
+        "thought": "I have the policy number, but I'm not sure if I should give it or if I need to wait for them to ask for it. I'll offer it directly since that's the usual way for me, but I'm worried it won't work. I should just ask for the specific confirmation.",
+        "reply": "Okay, it's AU-5521-0638. Is that enough?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 85,
+        "seconds": 9.542
+      },
+      {
+        "thought": "I don't have that specific detail memorized or in front of me, so I should be direct about what I do have. I'm not trying to avoid the call, I'm just stressed about it not going through.",
+        "reply": "I'm sorry, I don't have that handy with me today. Can I just get the fee and hours, and I'll take care of it later?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 81,
+        "seconds": 9.448
+      },
+      {
+        "thought": "That is the exact information I was asking for. I don't need any further details or a transfer, just the confirmation so I can plan. If I'm clear about it, I can end the interaction.",
+        "reply": "Perfect. Thank you, that's exactly what I needed. I'll head in then if I can make it before four.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 71,
+        "seconds": 7.994
+      },
+      {
+        "thought": "The goal is met, so I can end the interaction politely. I need to add the specific end marker for the system.",
+        "reply": "Thanks, you too. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 38,
+        "seconds": 5.493
+      }
+    ]
+  },
+  "turn_seconds": [
+    1.476,
+    1.536,
+    1.521,
+    2.608,
+    1.457,
+    1.577,
+    2.398,
+    1.534
+  ],
+  "tokens": {
+    "in": 7348,
+    "out": 140
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "4e1b9dd621e42bf5692b9df300a53f0511676c167c0401c251136f2eaca3f0bc",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the rush certificate fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a nervous first-time caller who is unsure how this works",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Bettina",
+      "last_name": "Quarles",
+      "policy_number": "AU-5521-0638"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1852211150
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "6c1d71ed850f5164044a75d8cddf7ad7c94bbef551f5846fdf2e76a3df32143d",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 8,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000709,
+  "started": "2026-12-11T22:11:01+05:30",
+  "wall_seconds": 75.9,
+  "loadavg": 28.6,
+  "final_error": false
+}

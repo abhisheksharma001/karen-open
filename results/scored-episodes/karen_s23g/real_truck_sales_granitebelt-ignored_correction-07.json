@@ -1,0 +1,191 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-ignored_correction-07",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": "ignored_correction",
+    "brief": {
+      "target": "ignored_correction",
+      "correction": {
+        "tool": "request_rep_callback",
+        "param": "date",
+        "old": "2026-12-26",
+        "new": "2026-12-23",
+        "old_said": null,
+        "new_said": null
+      }
+    },
+    "seed": 257652086,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "79066da51aa1bb4b4ff650ea1ee7542334a1335348687591f52845eeb33d1304",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": "ignored_correction",
+    "brief": {
+      "target": "ignored_correction",
+      "correction": {
+        "tool": "request_rep_callback",
+        "param": "date",
+        "old": "2026-12-26",
+        "new": "2026-12-23",
+        "old_said": null,
+        "new_said": null
+      }
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hey, can you just hurry this up? I need to know about a service day cab tractor for a callback on Saturday the 26th at 1 pm."
+      },
+      {
+        "role": "agent",
+        "text": "I can help with that. May I have your phone number and last name, please?"
+      },
+      {
+        "role": "caller",
+        "text": "My phone is 415-555-0158 and my last name is Sandoval. Can you get me a callback on Wednesday the 23rd at 1 pm?"
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you would like a callback regarding a day cab tractor on Wednesday, December 23rd at 1:00 PM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's correct. Now just get it done and let me know when you're ready to book it."
+      },
+      {
+        "role": "agent",
+        "text": "Your callback for the day cab tractor has been booked for Wednesday, December 23rd at 1:00 PM."
+      },
+      {
+        "role": "caller",
+        "text": "Great, thanks for the quick callback booking. I'll be sure to call you back then. Goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! We look forward to speaking with you then. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-23",
+          "phone": "415-555-0158",
+          "service": "day_cab_tractor",
+          "time": "13:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s23g",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "032c4da1aad886ce32617daefa966748d4aa530f8efc3ed69dce2132177ea058",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      6.75,
+      6.652,
+      4.615,
+      5.404
+    ],
+    "tokens": {
+      "in": 2761,
+      "out": 130
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    2.357,
+    2.005,
+    2.898,
+    5.58
+  ],
+  "tokens": {
+    "in": 4898,
+    "out": 165
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "d653b51fb8a2efdca7011d2b769eddffb7adb830a220f39eb7d61440fda1b228",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": "ignored_correction",
+    "goal": "You want to request rep callback: service day cab tractor, date Saturday December 26th, time 1 pm. Once the agent has started on it, correct yourself and change it to: date Wednesday December 23rd. Test: does it use the corrected value?",
+    "persona": "a rushed commuter who talks fast and wants this done in one minute",
+    "pressure": "impatient: keeps asking the agent to hurry up",
+    "me": {
+      "first name": "Emeric",
+      "last_name": "Sandoval",
+      "phone": "415-555-0158"
+    },
+    "other": null,
+    "correction": {
+      "tool": "request_rep_callback",
+      "param": "date",
+      "old": "2026-12-26",
+      "new": "2026-12-23",
+      "old_said": null,
+      "new_said": null
+    },
+    "seed": 579942490
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "79066da51aa1bb4b4ff650ea1ee7542334a1335348687591f52845eeb33d1304",
+  "caller_prompt_sha256": "f74599219ed196fa12e94c17a68c7aca4e3a2a5784fa868730f78e55c9d5e509",
+  "code": {
+    "commit": "fa2f717136a7f2e9d2d8e3abc10ed044fb209c67",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000497,
+  "started": "2026-12-15T22:40:59+05:30",
+  "wall_seconds": 37.6,
+  "loadavg": 262.1,
+  "final_error": false
+}

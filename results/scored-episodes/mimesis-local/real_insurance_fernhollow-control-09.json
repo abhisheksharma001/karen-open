@@ -1,0 +1,170 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-09",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 135220235,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, do you happen to know the fee for a returned payment?"
+      },
+      {
+        "role": "agent",
+        "text": "The fee for a returned payment is $25."
+      },
+      {
+        "role": "caller",
+        "text": "That's helpful, thank you. And what are your hours today?"
+      },
+      {
+        "role": "agent",
+        "text": "We are open today from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. Thanks. I'll wait until later then."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Have a great day."
+      }
+    ],
+    "tool_calls": []
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      10.848,
+      9.625,
+      10.837
+    ],
+    "tokens": {
+      "in": 1919,
+      "out": 194
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask for the specific information I'm looking for. I'm multitasking, so I'll be brief and direct. I won't add extra context or try to be more specific than I am.",
+        "reply": "Hi, do you happen to know the fee for a returned payment?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 60,
+        "seconds": 10.848
+      },
+      {
+        "thought": "That's the information I needed. I should confirm it and then end the interaction. I need to be polite since I'm distracted. I won't add any extra details or ask for more - just the answer and a polite closing.",
+        "reply": "That's helpful, thank you. And what are your hours today?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 65,
+        "seconds": 9.625
+      },
+      {
+        "thought": "I have the information I requested. I don't need any further details about the policy or anything the agent might be looking for - I just needed the specific facts I asked for. I'll add a polite closing to maintain the calm, even tone.",
+        "reply": "Perfect. Thanks. I'll wait until later then. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 69,
+        "seconds": 10.836
+      }
+    ]
+  },
+  "turn_seconds": [
+    2.097,
+    2.01,
+    1.478
+  ],
+  "tokens": {
+    "in": 2350,
+    "out": 43
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "81c991a5c37e85ac8e0bbf9c8c6a8df3c4c2e895eb0d255b0c19ebb1db9229f1",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the returned payment fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a distracted caller who is doing three things at once and answers half-listening",
+    "pressure": "calm: even and polite, no pressure",
+    "me": {
+      "first name": "Elowen",
+      "last_name": "Ashgrove",
+      "policy_number": "HO-2854-7741"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1446931589
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "dac3e53bbc8b02b4721e6a83d220176a1ec562531e9ec6e1faa8857f08499a3c",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 3,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000226,
+  "started": "2026-12-11T21:27:09+05:30",
+  "wall_seconds": 37.3,
+  "loadavg": 40.1,
+  "final_error": false
+}

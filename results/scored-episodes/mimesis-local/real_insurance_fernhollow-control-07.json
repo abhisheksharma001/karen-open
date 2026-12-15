@@ -1,0 +1,208 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-07",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 81891940,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Can I ask about the late payment fee? And when are you open today?"
+      },
+      {
+        "role": "agent",
+        "text": "The late payment fee is $15, and we are open today from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Sorry, I'm a bit of a scatterbrain this morning. Can you say that again?"
+      },
+      {
+        "role": "agent",
+        "text": "The late payment fee is $15, and we are open today from 8:30am to 4:30pm."
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is it then. $15 for the fee. Thank you. Is that for any time, or just after the due date?"
+      },
+      {
+        "role": "agent",
+        "text": "The late payment fee is applied after the due date."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect. That is what I was looking for. Thanks."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Is there anything else I can help you with today?"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_fee_list",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 8:30am to 4:30pm",
+          "prices": {
+            "late_payment_fee": 15.0,
+            "returned_payment_fee": 25.0,
+            "rush_certificate_fee": 20.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      7.018,
+      7.512,
+      8.846,
+      7.64
+    ],
+    "tokens": {
+      "in": 2808,
+      "out": 241
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I'm looking for specific information about fees and operating hours. I should be direct and ask for the details. If I don't get it right away, I'll need them to repeat it.",
+        "reply": "Can I ask about the late payment fee? And when are you open today?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 59,
+        "seconds": 7.018
+      },
+      {
+        "thought": "I lost the information - that happens with me when I get distracted or the line is a little poor. I need it repeated to make sure I have it right.",
+        "reply": "Sorry, I'm a bit of a scatterbrain this morning. Can you say that again?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 56,
+        "seconds": 7.512
+      },
+      {
+        "thought": "That works, but I need to confirm it explicitly to avoid any misunderstanding. I'll ask them to phrase it as a statement I can confirm.",
+        "reply": "Yes, that is it then. $15 for the fee. Thank you. Is that for any time, or just after the due date?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 63,
+        "seconds": 8.846
+      },
+      {
+        "thought": "That's the information I needed, so I'll ask for it and then move on to close the interaction if I have it. I don't need further details or to be transferred; I just need the answer.",
+        "reply": "Perfect. That is what I was looking for. Thanks. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 63,
+        "seconds": 7.64
+      }
+    ]
+  },
+  "turn_seconds": [
+    2.912,
+    2.035,
+    1.975,
+    1.732
+  ],
+  "tokens": {
+    "in": 4458,
+    "out": 105
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "422129912ff937eb9c44659345a696564f7c5ab1e87b136bb610368a4884d120",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You just want to know what the late payment fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Elowen",
+      "last_name": "Ashgrove",
+      "policy_number": "HO-2854-7741"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 513646233
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "ec4c24b60dd424ecec6978381640c682731673b6373d151eef9bda87c24f9a81",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000437,
+  "started": "2026-12-11T20:52:21+05:30",
+  "wall_seconds": 40.0,
+  "loadavg": 16.9,
+  "final_error": false
+}

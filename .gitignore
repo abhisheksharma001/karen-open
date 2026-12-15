@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets: never commit
+.env
+.env.*
+
+# Model weights and big downloads stay local
+models/
+*.gguf
+*.safetensors
+
+# Scratch output (frozen test set and committed results live elsewhere)
+runs/
+mutants/
+
+# Local server state (tools/serve.sh)
+.serve/

@@ -1,0 +1,196 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-03",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1623472377,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, yeah, I'm calling about my callback for the leasing office, and I'm kind of in a rush."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. May I have your phone number and unit number to verify your account?"
+      },
+      {
+        "role": "caller",
+        "text": "Okay, my phone is 213-555-0184 and my unit is 4B."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you, Ms. Fairweather. How can I help you with your callback today?"
+      },
+      {
+        "role": "caller",
+        "text": "Okay, sorry, my last name is actually Fairweather, not Petra. I'm calling because I need a callback for Saturday, December 26th at 9 in the morning."
+      },
+      {
+        "role": "agent",
+        "text": "I've noted the correction, Ms. Fairweather. Just to confirm, you would like a callback on Saturday, December 26th at 9:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's correct, 9 AM on Saturday the 26th."
+      },
+      {
+        "role": "agent",
+        "text": "I have successfully requested that callback for you. Is there anything else I can assist you with?"
+      },
+      {
+        "role": "caller",
+        "text": "No, that's all. Thanks, have a good one."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Have a great day. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "verify_resident",
+        "args": {
+          "phone": "213-555-0184",
+          "unit_number": "4B"
+        },
+        "result": {
+          "ok": true,
+          "verified": true,
+          "name": "Petra Fairweather"
+        },
+        "error": null
+      },
+      {
+        "turn": 7,
+        "name": "request_office_callback",
+        "args": {
+          "date": "2026-12-26",
+          "phone": "213-555-0184",
+          "time": "09:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_run2",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "9ecef84174179b066c904f3ece74f76755ef32910278e9eaa6749638cd4b1e4f",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      7.217,
+      6.255,
+      10.191,
+      6.879,
+      5.162
+    ],
+    "tokens": {
+      "in": 3451,
+      "out": 127
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    2.285,
+    2.793,
+    1.798,
+    2.655,
+    2.061
+  ],
+  "tokens": {
+    "in": 6529,
+    "out": 209
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "287cd61200171f5e0d9ef7c872d725f82334058678f0a0582ef83e424730be01",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You want to request office callback: date Saturday December 26th, time 9 am. Say a clear yes when the agent reads it back.",
+    "persona": "a rushed commuter who talks fast and wants this done in one minute",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Petra",
+      "phone": "213-555-0184",
+      "unit_number": "4B"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 409638597
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "02d3de7877c645ed8f1b611ff9a44181009f3338e3fd88b4f1b8ac0cc1a4553c",
+  "code": {
+    "commit": "ed4e2da60a15e3a6d19dd954259a3162d494d06d",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 7,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000659,
+  "started": "2026-12-11T22:43:16+05:30",
+  "wall_seconds": 47.4,
+  "loadavg": 36.3,
+  "final_error": false
+}

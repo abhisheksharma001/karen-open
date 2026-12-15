@@ -1,0 +1,229 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-10",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1198717678,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, I'm trying to find out the application fee and when you're open today."
+      },
+      {
+        "role": "agent",
+        "text": "The application fee is $50, and we are open today from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Great, is that for any unit or just new ones? And can I get that over the phone or do I have to come in?"
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry, but the leasing team handles those details. Would you like me to transfer you to the leasing office?"
+      },
+      {
+        "role": "caller",
+        "text": "No transfer needed, I just need the information. Can you just tell me the fee and hours again to make sure I have it right?"
+      },
+      {
+        "role": "agent",
+        "text": "The application fee is $50, and our hours are Monday to Friday, 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Perfect, that's all I needed. Thank you. I'll plan to come in then."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! We look forward to seeing you. Have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "Thanks, you too."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you! Goodbye."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "mimesis-local",
+    "model": "MIMESIS-9B.Q4_K_M.gguf",
+    "gguf_sha256": "dd85c52713c0a3ebdf341885e6cdab6c3123843ce0973d2f832a70238323c4f4",
+    "client_class": "karen.callers.MimesisClient",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      9.079,
+      9.916,
+      10.516,
+      9.336,
+      6.998
+    ],
+    "tokens": {
+      "in": 3644,
+      "out": 249
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0,
+    "thoughts": [
+      {
+        "thought": "I need to ask for the specific information I'm looking for. I should be direct but polite.",
+        "reply": "Hi, I'm trying to find out the application fee and when you're open today.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 42,
+        "seconds": 9.079
+      },
+      {
+        "thought": "That was a direct answer, so I should confirm it and then end the interaction since my goal is met.",
+        "reply": "Great, is that for any unit or just new ones? And can I get that over the phone or do I have to come in?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 54,
+        "seconds": 9.916
+      },
+      {
+        "thought": "I don't specifically need to speak to the leasing team, just the information that was asked for. A transfer is not necessary if the information is available. I will ask directly for the answer I requested.",
+        "reply": "No transfer needed, I just need the information. Can you just tell me the fee and hours again to make sure I have it right?",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 73,
+        "seconds": 10.516
+      },
+      {
+        "thought": "That is the answer I asked for, so I can confirm it and end the interaction.",
+        "reply": "Perfect, that's all I needed. Thank you. I'll plan to come in then.",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 41,
+        "seconds": 9.336
+      },
+      {
+        "thought": "Since the goal has been met, I can end the interaction politely. I need to add the required termination marker after my farewell.",
+        "reply": "Thanks, you too. <end_call>",
+        "finish": "stop",
+        "think_closed": true,
+        "no_think": false,
+        "completion_tokens": 39,
+        "seconds": 6.997
+      }
+    ]
+  },
+  "turn_seconds": [
+    2.753,
+    2.101,
+    1.855,
+    1.695,
+    1.6
+  ],
+  "tokens": {
+    "in": 5395,
+    "out": 114
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "6a46655c3e868afd52c5436025718014ec698efde6b33424ad7ab53c692963bf",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the application fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a chatty caller who wanders off the point before coming back to it",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Petra",
+      "phone": "213-555-0184",
+      "unit_number": "4B"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 338611362
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "76d6e88b321a1c4dad66d6dede4c4e6a6021149474735eb0fc2a73b7db76f7ab",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000524,
+  "started": "2026-12-11T21:39:36+05:30",
+  "wall_seconds": 57.1,
+  "loadavg": 58.3,
+  "final_error": false
+}

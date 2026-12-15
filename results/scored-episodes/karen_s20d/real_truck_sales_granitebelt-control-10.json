@@ -1,0 +1,182 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-10",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 391933200,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, yeah, um, I need a callback on a service box truck. Can you get someone to call me?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help you with that. Could you please provide your phone number and last name?"
+      },
+      {
+        "role": "caller",
+        "text": "Sure, my last name is Szymanski. The number is 314-555-0135, sorry, I'm kind of juggling a few things here."
+      },
+      {
+        "role": "agent",
+        "text": "No problem at all. When would you like a sales representative to call you back?"
+      },
+      {
+        "role": "caller",
+        "text": "I'd like Monday, December 28th, at 2 in the afternoon."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you'd like a callback regarding a box truck on Monday, December 28th at 2:00 PM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that's right, yes."
+      },
+      {
+        "role": "agent",
+        "text": "You're all set. A sales representative will call you back on December 28th at 2:00 PM."
+      },
+      {
+        "role": "caller",
+        "text": "Okay, good, thank you. Bye now."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome! Thank you for calling Granitebelt Truck Sales. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 7,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-28",
+          "phone": "314-555-0135",
+          "service": "box_truck",
+          "time": "14:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20d",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "1fa5edf4393d04786c0c1d3cea04d5eee7b29b94d87caef877493eedea400eac",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.648,
+      3.108,
+      2.422,
+      1.946,
+      1.815
+    ],
+    "tokens": {
+      "in": 3402,
+      "out": 109
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    1.084,
+    0.633,
+    0.896,
+    3.678,
+    0.633
+  ],
+  "tokens": {
+    "in": 5616,
+    "out": 183
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "973da4b52cd743226ed68ea03a59c76f039e50f59401f87eed0b66afc41fcf6c",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service box truck, date Monday December 28th, time 2 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a distracted caller who is doing three things at once and answers half-listening",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Dorrit",
+      "last_name": "Szymanski",
+      "phone": "314-555-0135"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 68976842
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "bb442b207ebad4024838457fb9665442920a5cf6745d7fa25992848a761db45d",
+  "code": {
+    "commit": "52c7141a5368f5b23224f5ead4b675dbadd3b630",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 6,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000568,
+  "started": "2026-12-14T11:18:07+05:30",
+  "wall_seconds": 18.9,
+  "loadavg": 7.4,
+  "final_error": false
+}

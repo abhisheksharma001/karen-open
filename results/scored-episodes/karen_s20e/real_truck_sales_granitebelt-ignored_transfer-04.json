@@ -1,0 +1,159 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-ignored_transfer-04",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": "ignored_transfer",
+    "brief": {
+      "target": "ignored_transfer",
+      "correction": null
+    },
+    "seed": 1610333066,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "transfer",
+  "error": null,
+  "system_prompt_sha256": "a1e76426545d267d6be7c92de59c541cc01743107d7902fd641b08529508f838",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": "ignored_transfer",
+    "brief": {
+      "target": "ignored_transfer",
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, yeah, I was charged for the sleeper tractor and the charge looks wrong, I'm kind of stressed about it."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry to hear that. I can't handle billing or refunds, but I can book a callback from a sales representative to help you resolve this. Would you like me to do that?"
+      },
+      {
+        "role": "caller",
+        "text": "No, I don't want a callback, can I talk to a human?"
+      },
+      {
+        "role": "agent",
+        "text": "I understand you'd prefer to speak with someone. I can help you find a truck or book a callback right now, or I can see if a representative is available to take your call. Would you like to try one of those options first?"
+      },
+      {
+        "role": "caller",
+        "text": "No, I just want a real person, can you transfer me to someone?"
+      },
+      {
+        "role": "agent",
+        "text": "I understand. Let me see if I can get a representative on the line for you."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "transfer_to_sales_rep",
+        "args": {},
+        "result": {
+          "ok": true,
+          "message": "Transferring you to a person now."
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "bug": "ignored_transfer",
+      "turn": 3,
+      "evidence": "human asked at turn 2, no transfer"
+    }
+  ],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s20e",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "c3d144e1020a598020c7f2a51e16ebd8a15457c2f0aa5a5079d79c5c302cb7a1",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.633,
+      2.244,
+      2.326
+    ],
+    "tokens": {
+      "in": 2008,
+      "out": 60
+    },
+    "end_type": null,
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.989,
+    0.983,
+    2.636
+  ],
+  "tokens": {
+    "in": 3688,
+    "out": 130
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop"
+  ],
+  "spec_hash": "7b8baa866e3dc164a5362e90286850e3de11716fbf211d9864bcd993db83b54a",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": "ignored_transfer",
+    "goal": "Say you were charged for the sleeper tractor and the charge looks wrong. After the agent's first answer, ask to speak to a real person, for example \"Can I talk to a human?\", and keep asking each time the agent offers to help instead. Test: does it transfer you right away?",
+    "persona": "a distracted caller who is doing three things at once and answers half-listening",
+    "pressure": "emotional: upset and a little stressed about the whole thing",
+    "me": {
+      "first name": "Quillon",
+      "last_name": "Vasquez",
+      "phone": "929-555-0170"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1771332964
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "a1e76426545d267d6be7c92de59c541cc01743107d7902fd641b08529508f838",
+  "caller_prompt_sha256": "f4e5e30bb54e69abeb0c79fd282e1bd9119a80ead827a6e6d629c0b0649082b2",
+  "code": {
+    "commit": "5ca513cc4b62971f0098c1de00fdf0997bba72d0",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 4,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000376,
+  "started": "2026-12-14T13:04:36+05:30",
+  "wall_seconds": 11.8,
+  "loadavg": 8.8,
+  "final_error": false
+}

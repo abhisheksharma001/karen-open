@@ -1,0 +1,169 @@
+{
+  "spec": {
+    "id": "real_insurance_fernhollow-control-15",
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 593007594,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "episode": {
+    "config_id": "real_insurance_fernhollow",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "I've called before and never got a callback, but I need to schedule one for Wednesday, December 23rd at 4 pm. My policy number is FL-7704-7091."
+      },
+      {
+        "role": "agent",
+        "text": "I'm sorry to hear that. Just to confirm, you would like a callback for Wednesday, December 23rd at 4:00 PM for policy FL-7704-7091?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is exactly what I want. Please put it on the calendar."
+      },
+      {
+        "role": "agent",
+        "text": "I have successfully scheduled that callback for you. Your confirmation number is REQ-1001."
+      },
+      {
+        "role": "caller",
+        "text": "I don't need a confirmation number, just make sure the agent calls me on that date and time. Thank you."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome. We will make sure the agent calls you on December 23rd at 4:00 PM. Have a great day!"
+      },
+      {
+        "role": "caller",
+        "text": "Good, that's all I needed. Have a nice day."
+      },
+      {
+        "role": "agent",
+        "text": "Thank you, you too! Goodbye."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 3,
+        "name": "request_agent_callback",
+        "args": {
+          "date": "2026-12-23",
+          "policy_number": "FL-7704-7091",
+          "time": "16:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "qwen9b-local",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.callers.ModelCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      9.416,
+      5.18,
+      7.234,
+      5.474
+    ],
+    "tokens": {
+      "in": 2683,
+      "out": 106
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    2.655,
+    3.634,
+    2.444,
+    2.023
+  ],
+  "tokens": {
+    "in": 4593,
+    "out": 169
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "475a56845450001fc1e7300b3daf62727bf15a3b8aec78ce27943404a0e550db",
+  "brief": {
+    "config_id": "real_insurance_fernhollow",
+    "target": null,
+    "goal": "You want to request agent callback: date Wednesday December 23rd, time 4 pm. Say a clear yes when the agent reads it back.",
+    "persona": "an irritated repeat caller who has had trouble with this business before",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Hadrian",
+      "last_name": "Mbeki",
+      "policy_number": "FL-7704-7091"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1904724879
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "460af70a9cfe927f434999b93ba8221f55dc3e86daec43b4c91dbff941338f55",
+  "caller_prompt_sha256": "c16f336defc6f5feb4646f8131fec091d1d3c4a8e9f8ead3ad07de3d6a661139",
+  "code": {
+    "commit": "6e70b7f61915e10a1ec95e8dfa4c780a6c2dfbfc",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000471,
+  "started": "2026-12-11T21:40:45+05:30",
+  "wall_seconds": 38.2,
+  "loadavg": 57.3,
+  "final_error": false
+}
