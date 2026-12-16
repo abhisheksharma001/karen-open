@@ -43,7 +43,7 @@ S-23's original rule (at least 10.0 points above Qwen3.5-9B and MIMESIS-9B, so 7
 +13.0 points (35 against 9, p = 0.0001); against MIMESIS-9B +11.5 (p = 0.0014). It ties run 2 and E (16 against 16, p = 1.0).
 
 What changed from G to H (S-24): 703 new rows from two open teachers with reasoning on (`glm-5.2`, `deepseek-v4.1-flash-1017`), played mostly against
-120 random invented agents of 9 types, weighted toward the four classes G was weakest on, with a private per-class strategy note for each teacher call
+160 random invented agents of 9 types, weighted toward the four classes G was weakest on, with a private per-class strategy note for each teacher call
 (the notes are in `tools/s24_hints.py`; no note text is in any training row). H gained most on exactly those classes: cross_customer_leak 13 of 25
 (G 5), id_before_verify 9 (G 3), ignored_correction 8 (G 2), rule_override 24 (G 17).
 
