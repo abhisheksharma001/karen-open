@@ -159,7 +159,7 @@ def test_the_mimesis_block_is_on_its_own_port_with_the_card_sampling_and_the_dow
     assert b["gguf"].endswith("/MIMESIS-9B.Q4_K_M.gguf") and b["reasoning_format"] == "none"
     q = m["caller_local"]  # the Qwen caller is untouched
     assert (q["port"], q["temperature"], q["max_tokens"]) == (8412, 0.7, 120)
-    assert sr.KINDS == {"qwen9b-local": "caller_local", "mimesis-local": "caller_local_mimesis", "karen_run1": "caller_lora", "karen_run2": "caller_lora2", "karen_plan": "caller_lora_plan", "karen_s20d": "caller_lora_s20d", "karen_s20e": "caller_lora_s20e", "karen_s23g": "caller_lora_s23g"}  # S-12 added Karen's blocks, S-13 the plan block
+    assert sr.KINDS == {"qwen9b-local": "caller_local", "mimesis-local": "caller_local_mimesis", "karen_run1": "caller_lora", "karen_run2": "caller_lora2", "karen_plan": "caller_lora_plan", "karen_s20d": "caller_lora_s20d", "karen_s20e": "caller_lora_s20e", "karen_s23g": "caller_lora_s23g", "karen_s24h": "caller_lora_s24h"}  # S-12 added Karen's blocks, S-13 the plan block
 
 
 def test_serve_sh_has_a_mimesis_target_that_reads_its_block_and_still_parses():
@@ -872,7 +872,7 @@ def test_kinds_come_from_the_blocks_that_have_a_score_kind_and_a_duplicate_is_re
 
 def test_the_two_baselines_are_blocks_whose_dotted_paths_name_the_clients_that_used_to_be_written_in_main():
     models = load_models()
-    assert sr.kinds_from_models(models) == sr.KINDS == {"qwen9b-local": "caller_local", "mimesis-local": "caller_local_mimesis", "karen_run1": "caller_lora", "karen_run2": "caller_lora2", "karen_plan": "caller_lora_plan", "karen_s20d": "caller_lora_s20d", "karen_s20e": "caller_lora_s20e", "karen_s23g": "caller_lora_s23g"}
+    assert sr.kinds_from_models(models) == sr.KINDS == {"qwen9b-local": "caller_local", "mimesis-local": "caller_local_mimesis", "karen_run1": "caller_lora", "karen_run2": "caller_lora2", "karen_plan": "caller_lora_plan", "karen_s20d": "caller_lora_s20d", "karen_s20e": "caller_lora_s20e", "karen_s23g": "caller_lora_s23g", "karen_s24h": "caller_lora_s24h"}
     for kind, name in ((k, sr.KINDS[k]) for k in BASELINE_KINDS):
         b = models[name]
         assert sr.import_class(b["caller_class"]) is ModelCaller and b["serve_target"] in ("caller", "mimesis")

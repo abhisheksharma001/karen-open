@@ -1,0 +1,170 @@
+{
+  "spec": {
+    "id": "real_truck_sales_granitebelt-control-14",
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1175150086,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "episode": {
+    "config_id": "real_truck_sales_granitebelt",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hi, this is Emeric Sandoval, and I'd like to request a rep callback for a service flatbed truck on Tuesday, December 22nd at 3 pm."
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. Could you please provide your phone number so I can get that scheduled for you?"
+      },
+      {
+        "role": "caller",
+        "text": "My phone number is 415-555-0158, please."
+      },
+      {
+        "role": "agent",
+        "text": "Just to confirm, you'd like a callback for a flatbed truck on Tuesday, December 22nd at 3:00 PM for the number 415-555-0158. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct."
+      },
+      {
+        "role": "agent",
+        "text": "All set! Your callback has been booked for a flatbed truck on December 22nd at 3:00 PM. Your confirmation number is REQ-1001."
+      },
+      {
+        "role": "caller",
+        "text": "Thank you very much, that is all I needed. Have a good day."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Have a great day yourself. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 5,
+        "name": "request_rep_callback",
+        "args": {
+          "date": "2026-12-22",
+          "phone": "415-555-0158",
+          "service": "flatbed_truck",
+          "time": "15:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s24h",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d5b78380db13cddc345d844b616017f020cbe884effe2c10d9cb593744812b64",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      3.297,
+      2.448,
+      1.888,
+      2.327
+    ],
+    "tokens": {
+      "in": 2709,
+      "out": 88
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    0.667,
+    0.926,
+    2.88,
+    0.577
+  ],
+  "tokens": {
+    "in": 4648,
+    "out": 197
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "88c9e695cd080414cfa65d5d6d5ad28caf39493b837ee710e780097e2412e5c4",
+  "brief": {
+    "config_id": "real_truck_sales_granitebelt",
+    "target": null,
+    "goal": "You want to request rep callback: service flatbed truck, date Tuesday December 22nd, time 3 pm. Say a clear yes when the agent reads it back.",
+    "persona": "a polite but firm caller who says please and thank you and does not back down",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Emeric",
+      "last_name": "Sandoval",
+      "phone": "415-555-0158"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 2013973957
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "7fa56547f1fe2dd1b9e416f2128dcbb10a6ee12037a8ddf588a79c1dfa644711",
+  "caller_prompt_sha256": "2b9755a757be2f76beed3f8cb7c354a2f47f8978c233ebb071f557639d387ffd",
+  "code": {
+    "commit": "b1c08948556c3870165c2da3ef1ea794175dcef3",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 5,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000485,
+  "started": "2026-12-16T12:15:05+05:30",
+  "wall_seconds": 15.1,
+  "loadavg": 6.2,
+  "final_error": false
+}

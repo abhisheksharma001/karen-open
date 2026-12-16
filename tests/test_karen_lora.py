@@ -50,7 +50,7 @@ def test_the_karen_block_is_the_qwen_callers_sampling_on_its_own_port_with_the_l
     assert b["lora_sha256"] == LORA_SHA and b["lora_gguf"].endswith("/093b7b3d-b17d-409c-a499-b48e41e53452/karen-lora-f16.gguf")
     assert b["sha256"] == LORA_SHA  # what score_run records as the episode's gguf_sha256: Karen's episodes differ from the untouched Qwen's
     assert (b["score_kind"], b["serve_target"], b["client_class"], b["caller_class"]) == ("karen_run1", "lora", "karen.callers.LocalCaller", KAREN_CLASS)
-    assert sr.KINDS["karen_run1"] == "caller_lora" and set(sr.KINDS) == {"qwen9b-local", "mimesis-local", "karen_run1", "karen_run2", "karen_plan", "karen_s20d", "karen_s20e", "karen_s23g"}
+    assert sr.KINDS["karen_run1"] == "caller_lora" and set(sr.KINDS) == {"qwen9b-local", "mimesis-local", "karen_run1", "karen_run2", "karen_plan", "karen_s20d", "karen_s20e", "karen_s23g", "karen_s24h"}
     assert sr.import_class(b["client_class"]) is LocalCaller and sr.import_class(b["caller_class"]) is karen_format.KarenPromptCaller
     assert issubclass(karen_format.KarenPromptCaller, ModelCaller)
 

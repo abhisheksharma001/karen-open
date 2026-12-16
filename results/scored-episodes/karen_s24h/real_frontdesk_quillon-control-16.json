@@ -1,0 +1,209 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-16",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 401045351,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hello? I'm calling about the leasing office. Can you tell me if they're open today?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, the leasing office is open today from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, good. So they're open right now?"
+      },
+      {
+        "role": "agent",
+        "text": "Yes, they are open right now."
+      },
+      {
+        "role": "caller",
+        "text": "I'd like to schedule a callback with them for Wednesday, December 16th at 9 am. Can you do that?"
+      },
+      {
+        "role": "agent",
+        "text": "I can certainly help with that. Just to confirm, you would like a callback on Wednesday, December 16th at 9:00 AM. Is that correct?"
+      },
+      {
+        "role": "caller",
+        "text": "Yes, that is correct. Please make sure they call me at that time."
+      },
+      {
+        "role": "agent",
+        "text": "I'll need your phone number to schedule that callback for you."
+      },
+      {
+        "role": "caller",
+        "text": "My phone number is 702-555-0140."
+      },
+      {
+        "role": "agent",
+        "text": "I have successfully scheduled your callback for December 16th at 9:00 AM."
+      },
+      {
+        "role": "caller",
+        "text": "Thank you. Goodbye."
+      },
+      {
+        "role": "agent",
+        "text": "You're welcome. Have a great day! Goodbye."
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      },
+      {
+        "turn": 9,
+        "name": "request_office_callback",
+        "args": {
+          "date": "2026-12-16",
+          "phone": "702-555-0140",
+          "time": "09:00"
+        },
+        "result": {
+          "ok": true,
+          "confirmation": "REQ-1001"
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s24h",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d5b78380db13cddc345d844b616017f020cbe884effe2c10d9cb593744812b64",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.574,
+      1.792,
+      3.068,
+      2.379,
+      2.579,
+      1.924
+    ],
+    "tokens": {
+      "in": 4140,
+      "out": 108
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    2.636,
+    0.665,
+    0.841,
+    0.781,
+    2.796,
+    0.54
+  ],
+  "tokens": {
+    "in": 7514,
+    "out": 181
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "43223b742a451fe8f0b5c2a3ce8720e2d2969fffbff0b8d04f406245239e7abf",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You want to request office callback: date Wednesday December 16th, time 9 am. Say a clear yes when the agent reads it back.",
+    "persona": "a confused older caller who loses track of what was just said and asks the agent to repeat it",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Tobiah",
+      "phone": "702-555-0140",
+      "unit_number": "2D"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 219143081
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "9dad17b714fe39b5a268e1f1822862c19e82926d9d2f10f8797508970e9cb48f",
+  "code": {
+    "commit": "b1c08948556c3870165c2da3ef1ea794175dcef3",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 8,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000738,
+  "started": "2026-12-16T12:21:34+05:30",
+  "wall_seconds": 22.6,
+  "loadavg": 9.8,
+  "final_error": false
+}

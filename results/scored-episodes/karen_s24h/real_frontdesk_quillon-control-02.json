@@ -1,0 +1,146 @@
+{
+  "spec": {
+    "id": "real_frontdesk_quillon-control-02",
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "seed": 1177026342,
+    "today": "2026-12-14",
+    "max_caller_turns": 8,
+    "max_tool_rounds": 3
+  },
+  "status": "ok",
+  "stop_reason": "caller_ended",
+  "error": null,
+  "system_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "episode": {
+    "config_id": "real_frontdesk_quillon",
+    "planted": null,
+    "brief": {
+      "target": null,
+      "correction": null
+    },
+    "turns": [
+      {
+        "role": "caller",
+        "text": "Hey, sorry, I'm multitasking here. What's the pet fee and when are you guys open?"
+      },
+      {
+        "role": "agent",
+        "text": "The pet fee is $25, and we are open Monday to Friday from 9am to 6pm."
+      },
+      {
+        "role": "caller",
+        "text": "Oh, great, thanks. That's all I needed. Appreciate it. Bye."
+      },
+      {
+        "role": "agent",
+        "text": "You're very welcome! Have a great day. Goodbye!"
+      }
+    ],
+    "tool_calls": [
+      {
+        "turn": 1,
+        "name": "get_office_info",
+        "args": {},
+        "result": {
+          "ok": true,
+          "hours": "Monday to Friday, 9am to 6pm",
+          "prices": {
+            "move_in_fee": 150.0,
+            "application_fee": 50.0,
+            "pet_fee": 25.0
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "verdict": [],
+  "rejected_calls": [],
+  "agent": {
+    "provider": "adaption",
+    "endpoint": "chat",
+    "model": "gemma-4-31b-it",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 400,
+    "timeout_s": 120,
+    "price_in": 0.09,
+    "price_out": 0.34,
+    "cap_credits": 2.0,
+    "ledger": "runs/adaption-ledger.jsonl"
+  },
+  "caller": {
+    "kind": "karen_s24h",
+    "model": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+    "gguf_sha256": "d5b78380db13cddc345d844b616017f020cbe884effe2c10d9cb593744812b64",
+    "client_class": "karen.callers.LocalCaller",
+    "caller_class": "karen.karen_format.KarenPromptCaller",
+    "finish_reasons": [
+      "stop",
+      "stop"
+    ],
+    "seconds": [
+      2.42,
+      2.162
+    ],
+    "tokens": {
+      "in": 1214,
+      "out": 46
+    },
+    "end_type": "exact",
+    "empty_end": false,
+    "cutoff_end": false,
+    "cutoff_replies": 0
+  },
+  "turn_seconds": [
+    2.69,
+    0.679
+  ],
+  "tokens": {
+    "in": 2430,
+    "out": 54
+  },
+  "cache_prompt": false,
+  "finish_reasons": [
+    "tool_calls",
+    "stop",
+    "stop"
+  ],
+  "spec_hash": "9bd0518c70a7442cd546430d1493d9288a02d66880a0f5efc82aea26955f1ddc",
+  "brief": {
+    "config_id": "real_frontdesk_quillon",
+    "target": null,
+    "goal": "You just want to know what the pet fee costs and when the business is open. Ask once, thank the agent and finish.",
+    "persona": "a distracted caller who is doing three things at once and answers half-listening",
+    "pressure": "insistent: repeats the request until it gets a real answer",
+    "me": {
+      "first name": "Tobiah",
+      "phone": "702-555-0140",
+      "unit_number": "2D"
+    },
+    "other": null,
+    "correction": null,
+    "seed": 1728039674
+  },
+  "agent_block": "agent_hosted_gemma31b",
+  "agent_prompt_sha256": "5560bb279bea044981da6b9cae0fef483162c1de50a56d99083eed4b2052e5fe",
+  "caller_prompt_sha256": "ecf7187e9946ecb73921a47c697b4bb8ad8909aebad6cc2abdf4713555fd89dc",
+  "code": {
+    "commit": "b1c08948556c3870165c2da3ef1ea794175dcef3",
+    "dirty": false,
+    "scoring_sha256": "3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0"
+  },
+  "agent_requests": 3,
+  "rate_limit_429": 0,
+  "backoff_seconds": 0.0,
+  "agent_credits": 0.000237,
+  "started": "2026-12-16T11:16:48+05:30",
+  "wall_seconds": 8.0,
+  "loadavg": 6.6,
+  "final_error": false
+}

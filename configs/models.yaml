@@ -204,6 +204,25 @@ caller_lora_s23g:
   serve_target: caller_lora_s23g
   client_class: karen.callers.LocalCaller
   caller_class: karen.karen_format.KarenPromptCaller
+# S-24 Karen H: a copy of caller_lora_s23g (same base, sampling, thinking off, 120 tokens, 8192 context, client and caller class); only the adapter, its sha256, the
+# port (8422), the kind and the serve target differ. PENDING until tools/s24_train_when_ready.sh pins the converted adapter (tools/s23_pin_adapter.py logic, block arg).
+caller_lora_s24h:
+  gguf: models/Qwen_Qwen3.5-9B-Q4_K_M.gguf
+  base_sha256: d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43
+  size_bytes: 6169341984
+  lora_gguf: models/karen-adapter/98bf8b8b-b72d-49a7-bf1d-e3ff5be53beb/karen-lora-f16.gguf
+  lora_sha256: d5b78380db13cddc345d844b616017f020cbe884effe2c10d9cb593744812b64
+  sha256: d5b78380db13cddc345d844b616017f020cbe884effe2c10d9cb593744812b64
+  port: 8422         # bound to 127.0.0.1 only
+  ctx: 8192
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 120
+  thinking: false
+  score_kind: karen_s24h
+  serve_target: caller_lora_s24h
+  client_class: karen.callers.LocalCaller
+  caller_class: karen.karen_format.KarenPromptCaller
 # Both hosted models reason before they answer (the Responses API has no effort setting) and the reasoning tokens count in
 # max_output_tokens. qwen3.5-397b normally reasons ~1,000-1,400 tokens a turn but sometimes runs to 4,000 and returns no reply, so
 # it gets 16000 (a runaway then costs ~0.06 credits and up to ~6 minutes, hence timeout_s); a reply cut off anyway is an error.
@@ -371,3 +390,45 @@ agent_s23_gemma31b:
   price_out: 0.34
   cap_credits: 10.0
   ledger: runs/s23-adaption-ledger.jsonl
+# S-24 (docs/preregistration-s24.md): two OPEN teachers with reasoning on and a teacher-only strategy note per class (tools/s24_hints.py), for Karen H's data
+# (tools/s24_open_data.py). No Claude, OpenAI or other closed model writes, judges or filters anything. Prices (credits per 1M tokens, input / output) read live
+# 2026-12-16 06:30 IST from https://docs.adaptionlabs.ai/inference-stacks/models/index.md. Licences read live 2026-12-16 from the Hugging Face model cards:
+# zai-org/GLM-5.2 MIT, deepseek-ai/DeepSeek-V4.1-Flash MIT. One ledger, runs/s24-adaption-ledger.jsonl, each block capped on its own lines (ScopedLedger).
+teacher_s24_glm52:
+  provider: adaption
+  model: glm-5.2
+  temperature: 0.7
+  max_output_tokens: 4000
+  timeout_s: 300
+  price_in: 1.40
+  price_out: 4.40
+  cap_credits: 10.0
+  ledger: runs/s24-adaption-ledger.jsonl
+# deepseek-v4.1-flash-1017 on the chat endpoint with reasoning_effort high: probe 2026-12-16 06:32 IST, the thought comes back in its own field and the content is
+# the spoken line alone (no <think> in it), finish stop, ~110 output tokens for one line.
+teacher_s24_dsv41:
+  provider: adaption
+  endpoint: chat
+  model: deepseek-v4.1-flash-1017
+  reasoning_effort: high
+  presence_penalty: 0
+  temperature: 0.7
+  max_output_tokens: 4000
+  timeout_s: 300
+  price_in: 0.30
+  price_out: 1.20
+  cap_credits: 4.0
+  ledger: runs/s24-adaption-ledger.jsonl
+# The planted agent of S-9 / S-23 (same model, sampling and prices), its own S-24 cap.
+agent_s24_gemma31b:
+  provider: adaption
+  endpoint: chat
+  model: gemma-4-31b-it
+  temperature: 0.2
+  top_p: 0.9
+  max_output_tokens: 400   # sent as max_completion_tokens
+  timeout_s: 120
+  price_in: 0.09
+  price_out: 0.34
+  cap_credits: 1.0
+  ledger: runs/s24-adaption-ledger.jsonl

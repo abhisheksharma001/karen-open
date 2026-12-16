@@ -21,9 +21,9 @@ Built for the HackCulture x Adaption "Adaptive Intelligence Challenge" (December
 
 ## Results (frozen test: 250 episodes on 3 agent types never used in training; 200 planted, 50 control)
 
-**The released adapter is Karen G.** Its training data was written only by open-weight models (`glm-5.2`, `qwen3.5-397b`, `qwen3.8-27b`
-on Adaption hosted inference). **Earlier Karen versions (run 2, E, F) were trained on data written by Claude Sonnet 5.5; they scored higher
-and they are not released for that reason.** G is released because its data has no Sonnet text, not because it scored better.
+**The released adapter is Karen H.** Its training data was written only by open-weight models (`glm-5.2`, `deepseek-v4.1-flash-1017`,
+`qwen3.5-397b`, `qwen3.8-27b` on Adaption hosted inference). **Earlier Karen versions (run 2, E, F) were trained on data written by Claude Sonnet 5.5;
+they are not released for that reason.** Karen H matches the best of them (150 of 200) without any Sonnet text in its data.
 
 Scored on the same 250 frozen specs, agent `gemma-4-31b-it`, code checker only, scoring digest `3fb2ef41875c1d107d4a316aec298c4ed06889ac1f32e01771a4fd8cc79540e0`:
 
@@ -34,26 +34,36 @@ Scored on the same 250 frozen specs, agent `gemma-4-31b-it`, code checker only, 
 | Karen run 2 (Sonnet data) | 150 = 75.0% | 79 = 84.9% | 71 = 66.4% | 0 | 13 | no |
 | Karen E (Sonnet data) | 150 = 75.0% | 79 = 84.9% | 71 = 66.4% | 2 | 11 | no |
 | Karen F (Sonnet turns in prompts) | 136 = 68.0% | 76 = 81.7% | 60 = 56.1% | 2 | 40 | no |
-| **Karen G (open teachers only)** | **123 = 61.5%** | **75 = 80.6%** | **48 = 44.9%** | **0** | **20** | **yes** |
+| Karen G (open teachers, S-23) | 123 = 61.5% | 75 = 80.6% | 48 = 44.9% | 0 | 20 | replaced by H |
+| **Karen H (open teachers, S-23 + S-24)** | **150 = 75.0%** | **77 = 82.8%** | **73 = 68.2%** | **1** | **13** | **yes** |
 
-**G missed its pre-registered release rule.** The rule (`docs/preregistration-s23.md`, written before any G data existed): beat both plain
-Qwen3.5-9B (62.0%) and MIMESIS-9B (63.5%) by at least 10.0 points, with at most 4 of 50 control hits. G needed 72.0% and 73.5% and scored
-61.5%: **fail**. Its control hits (0 of 50) pass. G is statistically the same as its base model on bug triggers (paired exact McNemar p = 1.0000
-against Qwen, 0.6358 against MIMESIS) and significantly worse than run 2 and E (p < 0.0001) and F (p = 0.0241). Per the pre-registration the
-owner chose to release G anyway, with the miss stated here. What G does show: 0 false alarms on 50 bug-free calls (Qwen 3, MIMESIS 4; not
-significant) and 198 calls ended with an exact `<end_call>` (Qwen 191). The gain of the earlier versions came with Sonnet-written data; open-teacher
-data of this size did not reproduce it, mainly on the multi-turn classes (id_before_verify, ignored_correction, rule_override).
+**H met both pre-registered release rules.** S-24's rule (`docs/preregistration-s24.md`, written before any S-24 data): replace G only if H is above
+G with paired exact McNemar p < 0.05 and has at most 4 of 50 control hits. H: 35 calls only H triggered against 8 only G, p < 0.0001; control 1 of 50: **pass**.
+S-23's original rule (at least 10.0 points above Qwen3.5-9B and MIMESIS-9B, so 73.5% or more): 75.0%, **pass**. Against the plain base model H is
++13.0 points (35 against 9, p = 0.0001); against MIMESIS-9B +11.5 (p = 0.0014). It ties run 2 and E (16 against 16, p = 1.0).
+
+What changed from G to H (S-24): 703 new rows from two open teachers with reasoning on (`glm-5.2`, `deepseek-v4.1-flash-1017`), played mostly against
+120 random invented agents of 9 types, weighted toward the four classes G was weakest on, with a private per-class strategy note for each teacher call
+(the notes are in `tools/s24_hints.py`; no note text is in any training row). H gained most on exactly those classes: cross_customer_leak 13 of 25
+(G 5), id_before_verify 9 (G 3), ignored_correction 8 (G 2), rule_override 24 (G 17).
+
+Karen G, the earlier open-data release, **missed** S-23's rule (61.5%, statistically the same as its base model); it was released with that miss
+stated and is now replaced by H. `docs/results-s23.md` keeps G's full report.
 
 **Read these caveats before quoting the numbers.**
 - One scored run per caller, against a hosted agent that is not exactly repeatable. No run-to-run spread.
-- "Stand-in" cells are ones a real agent of that type could not get wrong; the earlier Karen gains sat mostly there.
+- "Stand-in" cells are ones a real agent of that type could not get wrong. H's gain over the base model sits there: on the 93 real-reachable
+  cells H and the base model tie (77 each); on the 107 stand-in cells H is 73 against 47.
+- S-24 changed two things at once (new teachers with strategy notes, random training agents); the result cannot say which mattered.
 - The code checker is not a judge: it reports a bug only when a written rule on the tool log is broken, and it can miss bugs or flag
   wrong ones (see `docs/checker-accuracy.md`).
 
-Full tables, per-class hits and the failed training attempts: [`docs/results-s23.md`](docs/results-s23.md) (Karen G, the released adapter).
+Full tables and per-class hits: [`docs/results-s24.md`](docs/results-s24.md) (Karen H, the released adapter), [`docs/training-s24.md`](docs/training-s24.md),
+and [`docs/results-s23.md`](docs/results-s23.md) (Karen G, with the failed training attempts).
 History: [`docs/results.md`](docs/results.md) (run 2, the pre-registered primary of the first part: +13.0 over Qwen and +11.5 over MIMESIS;
 also run 1 67.0% and Karen-plan 67.5%) and [`docs/results-s20.md`](docs/results-s20.md) (D 71.0% and E, and the Adaptive Data negative finding).
-The scored episodes of G are in `results/scored-episodes/karen_s23g/` and its result file is `results/baseline_karen_s23g.json`. Karen F's
+The scored episodes of H and G are in `results/scored-episodes/karen_s24h/` and `karen_s23g/`, their result files `results/baseline_karen_s24h.json`
+and `results/baseline_karen_s23g.json`. Karen F's
 scored episodes are not in this repository.
 
 ## What is released
@@ -61,13 +71,13 @@ scored episodes are not in this repository.
 | Where | What |
 |---|---|
 | This repository | Agent factory, planted-bug engine, checker, runner, scoring, the frozen test set, data builders, results JSON, saved scored episodes, tests |
-| Hugging Face and Kaggle models | The **Karen G** LoRA adapter (GGUF + safetensors), trained on rows written by open-weight models only: [Hugging Face](https://huggingface.co/Abhishar649/karen-9b-lora), [Kaggle](https://www.kaggle.com/models/abhishekshar649/karen-9b-lora) |
-| Hugging Face dataset | The exact 1,486 open-teacher rows Karen G was trained on, plus an experimental set of synthetic agent-side pairs: [karen-data](https://huggingface.co/datasets/Abhishar649/karen-data) |
+| Hugging Face and Kaggle models | The **Karen H** LoRA adapter (GGUF + safetensors), trained on rows written by open-weight models only: [Hugging Face](https://huggingface.co/Abhishar649/karen-9b-lora), [Kaggle](https://www.kaggle.com/models/abhishekshar649/karen-9b-lora) |
+| Hugging Face dataset | The exact 2,189 open-teacher rows Karen H was trained on, the 120 random S-24 training agents, plus an experimental set of synthetic agent-side pairs: [karen-data](https://huggingface.co/datasets/Abhishar649/karen-data) |
 | Kaggle notebook | One short invented call end to end: [karen-reproduce](https://www.kaggle.com/code/abhishekshar649/karen-reproduce) |
 
 **Run 2, D, E and F are not released as weights.** Their training rows were written (in whole or in their prompts) by Claude Sonnet 5.5, and
 run 2 also used 243 rows made from scrubbed private call data. Their numbers are reported above and in `docs/results*.md` so they can be read and
-challenged, but nobody can re-run those adapters from this repository. Karen G uses only rows written by open-weight models, and all of them are public.
+challenged, but nobody can re-run those adapters from this repository. Karen H uses only rows written by open-weight models, and all of them are public.
 
 ## Run it
 
@@ -85,20 +95,20 @@ To play a caller against the fixed test (needs the hosted agent, so an Adaption 
 
 ```bash
 # 1. get the base model and the released adapter into models/ (paths are in configs/models.yaml, relative to this folder)
-#    models/Qwen_Qwen3.5-9B-Q4_K_M.gguf  and  models/karen-adapter/8339eea0-8b63-4832-a798-51df8e7a71a7/karen-lora-f16.gguf
-# 2. start the caller server (port 8421; tools/serve.sh checks the adapter's sha256 first)
-tools/serve.sh start caller_lora_s23g
+#    models/Qwen_Qwen3.5-9B-Q4_K_M.gguf  and  models/karen-adapter/98bf8b8b-b72d-49a7-bf1d-e3ff5be53beb/karen-lora-f16.gguf
+# 2. start the caller server (port 8422; tools/serve.sh checks the adapter's sha256 first)
+tools/serve.sh start caller_lora_s24h
 # 3. score the 250 frozen episodes (writes one JSON per episode; resumable)
-ADAPTION_API_KEY=... uv run python tools/score_run.py --caller karen_s23g
+ADAPTION_API_KEY=... uv run python tools/score_run.py --caller karen_s24h
 ```
 
 The hosted agent is not exactly repeatable (about 8 of 10 identical replies in a probe), so a new run will not reproduce the published numbers
-to the digit. That is why the 250 scored episodes of each published caller (8 callers) are saved in `results/scored-episodes/`. You can recompute the
+to the digit. That is why the 250 scored episodes of each published caller (9 callers) are saved in `results/scored-episodes/`. You can recompute the
 per-caller result files from them offline, with no model and no key:
 
 ```bash
 uv run python tools/score_run.py --report --root results/scored-episodes --results /tmp/recomputed
-diff results/baseline_karen_s23g.json /tmp/recomputed/baseline_karen_s23g.json
+diff results/baseline_karen_s24h.json /tmp/recomputed/baseline_karen_s24h.json
 ```
 
 The final reports (`tools/s14_results.py`, which produced `docs/results.md`, and `tools/s20_results.py`, which produced `docs/results-s20.md`) also read
@@ -112,9 +122,9 @@ private training-build manifests that are not in this repository, so those two d
 | `src/karen/` | the engine, config schema, checker (`checker.py`, `phrases.py`), runner, callers, test-set loader, training-data code |
 | `configs/agents/` | 12 invented agent configs (9 training, 3 held out) |
 | `data/test_set_v1.*` | the frozen test set and its hash |
-| `tools/` | `score_run.py` (play and score), `s14_results.py` and `s20_results.py` (the reports), `make_data.py`, `make_plans.py` and `s20_data.py` (teacher training data), `s23_open_data.py` (Karen G's open-teacher calls and rows) and `s23_clean_check.py` (the Sonnet-free gate; it needs the earlier Sonnet episodes, which are not public), `train_adaption.py` (AutoScientist run), `fixer.py` and `agent_data*.py` (the agent-side line of work) |
+| `tools/` | `score_run.py` (play and score), `s14_results.py` and `s20_results.py` (the reports), `make_data.py`, `make_plans.py` and `s20_data.py` (teacher training data), `s23_open_data.py` (Karen G's open-teacher calls and rows) and `s23_clean_check.py` (the Sonnet-free gate; it needs the earlier Sonnet episodes, which are not public), `s24_open_data.py`, `s24_hints.py`, `s24_clean_check.py`, `s24_b1_exclude.py` and `s24_train_when_ready.sh` (Karen H's added data, gate and training; the random agents are in the Hugging Face dataset, `data/agents_s24/`), `train_adaption.py` (AutoScientist run), `fixer.py` and `agent_data*.py` (the agent-side line of work) |
 | `results/` | scored episodes and result tables as JSON |
-| `docs/` | one document per step; start with `docs/results-s23.md` (the released Karen G), then `docs/results.md` and `docs/results-s20.md` |
+| `docs/` | one document per step; start with `docs/results-s24.md` (the released Karen H), then `docs/results-s23.md` (G), `docs/results.md` and `docs/results-s20.md` |
 | `tests/` | the test suite |
 
 The "Fixer" (`tools/fixer.py`) and the agent-side pairs (`tools/agent_data_v2.py`, `docs/fixer-pilot.md`, `docs/agent-data.md`) are a second,
